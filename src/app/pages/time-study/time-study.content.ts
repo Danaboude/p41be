@@ -1,3 +1,6 @@
+import type { Lang } from '../../core/i18n/lang';
+import { TIME_STUDY_FR } from '../../core/i18n/fr-pages';
+import { TIME_STUDY_DE } from '../../core/i18n/de-pages';
 // Page copy for /time-study (EN + NL).
 // Rules: only claim what the product does (source: the Time Study user manual).
 // Never name or show licensed standards or their code tables.
@@ -140,7 +143,7 @@ const en = {
   cross_link_cta: 'Explore TeamPlanner'
 };
 
-type TsContent = typeof en;
+export type TsContent = typeof en;
 
 const nl: TsContent = {
   tag: 'Software voor tijdstudie & lijnbalancering',
@@ -259,6 +262,6 @@ const nl: TsContent = {
   cross_link_cta: 'Ontdek TeamPlanner'
 };
 
-export const TIME_STUDY_CONTENT = { en, nl };
+export const TIME_STUDY_CONTENT: Record<Lang, TsContent> = { en, nl, fr: TIME_STUDY_FR, de: TIME_STUDY_DE };
 export const TIME_STUDY_SHOTS = SHOTS;
 export const TIME_STUDY_FILMS = FILMS;

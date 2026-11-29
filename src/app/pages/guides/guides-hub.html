@@ -1,0 +1,103 @@
+<main class="animate-fade-in bg-white">
+  <!-- Hero -->
+  <section class="relative overflow-hidden pt-28 pb-16 px-6 md:px-8 border-b border-zinc-50">
+    <div class="absolute inset-0 bg-gradient-to-br from-white via-white/95 to-primary/5 pointer-events-none"></div>
+    <div class="max-w-7xl mx-auto relative z-10">
+      <div class="max-w-3xl animate-slide-up">
+        <div class="inline-flex items-center gap-2 bg-primary/5 px-4 py-1.5 rounded-sm mb-8">
+          <span class="material-symbols-outlined text-primary text-sm" aria-hidden="true">menu_book</span>
+          <span class="text-primary font-label text-xs font-bold tracking-widest uppercase">{{ c().tag }}</span>
+        </div>
+        <h1 class="text-4xl md:text-5xl xl:text-6xl font-black text-zinc-900 leading-[1.02] tracking-tighter mb-8">
+          {{ c().title1 }}<br />
+          <span class="text-primary">{{ c().title2 }}</span>
+        </h1>
+        <p class="text-lg md:text-xl text-zinc-500 leading-relaxed font-label">{{ c().desc }}</p>
+        <p class="mt-6 text-sm text-zinc-500 font-label">
+          {{ ui().by }} <a [routerLink]="'/about' | localize" rel="author" class="font-bold text-zinc-800 hover:text-primary transition-colors">{{ ui().authorName }}</a>, {{ ui().authorRole }}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Guides -->
+  <section class="section-padding bg-white" aria-labelledby="hub-guides-title">
+    <div class="max-w-7xl mx-auto">
+      <div class="max-w-3xl mb-12">
+        <h2 id="hub-guides-title" class="text-3xl md:text-5xl font-black text-zinc-900 leading-tight mb-4">{{ c().guidesTitle }}</h2>
+        <p class="text-lg text-zinc-500 font-label leading-relaxed">{{ c().guidesDesc }}</p>
+      </div>
+      <ul class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        @for (g of guides(); track g.slug) {
+          <li>
+            <article class="group relative flex flex-col h-full p-8 bg-zinc-50/60 rounded-3xl border border-zinc-100 hover:border-primary/30 hover:shadow-xl hover:shadow-zinc-200/60 transition-all">
+              <span class="material-symbols-outlined text-primary text-4xl mb-5" aria-hidden="true">{{ g.icon }}</span>
+              <p class="text-primary font-label text-[10px] font-black tracking-widest uppercase mb-2">{{ g.kicker }}</p>
+              <h3 class="text-2xl font-black text-zinc-900 leading-tight mb-4">
+                <a [routerLink]="('/guides/' + g.slug) | localize" class="after:absolute after:inset-0 after:rounded-3xl group-hover:text-primary transition-colors">{{ g.title }}</a>
+              </h3>
+              <p class="text-zinc-600 leading-relaxed mb-6">{{ g.summary }}</p>
+              <p class="mt-auto flex items-center justify-between text-sm font-label">
+                <span class="text-zinc-500">{{ g.readMinutes }} {{ ui().minRead }}</span>
+                <span class="flex items-center gap-1 font-bold text-primary" aria-hidden="true">{{ ui().readGuide }}
+                  <span class="material-symbols-outlined text-base transition-transform group-hover:translate-x-1">arrow_forward</span>
+                </span>
+              </p>
+            </article>
+          </li>
+        }
+      </ul>
+
+      <!-- The shared worked example -->
+      <aside class="mt-12 p-8 md:p-10 rounded-3xl bg-zinc-900 text-white" aria-labelledby="hub-example-title">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="material-symbols-outlined text-primary text-3xl" aria-hidden="true">calculate</span>
+          <h2 id="hub-example-title" class="text-xl md:text-2xl font-black">{{ c().exampleTitle }}</h2>
+        </div>
+        <p class="text-zinc-300 leading-relaxed max-w-4xl">{{ c().exampleText }}</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Calculators -->
+  <section class="section-padding bg-zinc-50/30 border-y border-zinc-100" aria-labelledby="hub-tools-title">
+    <div class="max-w-7xl mx-auto">
+      <div class="max-w-3xl mb-12">
+        <h2 id="hub-tools-title" class="text-3xl md:text-5xl font-black text-zinc-900 leading-tight mb-4">{{ c().toolsTitle }}</h2>
+        <p class="text-lg text-zinc-500 font-label leading-relaxed">{{ c().toolsDesc }}</p>
+      </div>
+      <ul class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        @for (t of c().tools; track t.href) {
+          <li>
+            <a [routerLink]="t.href | localize" class="group flex flex-col h-full p-8 bg-white rounded-2xl border border-zinc-100 hover:border-primary/30 transition-all">
+              <span class="material-symbols-outlined text-primary text-3xl mb-4" aria-hidden="true">{{ t.icon }}</span>
+              <span class="font-black text-lg text-zinc-900 mb-2 group-hover:text-primary transition-colors">{{ t.title }}</span>
+              <span class="text-sm text-zinc-500 leading-relaxed mb-6">{{ t.text }}</span>
+              <span class="mt-auto flex items-center gap-1 text-sm font-bold text-primary">{{ c().openTool }}
+                <span class="material-symbols-outlined text-base transition-transform group-hover:translate-x-1" aria-hidden="true">arrow_forward</span>
+              </span>
+            </a>
+          </li>
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section-padding bg-white relative overflow-hidden" aria-labelledby="hub-cta-title">
+    <div class="absolute inset-0 opacity-5 pointer-events-none">
+      <div class="absolute -top-24 -right-24 w-96 h-96 bg-primary rounded-full blur-[120px]"></div>
+    </div>
+    <div class="max-w-4xl mx-auto text-center relative z-10">
+      <h2 id="hub-cta-title" class="text-4xl md:text-6xl font-black tracking-tighter mb-8 italic">{{ c().ctaTitle }}</h2>
+      <p class="text-xl text-zinc-500 mb-12 max-w-2xl mx-auto font-label">{{ c().ctaText }}</p>
+      <div class="flex flex-wrap justify-center gap-4">
+        <a [routerLink]="'/contact' | localize" class="premium-gradient-btn !px-12 !py-6 !text-xl shadow-2xl shadow-primary/30">{{ c().ctaButton }}</a>
+        <a [routerLink]="'/consultancy' | localize"
+          class="flex items-center gap-2 px-8 py-5 rounded-full border border-zinc-200 font-label font-bold text-zinc-700 hover:border-primary hover:text-primary transition-all">
+          <span class="material-symbols-outlined text-lg" aria-hidden="true">handshake</span>{{ c().ctaSecondary }}
+        </a>
+      </div>
+    </div>
+  </section>
+</main>

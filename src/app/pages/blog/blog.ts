@@ -3,11 +3,12 @@ import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { TranslationService } from '../../core/services/translation.service';
 import { DataService } from '../../core/services/data.service';
+import { LocalizePipe } from '../../shared/pipes/localize.pipe';
 
 @Component({
   selector: 'app-blog-page',
   standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [LocalizePipe, CommonModule, RouterLink],
   templateUrl: './blog.html',
   styleUrls: ['./blog.css']
 })

@@ -3,6 +3,9 @@ import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { TranslationService } from '../../core/services/translation.service';
 import { DataService } from '../../core/services/data.service';
+import { CONTACT_EXTRA_FR } from '../../core/i18n/fr-extras';
+import { CONTACT_EXTRA_DE } from '../../core/i18n/de-extras';
+import { LocalizePipe } from '../../shared/pipes/localize.pipe';
 
 // Extra page copy (EN + NL). Only facts that are on the site already.
 const EXTRA = {
@@ -33,14 +36,14 @@ const EXTRA = {
 @Component({
   selector: 'app-contact',
   standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [LocalizePipe, CommonModule, RouterLink],
   templateUrl: './contact.html'
 })
 export class ContactComponent {
   private translationService = inject(TranslationService);
   private dataService = inject(DataService);
   t = this.translationService.t;
-  x = computed(() => EXTRA[this.translationService.lang()]);
+  x = computed(() => ({ ...EXTRA, fr: CONTACT_EXTRA_FR, de: CONTACT_EXTRA_DE })[this.translationService.lang()]);
 
   submitted = signal(false);
   sending = signal(false);

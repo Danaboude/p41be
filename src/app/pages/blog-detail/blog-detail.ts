@@ -6,6 +6,7 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { SeoService } from '../../core/services/seo.service';
 import { DataService } from '../../core/services/data.service';
 import { TranslationService } from '../../core/services/translation.service';
+import { LocalizePipe } from '../../shared/pipes/localize.pipe';
 
 interface BlogPost {
   kind?: string;
@@ -27,7 +28,7 @@ interface BlogPost {
 @Component({
   selector: 'app-blog-detail',
   standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [LocalizePipe, CommonModule, RouterLink],
   templateUrl: './blog-detail.html',
   styleUrls: ['./blog-detail.css']
 })
@@ -93,7 +94,7 @@ export class BlogDetailComponent implements OnInit {
           const embed = this.post.videoUrl ? videoEmbedUrl(this.post.videoUrl) : null;
           this.video = embed ? this.sanitizer.bypassSecurityTrustResourceUrl(embed) : null;
           this.seoService.updateSeoTags({
-            title: `${this.post.title} | P41 Blog`,
+            title: this.post.title.length > 52 ? this.post.title : `${this.post.title} | P41 Blog`,
             description: this.post.excerpt,
             image, url, type: 'article', publishedDate,
             section: this.post.kind === 'LINKEDIN' ? 'LinkedIn updates' : 'Industrial efficiency',

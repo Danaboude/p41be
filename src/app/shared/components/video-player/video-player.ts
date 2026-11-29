@@ -2,6 +2,8 @@ import {
   Component, ElementRef, OnDestroy, computed, inject, input, signal, viewChild
 } from '@angular/core';
 import { TranslationService } from '../../../core/services/translation.service';
+import { PLAYER_LABELS_FR } from '../../../core/i18n/fr-extras';
+import { PLAYER_LABELS_DE } from '../../../core/i18n/de-extras';
 
 const LABELS = {
   en: {
@@ -47,7 +49,7 @@ export class VideoPlayerComponent implements OnDestroy {
   private video = viewChild.required<ElementRef<HTMLVideoElement>>('video');
   private root = viewChild.required<ElementRef<HTMLElement>>('root');
 
-  t = computed(() => LABELS[this.translation.lang()]);
+  t = computed(() => ({ ...LABELS, fr: PLAYER_LABELS_FR, de: PLAYER_LABELS_DE })[this.translation.lang()]);
 
   started = signal(false);
   playing = signal(false);

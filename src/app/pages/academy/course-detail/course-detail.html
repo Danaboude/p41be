@@ -11,7 +11,7 @@
 
     <div class="relative z-10 max-w-6xl mx-auto w-full px-6 md:px-12 pb-16 pt-32">
       <!-- Back link -->
-      <a routerLink="/academy"
+      <a [routerLink]="'/academy' | localize"
         class="inline-flex items-center gap-2 text-[#E8C840]/80 hover:text-[#E8C840] font-label text-sm mb-8 transition-colors group">
         <span
           class="material-symbols-outlined text-base group-hover:-translate-x-1 transition-transform">arrow_back</span>
@@ -302,7 +302,7 @@
       <h3 class="text-3xl font-black mb-12 tracking-tight">More <span class="text-[#D4A843] italic">Courses</span></h3>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <a *ngFor="let related of otherCourses()" [routerLink]="['/academy', related.id]"
+        <a *ngFor="let related of otherCourses()" [routerLink]="coursePath(related)"
           class="related-card group block">
           <div class="aspect-video overflow-hidden bg-zinc-100 bg-center bg-no-repeat" style="background-image:url('logo-Y.jpg'); background-size: 20%;">
             <img width="800" height="600" [src]="related.image" [alt]="related.title" loading="lazy" decoding="async" (load)="onImgLoad($event)"
@@ -328,7 +328,7 @@
 
       <!-- Back to Academy -->
       <div class="mt-12 text-center">
-        <a routerLink="/academy" class="academy-btn inline-flex items-center gap-2 !px-8 !py-4">
+        <a [routerLink]="'/academy' | localize" class="academy-btn inline-flex items-center gap-2 !px-8 !py-4">
           <span class="material-symbols-outlined text-sm">school</span>
           View All Courses
         </a>
@@ -355,6 +355,6 @@
     <span class="material-symbols-outlined text-8xl text-[#D4A843]/20 mb-6 block">school</span>
     <h1 class="text-4xl font-black mb-4">Course Not Found</h1>
     <p class="text-on-surface-variant mb-8">The course you're looking for doesn't exist.</p>
-    <a routerLink="/academy" class="academy-btn !px-8 !py-3">Back to Academy</a>
+    <a [routerLink]="'/academy' | localize" class="academy-btn !px-8 !py-3">Back to Academy</a>
   </div>
 </div>

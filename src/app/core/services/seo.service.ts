@@ -1,6 +1,8 @@
 import { Injectable, inject, RendererFactory2 } from '@angular/core';
 import { Title, Meta } from '@angular/platform-browser';
 import { DOCUMENT } from '@angular/common';
+import { Router } from '@angular/router';
+import { LANGS, HREFLANG, OG_LOCALE, LOCALIZED_STATIC_PATHS, langFromUrl, localizePath, stripLang } from '../i18n/lang';
 
 export interface SeoOptions {
   title?: string;
@@ -24,6 +26,7 @@ export class SeoService {
   private document = inject(DOCUMENT);
   private rendererFactory = inject(RendererFactory2);
   private renderer = this.rendererFactory.createRenderer(null, null);
+  private router = inject(Router);
 
   private readonly baseUrl = 'https://www.p41.be';
 
@@ -33,7 +36,7 @@ export class SeoService {
       description,
       keywords,
       image = 'https://www.p41.be/og-image.jpg',
-      url = new URL(this.document.location.pathname, this.baseUrl).href,
+      url = new URL(stripQuery(this.router.url || this.document.location.pathname), this.baseUrl).href,
       type = 'website',
       author = 'P41 Industrial Intelligence',
       publishedDate,
@@ -82,6 +85,7 @@ export class SeoService {
     }
 
     this.updateCanonicalUrl(url);
+    this.updateAlternates(new URL(url).pathname);
 
     if (jsonLd) {
       this.setJsonLd(jsonLd);
@@ -107,6 +111,12 @@ export class SeoService {
           'addressLocality': 'Hemiksem',
           'addressCountry': 'BE'
         },
+        'areaServed': [
+          { '@type': 'Country', 'name': 'Belgium' },
+          { '@type': 'Country', 'name': 'Netherlands' },
+          { '@type': 'Country', 'name': 'Germany' }
+        ],
+        'foundingDate': '1995',
         'sameAs': [
           'https://www.linkedin.com/company/p41-partners-in-process-innovation/'
         ],
@@ -115,11 +125,41 @@ export class SeoService {
           'email': 'ives@p41.be',
           'telephone': '+32 496 16 65 54',
           'contactType': 'sales',
-          'areaServed': 'BE',
+          'areaServed': ['BE', 'NL', 'DE'],
           'availableLanguage': ['en', 'nl']
         }
       });
     }
+  }
+
+  /**
+   * hreflang links for pages that exist in every language, plus og:locale.
+   * English-only pages (blog posts, course details) get no alternates.
+   */
+  private updateAlternates(pathname: string) {
+    const head = this.document.head;
+    head.querySelectorAll('link[rel="alternate"][hreflang]').forEach(el => this.renderer.removeChild(head, el));
+    this.meta.removeTag("property='og:locale'");
+    while (this.meta.getTag("property='og:locale:alternate'")) this.meta.removeTag("property='og:locale:alternate'");
+
+    const lang = langFromUrl(pathname);
+    const base = stripLang(pathname);
+    this.meta.updateTag({ property: 'og:locale', content: OG_LOCALE[lang] });
+    if (!isLocalized(base)) return;
+
+    const add = (hreflang: string, href: string) => {
+      const link = this.renderer.createElement('link');
+      this.renderer.setAttribute(link, 'rel', 'alternate');
+      this.renderer.setAttribute(link, 'hreflang', hreflang);
+      this.renderer.setAttribute(link, 'href', href);
+      this.renderer.appendChild(head, link);
+    };
+    for (const l of LANGS) {
+      const href = this.baseUrl + localizePath(base, l);
+      for (const code of HREFLANG[l]) add(code, href);
+      if (l !== lang) this.meta.addTag({ property: 'og:locale:alternate', content: OG_LOCALE[l] });
+    }
+    add('x-default', this.baseUrl + localizePath(base, 'en'));
   }
 
   private updateCanonicalUrl(url: string) {
@@ -145,4 +185,13 @@ export class SeoService {
       this.renderer.appendChild(this.document.head, script);
     }
   }
+}
+
+function stripQuery(u: string): string {
+  return (u || '/').split(/[?#]/)[0] || '/';
+}
+
+const GUIDE_PATH = /^\/guides\/[a-z0-9-]+$/;
+function isLocalized(base: string): boolean {
+  return LOCALIZED_STATIC_PATHS.includes(base) || GUIDE_PATH.test(base);
 }

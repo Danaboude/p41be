@@ -17,7 +17,7 @@
             <span class="text-primary font-label text-xs font-bold tracking-[0.3em] uppercase">{{ t().hero.tag }}</span>
           </div>
 
-          <h1 [class]="'font-black text-zinc-900 leading-[0.9] tracking-tighter mb-8 md:mb-10 break-words pr-2 md:pr-0 ' + (lang() === 'nl' ? 'text-4xl sm:text-5xl md:text-7xl' : 'text-5xl sm:text-6xl lg:text-8xl')">
+          <h1 [class]="'font-black text-zinc-900 leading-[0.9] tracking-tighter mb-8 md:mb-10 break-words pr-2 md:pr-0 ' + (lang() !== 'en' ? 'text-4xl sm:text-5xl md:text-7xl' : 'text-5xl sm:text-6xl lg:text-8xl')">
             {{ t().hero.title }}<br />
             <span class="text-primary">{{ t().hero.subtitle }}</span>
           </h1>

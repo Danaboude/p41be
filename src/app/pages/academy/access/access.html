@@ -22,7 +22,7 @@
       <h1 class="text-3xl font-black text-on-surface mb-2">Access Denied</h1>
       <p class="text-on-surface-variant max-w-md mx-auto">{{ error() }}</p>
       
-      <a routerLink="/academy" class="inline-block mt-8 premium-gradient-btn !py-3 !px-8">Back to Academy</a>
+      <a [routerLink]="'/academy' | localize" class="inline-block mt-8 premium-gradient-btn !py-3 !px-8">Back to Academy</a>
     </div>
 
     <!-- Success state -->

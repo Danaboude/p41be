@@ -135,7 +135,7 @@
         <h2 class="text-3xl md:text-5xl font-black text-zinc-900 mb-6 leading-tight">{{ book().title }}</h2>
         <p class="text-lg text-zinc-600 leading-relaxed mb-8">{{ book().text }}</p>
         <div class="flex flex-wrap gap-4">
-          <a routerLink="/blog/the-customers-truffle" class="premium-gradient-btn !px-8 !py-4">{{ book().blog }}</a>
+          <a [routerLink]="'/blog/the-customers-truffle' | localize" class="premium-gradient-btn !px-8 !py-4">{{ book().blog }}</a>
           <a [href]="booksUrl" target="_blank" rel="noopener noreferrer"
             class="inline-flex items-center gap-2 px-8 py-4 rounded-full border border-zinc-200 font-label font-bold text-zinc-700 hover:border-primary hover:text-primary transition-all">
             {{ book().order }} <span class="material-symbols-outlined text-sm">open_in_new</span>

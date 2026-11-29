@@ -30,6 +30,153 @@
       "continue": true
     },
     {
+      "src": "/academy/cmp4gomnw000cepj0fyvvr4zg/?",
+      "status": 301,
+      "headers": {
+        "Location": "/academy/time-study"
+      }
+    },
+    {
+      "src": "/academy/cmp4gomvh000gepj0gh0lxuh2/?",
+      "status": 301,
+      "headers": {
+        "Location": "/academy/pragmatic-error-reduction"
+      }
+    },
+    {
+      "src": "/academy/cmp4gompu000depj0b1drkvj1/?",
+      "status": 301,
+      "headers": {
+        "Location": "/academy/improve-flow-with-smarter-layout"
+      }
+    },
+    {
+      "src": "/academy/cmp4goll20001epj0kvxp4s2f/?",
+      "status": 301,
+      "headers": {
+        "Location": "/academy/makigami-from-paper-to-digitalization"
+      }
+    },
+    {
+      "src": "/academy/cmp4golzj0004epj0g6kpszh0/?",
+      "status": 301,
+      "headers": {
+        "Location": "/academy/building-a-continuous-improvement-culture"
+      }
+    },
+    {
+      "src": "/academy/cmp4gom360005epj0qkgfv83u/?",
+      "status": 301,
+      "headers": {
+        "Location": "/academy/yamazumi-reducing-balance-losses"
+      }
+    },
+    {
+      "src": "/academy/cmp4gon51000lepj0pa1jjq1a/?",
+      "status": 301,
+      "headers": {
+        "Location": "/academy/5s-workplace-organisation"
+      }
+    },
+    {
+      "src": "/academy/cmp4gon2w000kepj07ppwv9u6/?",
+      "status": 301,
+      "headers": {
+        "Location": "/academy/performance-improvement-for-smes"
+      }
+    },
+    {
+      "src": "/academy/cmp4gon10000jepj0nstraxum/?",
+      "status": 301,
+      "headers": {
+        "Location": "/academy/smart-manufacturing-method-to-technology"
+      }
+    },
+    {
+      "src": "/academy/cmp4gomz7000iepj09fx1nfz2/?",
+      "status": 301,
+      "headers": {
+        "Location": "/academy/industry-4-0-readiness-for-smes"
+      }
+    },
+    {
+      "src": "/academy/cmp4gomxb000hepj05dtd0dt1/?",
+      "status": 301,
+      "headers": {
+        "Location": "/academy/fmea-risk-reduction"
+      }
+    },
+    {
+      "src": "/academy/cmp4gomtk000fepj0dqtjysf3/?",
+      "status": 301,
+      "headers": {
+        "Location": "/academy/innovation-risk-in-product-design"
+      }
+    },
+    {
+      "src": "/academy/cmp4gomrp000eepj0ekrkb6v5/?",
+      "status": 301,
+      "headers": {
+        "Location": "/academy/quick-changeover-smed"
+      }
+    },
+    {
+      "src": "/academy/cmp4gomm2000bepj0opyxxmdg/?",
+      "status": 301,
+      "headers": {
+        "Location": "/academy/mapping-information-flow"
+      }
+    },
+    {
+      "src": "/academy/cmp4gomk5000aepj0y8erfxco/?",
+      "status": 301,
+      "headers": {
+        "Location": "/academy/pragmatic-change-management"
+      }
+    },
+    {
+      "src": "/academy/cmp4gomha0009epj0hi1hg1qp/?",
+      "status": 301,
+      "headers": {
+        "Location": "/academy/six-sigma-yellow-belt"
+      }
+    },
+    {
+      "src": "/academy/cmp4gomdt0008epj07ohcvo56/?",
+      "status": 301,
+      "headers": {
+        "Location": "/academy/process-hacking-simple-over-technology"
+      }
+    },
+    {
+      "src": "/academy/cmp4goma80007epj0mla1ncvm/?",
+      "status": 301,
+      "headers": {
+        "Location": "/academy/value-failure-demand-john-seddon"
+      }
+    },
+    {
+      "src": "/academy/cmp4gom6s0006epj0kq4l0pd7/?",
+      "status": 301,
+      "headers": {
+        "Location": "/academy/lean-thinking-intro-value-stream-mapping"
+      }
+    },
+    {
+      "src": "/academy/cmp4golw00003epj0iars20x6/?",
+      "status": 301,
+      "headers": {
+        "Location": "/academy/fool-proof-solutions-poka-yoke"
+      }
+    },
+    {
+      "src": "/academy/cmp4golsh0002epj082f8r920/?",
+      "status": 301,
+      "headers": {
+        "Location": "/academy/team-decision-making"
+      }
+    },
+    {
       "src": "/sitemap\\.xml",
       "dest": "/api/sitemap"
     },

@@ -174,7 +174,7 @@
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         @for (topic of x().topics; track topic.link) {
-          <a [routerLink]="topic.link" class="block p-8 bg-zinc-50/60 rounded-2xl border border-zinc-100 hover:border-primary/30 hover:shadow-xl hover:shadow-primary/5 transition-all">
+          <a [routerLink]="topic.link | localize" class="block p-8 bg-zinc-50/60 rounded-2xl border border-zinc-100 hover:border-primary/30 hover:shadow-xl hover:shadow-primary/5 transition-all">
             <span class="material-symbols-outlined text-primary text-3xl mb-4 block">{{ topic.icon }}</span>
             <h3 class="font-black text-lg text-zinc-900 mb-2">{{ topic.title }}</h3>
             <p class="text-sm text-zinc-500 leading-relaxed">{{ topic.text }}</p>
