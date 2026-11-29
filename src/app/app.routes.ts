@@ -8,6 +8,7 @@ import { CourseDetailComponent } from './pages/academy/course-detail/course-deta
 import { CourseAccessComponent } from './pages/academy/access/access';
 import { ConsultancyComponent } from './pages/consultancy/consultancy';
 import { ContactComponent } from './pages/contact/contact';
+import { PREFIXED_LANGS } from './core/i18n/lang';
 
 // Admin Imports
 import { AdminLoginComponent } from './pages/admin/login/login';
@@ -17,24 +18,45 @@ import { AdminAcademyComponent } from './pages/admin/academy/academy';
 import { AdminBlogComponent } from './pages/admin/blog/blog';
 import { adminGuard } from './core/guards/admin.guard';
 
-export const routes: Routes = [
-  { path: '', component: HomeComponent, data: { seoKey: 'home' } },
+/**
+ * Pages that exist in every language. English is served at the root, the other languages
+ * under /nl, /fr and /de (see core/i18n/lang.ts). Keep this list in sync with
+ * LOCALIZED_STATIC_PATHS, which the sitemap and hreflang tags use.
+ */
+const localizedPages: Routes = [
+  { path: '', pathMatch: 'full', component: HomeComponent, data: { seoKey: 'home' } },
   { path: 'about', component: AboutComponent, data: { seoKey: 'about' } },
   { path: 'consultancy', component: ConsultancyComponent, data: { seoKey: 'consultancy' } },
   { path: 'contact', component: ContactComponent, data: { seoKey: 'contact' } },
   { path: 'academy', component: AcademyComponent, data: { seoKey: 'academy' } },
-  { path: 'academy/:courseId', component: CourseDetailComponent, data: { seoKey: 'academy' } },
-  { path: 'academy/access/:purchaseId', component: CourseAccessComponent, data: { noindex: true } },
   { path: 'blog', component: BlogComponent, data: { seoKey: 'blog' } },
-  { path: 'blog/:slug', component: BlogDetailComponent, data: { seoKey: 'blog' } },
   { path: 'privacy', loadComponent: () => import('./pages/privacy/privacy').then(m => m.PrivacyComponent), data: { seoKey: 'privacy' } },
-  { path: 'time-study', loadComponent: () => import('./pages/time-study/time-study').then(m => m.TimeStudyComponent), data: { seoKey: 'timeStudy' } },
-  { path: 'teamplanner', loadComponent: () => import('./pages/teamplanner/teamplanner').then(m => m.TeamPlannerComponent), data: { seoKey: 'teamPlanner' } },
+  { path: 'impressum', loadComponent: () => import('./pages/impressum/impressum').then(m => m.ImpressumComponent), data: { seoKey: 'impressum', selfSeo: true } },
+  { path: 'time-study', loadComponent: () => import('./pages/time-study/time-study').then(m => m.TimeStudyComponent), data: { seoKey: 'timeStudy', selfSeo: true } },
+  { path: 'teamplanner', loadComponent: () => import('./pages/teamplanner/teamplanner').then(m => m.TeamPlannerComponent), data: { seoKey: 'teamPlanner', selfSeo: true } },
+  { path: 'teamplanner/installers', loadComponent: () => import('./pages/teamplanner/installers/installers').then(m => m.TeamPlannerInstallersComponent), data: { seoKey: 'installers', selfSeo: true } },
+  { path: 'tools', loadComponent: () => import('./pages/tools/tools-hub').then(m => m.ToolsHubComponent), data: { seoKey: 'tools', selfSeo: true } },
+  { path: 'tools/takt-time-calculator', loadComponent: () => import('./pages/tools/calculator').then(m => m.CalculatorComponent), data: { seoKey: 'tool:takt', selfSeo: true } },
+  { path: 'tools/line-balancing-calculator', loadComponent: () => import('./pages/tools/calculator').then(m => m.CalculatorComponent), data: { seoKey: 'tool:balance', selfSeo: true } },
+  { path: 'tools/cost-price-calculator', loadComponent: () => import('./pages/tools/calculator').then(m => m.CalculatorComponent), data: { seoKey: 'tool:cost', selfSeo: true } },
+  { path: 'guides', loadComponent: () => import('./pages/guides/guides-hub').then(m => m.GuidesHubComponent), data: { seoKey: 'guides', selfSeo: true } },
+  { path: 'guides/:slug', loadComponent: () => import('./pages/guides/guide-detail').then(m => m.GuideDetailComponent), data: { seoKey: 'guide', selfSeo: true } },
+];
+
+export const routes: Routes = [
+  ...localizedPages,
+
+  // English only: the posts and courses are written in English.
+  { path: 'academy/access/:purchaseId', component: CourseAccessComponent, data: { noindex: true } },
+  { path: 'academy/:courseId', component: CourseDetailComponent, data: { seoKey: 'academy' } },
+  { path: 'blog/:slug', component: BlogDetailComponent, data: { seoKey: 'blog' } },
+
+  ...PREFIXED_LANGS.map(lang => ({ path: lang, data: { lang }, children: localizedPages })),
 
   // Admin Routes
   { path: 'admin/login', component: AdminLoginComponent },
-  { 
-    path: 'admin', 
+  {
+    path: 'admin',
     component: AdminLayoutComponent,
     canActivate: [adminGuard],
     children: [

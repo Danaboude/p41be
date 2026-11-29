@@ -4,11 +4,21 @@ import { Router, NavigationEnd, RouterLink } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { filter, map } from 'rxjs';
 import { TranslationService } from '../../../core/services/translation.service';
+import { stripLang } from '../../../core/i18n/lang';
+
+// Footer links to the tools, guides and legal pages, per language.
+const LINKS = {
+  en: { tools: 'Free calculators', guides: 'Guides', installers: 'TeamPlanner for installers', privacy: 'Privacy policy', legal: 'Legal notice' },
+  nl: { tools: 'Gratis calculators', guides: 'Gidsen', installers: 'TeamPlanner voor installateurs', privacy: 'Privacybeleid', legal: 'Wettelijke vermeldingen' },
+  fr: { tools: 'Calculateurs gratuits', guides: 'Guides', installers: 'TeamPlanner pour installateurs', privacy: 'Politique de confidentialité', legal: 'Mentions légales' },
+  de: { tools: 'Kostenlose Rechner', guides: 'Leitfäden', installers: 'TeamPlanner für Monteure', privacy: 'Datenschutz', legal: 'Impressum' }
+};
+import { LocalizePipe } from '../../../shared/pipes/localize.pipe';
 
 @Component({
   selector: 'app-footer',
   standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [LocalizePipe, CommonModule, RouterLink],
   templateUrl: './footer.html',
   styleUrls: ['./footer.css']
 })
@@ -26,11 +36,12 @@ export class FooterComponent {
     { initialValue: this.router.url }
   );
 
-  isAcademy = computed(() => this.currentUrl().startsWith('/academy'));
-  isBlog = computed(() => this.currentUrl().startsWith('/blog'));
-  isAbout = computed(() => this.currentUrl().startsWith('/about'));
-  isConsultancy = computed(() => this.currentUrl().startsWith('/consultancy'));
-  isContact = computed(() => this.currentUrl().startsWith('/contact'));
+  links = computed(() => LINKS[this.translationService.lang()]);
+  isAcademy = computed(() => stripLang(this.currentUrl()).startsWith('/academy'));
+  isBlog = computed(() => stripLang(this.currentUrl()).startsWith('/blog'));
+  isAbout = computed(() => stripLang(this.currentUrl()).startsWith('/about'));
+  isConsultancy = computed(() => stripLang(this.currentUrl()).startsWith('/consultancy'));
+  isContact = computed(() => stripLang(this.currentUrl()).startsWith('/contact'));
 
   private scrollToTop() {
     if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -41,31 +52,31 @@ export class FooterComponent {
 
 
   navigateToConsultancy() {
-    this.router.navigate(['/consultancy']).then(() => this.scrollToTop());
+    this.router.navigateByUrl(this.translationService.path('/consultancy')).then(() => this.scrollToTop());
   }
 
   navigateToAcademy() {
-    this.router.navigate(['/academy']).then(() => this.scrollToTop());
+    this.router.navigateByUrl(this.translationService.path('/academy')).then(() => this.scrollToTop());
   }
 
   navigateToBlog() {
-    this.router.navigate(['/blog']).then(() => this.scrollToTop());
+    this.router.navigateByUrl(this.translationService.path('/blog')).then(() => this.scrollToTop());
   }
 
   navigateToAbout() {
-    this.router.navigate(['/about']).then(() => this.scrollToTop());
+    this.router.navigateByUrl(this.translationService.path('/about')).then(() => this.scrollToTop());
   }
 
   navigateToContact() {
-    this.router.navigate(['/contact']).then(() => this.scrollToTop());
+    this.router.navigateByUrl(this.translationService.path('/contact')).then(() => this.scrollToTop());
   }
 
   navigateToPrivacy() {
-    this.router.navigate(['/privacy']).then(() => this.scrollToTop());
+    this.router.navigateByUrl(this.translationService.path('/privacy')).then(() => this.scrollToTop());
   }
 
   navigateHome() {
-    this.router.navigate(['']).then(() => this.scrollToTop());
+    this.router.navigateByUrl(this.translationService.path('/')).then(() => this.scrollToTop());
   }
 }
 

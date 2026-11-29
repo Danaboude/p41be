@@ -9,7 +9,7 @@
   <div class="max-w-7xl mx-auto relative z-10">
     <div class="grid grid-cols-1 md:grid-cols-4 gap-16">
       <div class="col-span-1 md:col-span-1">
-        <a routerLink="/" (click)="afterNav()" aria-label="P41 home" class="flex items-center gap-3 mb-8 group cursor-pointer w-fit">
+        <a [routerLink]="'/' | localize" (click)="afterNav()" aria-label="P41 home" class="flex items-center gap-3 mb-8 group cursor-pointer w-fit">
           <div class="bg-white p-1 rounded-sm border border-zinc-100">
             <img width="210" height="375" [src]="isAcademy() ? 'logo-Y.jpg' : (isBlog() ? 'logo-R.jpg' : 'logo.jpg')" alt="P41 Logo" class="h-10 w-auto">
           </div>
@@ -44,12 +44,15 @@
           ? 'font-label font-bold uppercase tracking-widest text-[#D4A843] mb-10 text-[11px]'
           : (isBlog() ? 'font-label font-bold uppercase tracking-widest text-[#E53935] mb-10 text-[11px]' : 'font-label font-bold uppercase tracking-widest text-primary mb-10 text-[11px]')">{{ t().footer.nav }}</h5>
         <ul class="space-y-5">
-          <li><a routerLink="/consultancy" (click)="afterNav()" [class]="'text-on-surface-variant transition-all font-label text-sm cursor-pointer ' + (isAcademy() ? 'hover:text-[#D4A843]' : (isBlog() ? 'hover:text-[#E53935]' : 'hover:text-primary'))">{{
+          <li><a [routerLink]="'/consultancy' | localize" (click)="afterNav()" [class]="'text-on-surface-variant transition-all font-label text-sm cursor-pointer ' + (isAcademy() ? 'hover:text-[#D4A843]' : (isBlog() ? 'hover:text-[#E53935]' : 'hover:text-primary'))">{{
               t().nav.consultancy }}</a></li>
-          <li><a routerLink="/academy" (click)="afterNav()" [class]="'text-on-surface-variant transition-all font-label text-sm cursor-pointer ' + (isAcademy() ? 'hover:text-[#D4A843]' : (isBlog() ? 'hover:text-[#E53935]' : 'hover:text-primary'))">{{
+          <li><a [routerLink]="'/academy' | localize" (click)="afterNav()" [class]="'text-on-surface-variant transition-all font-label text-sm cursor-pointer ' + (isAcademy() ? 'hover:text-[#D4A843]' : (isBlog() ? 'hover:text-[#E53935]' : 'hover:text-primary'))">{{
               t().nav.academy }}</a></li>
-          <li><a routerLink="/blog" (click)="afterNav()" [class]="'text-on-surface-variant transition-all font-label text-sm cursor-pointer ' + (isAcademy() ? 'hover:text-[#D4A843]' : (isBlog() ? 'hover:text-[#E53935]' : 'hover:text-primary'))">{{ t().nav.blog
+          <li><a [routerLink]="'/blog' | localize" (click)="afterNav()" [class]="'text-on-surface-variant transition-all font-label text-sm cursor-pointer ' + (isAcademy() ? 'hover:text-[#D4A843]' : (isBlog() ? 'hover:text-[#E53935]' : 'hover:text-primary'))">{{ t().nav.blog
               }}</a></li>
+          <li><a [routerLink]="'/tools' | localize" (click)="afterNav()" [class]="'text-on-surface-variant transition-all font-label text-sm cursor-pointer ' + (isAcademy() ? 'hover:text-[#D4A843]' : (isBlog() ? 'hover:text-[#E53935]' : 'hover:text-primary'))">{{ links().tools }}</a></li>
+          <li><a [routerLink]="'/guides' | localize" (click)="afterNav()" [class]="'text-on-surface-variant transition-all font-label text-sm cursor-pointer ' + (isAcademy() ? 'hover:text-[#D4A843]' : (isBlog() ? 'hover:text-[#E53935]' : 'hover:text-primary'))">{{ links().guides }}</a></li>
+          <li><a [routerLink]="'/teamplanner/installers' | localize" (click)="afterNav()" [class]="'text-on-surface-variant transition-all font-label text-sm cursor-pointer ' + (isAcademy() ? 'hover:text-[#D4A843]' : (isBlog() ? 'hover:text-[#E53935]' : 'hover:text-primary'))">{{ links().installers }}</a></li>
         </ul>
       </div>
 
@@ -58,12 +61,12 @@
           ? 'font-label font-bold uppercase tracking-widest text-[#D4A843] mb-10 text-[11px]'
           : (isBlog() ? 'font-label font-bold uppercase tracking-widest text-[#E53935] mb-10 text-[11px]' : 'font-label font-bold uppercase tracking-widest text-primary mb-10 text-[11px]')">{{ t().footer.company }}</h5>
         <ul class="space-y-5">
-          <li><a routerLink="/about" (click)="afterNav()" [class]="'text-on-surface-variant transition-all font-label text-sm cursor-pointer ' + (isAcademy() ? 'hover:text-[#D4A843]' : (isBlog() ? 'hover:text-[#E53935]' : 'hover:text-primary'))">{{ t().nav.about
+          <li><a [routerLink]="'/about' | localize" (click)="afterNav()" [class]="'text-on-surface-variant transition-all font-label text-sm cursor-pointer ' + (isAcademy() ? 'hover:text-[#D4A843]' : (isBlog() ? 'hover:text-[#E53935]' : 'hover:text-primary'))">{{ t().nav.about
               }}</a></li>
-          <li><a routerLink="/contact" (click)="afterNav()" [class]="'text-on-surface-variant transition-all font-label text-sm cursor-pointer ' + (isAcademy() ? 'hover:text-[#D4A843]' : (isBlog() ? 'hover:text-[#E53935]' : 'hover:text-primary'))">{{ t().nav.contact
+          <li><a [routerLink]="'/contact' | localize" (click)="afterNav()" [class]="'text-on-surface-variant transition-all font-label text-sm cursor-pointer ' + (isAcademy() ? 'hover:text-[#D4A843]' : (isBlog() ? 'hover:text-[#E53935]' : 'hover:text-primary'))">{{ t().nav.contact
               }}</a></li>
-          <li><a routerLink="/privacy" (click)="afterNav()" [class]="'text-on-surface-variant transition-all font-label text-sm cursor-pointer ' + (isAcademy() ? 'hover:text-[#D4A843]' : (isBlog() ? 'hover:text-[#E53935]' : 'hover:text-primary'))">Privacy
-              Policy</a></li>
+          <li><a [routerLink]="'/privacy' | localize" (click)="afterNav()" [class]="'text-on-surface-variant transition-all font-label text-sm cursor-pointer ' + (isAcademy() ? 'hover:text-[#D4A843]' : (isBlog() ? 'hover:text-[#E53935]' : 'hover:text-primary'))">{{ links().privacy }}</a></li>
+          <li><a [routerLink]="'/impressum' | localize" (click)="afterNav()" [class]="'text-on-surface-variant transition-all font-label text-sm cursor-pointer ' + (isAcademy() ? 'hover:text-[#D4A843]' : (isBlog() ? 'hover:text-[#E53935]' : 'hover:text-primary'))">{{ links().legal }}</a></li>
         </ul>
       </div>
 
@@ -72,13 +75,13 @@
           ? 'font-label font-bold uppercase tracking-widest text-[#D4A843] mb-10 text-[11px]'
           : (isBlog() ? 'font-label font-bold uppercase tracking-widest text-[#E53935] mb-10 text-[11px]' : 'font-label font-bold uppercase tracking-widest text-primary mb-10 text-[11px]')">{{ t().nav.contact }}</h5>
         <p class="text-on-surface-variant text-sm mb-8 leading-relaxed">{{ t().blog_page.cta_desc }}</p>
-        <a href="/contact" class="inline-flex px-5 py-4 rounded-xl bg-zinc-100 font-bold text-sm hover:underline">{{ t().blog_page.cta_button }}</a>
+        <a [href]="'/contact' | localize" class="inline-flex px-5 py-4 rounded-xl bg-zinc-100 font-bold text-sm hover:underline">{{ t().blog_page.cta_button }}</a>
       </div>
     </div>
 
     <div
       class="mt-16 pt-8 border-t border-zinc-50 flex flex-col md:flex-row justify-between items-center gap-8">
-      <p class="text-zinc-400 text-xs font-label">{{ t().footer.rights.replace('{year}', year) }}</p>
+      <p class="text-zinc-400 text-xs font-label">{{ t().footer.rights.replace('{year}', '' + year) }}</p>
     </div>
   </div>
 </footer>

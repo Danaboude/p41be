@@ -3,6 +3,9 @@ import { CommonModule } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { TranslationService } from '../../core/services/translation.service';
+import { ABOUT_BOOK_FR } from '../../core/i18n/fr-extras';
+import { ABOUT_BOOK_DE } from '../../core/i18n/de-extras';
+import { LocalizePipe } from '../../shared/pipes/localize.pipe';
 
 // "The Customer's Truffle" book video (moved here from the Time Study page: it is about Ives's book,
 // not about the software). Copy based on the blog post of the same name.
@@ -26,7 +29,7 @@ const BOOK = {
 @Component({
   selector: 'app-about',
   standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [LocalizePipe, CommonModule, RouterLink],
   templateUrl: './about.html',
   styleUrls: ['./about.css']
 })
@@ -35,14 +38,14 @@ export class AboutComponent {
   private router = inject(Router);
   t = this.translationService.t;
   private sanitizer = inject(DomSanitizer);
-  book = computed(() => BOOK[this.translationService.lang()]);
+  book = computed(() => ({ ...BOOK, fr: ABOUT_BOOK_FR, de: ABOUT_BOOK_DE })[this.translationService.lang()]);
   booksUrl = 'https://factoryofthecustomer.eu/books';
   bookVideo: SafeResourceUrl = this.sanitizer.bypassSecurityTrustResourceUrl(
     'https://player.vimeo.com/video/1186302296?h=424166036c&title=0&byline=0&portrait=0&badge=0&dnt=1'
   );
 
   navigateToConsultancy() {
-    this.router.navigate(['/consultancy']).then(() => {
+    this.router.navigateByUrl(this.translationService.path('/consultancy')).then(() => {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
   }

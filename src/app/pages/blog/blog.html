@@ -5,8 +5,8 @@
       <h1>{{ t().blog_page.title }} <span>{{ t().blog_page.title_accent }}</span></h1>
       <p>{{ t().blog_page.desc }}</p>
       <nav class="journal-nav" aria-label="Blog sections">
-        <a href="/blog#linkedin">{{ t().blog_page.linkedin_title }} <span aria-hidden="true">↗</span></a>
-        <a href="/blog#articles">{{ t().blog_page.articles_title }} <span aria-hidden="true">↓</span></a>
+        <a [href]="'/blog#linkedin' | localize">{{ t().blog_page.linkedin_title }} <span aria-hidden="true">↗</span></a>
+        <a [href]="'/blog#articles' | localize">{{ t().blog_page.articles_title }} <span aria-hidden="true">↓</span></a>
       </nav>
     </div>
   </section>
@@ -46,5 +46,5 @@
       </div>
     </section>
   </div>
-  <section class="journal-cta"><div class="journal-shell"><span class="eyebrow">{{ t().blog_page.cta_tag }}</span><h2>{{ t().blog_page.cta_title }}</h2><p>{{ t().blog_page.cta_desc }}</p><a routerLink="/contact">{{ t().blog_page.cta_button }} <span aria-hidden="true">↗</span></a></div></section>
+  <section class="journal-cta"><div class="journal-shell"><span class="eyebrow">{{ t().blog_page.cta_tag }}</span><h2>{{ t().blog_page.cta_title }}</h2><p>{{ t().blog_page.cta_desc }}</p><a [routerLink]="'/contact' | localize">{{ t().blog_page.cta_button }} <span aria-hidden="true">↗</span></a></div></section>
 </main>

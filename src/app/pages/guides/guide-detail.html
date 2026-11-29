@@ -1,0 +1,220 @@
+<!-- Inline text with links. Kept on tight lines: whitespace here would show up next to punctuation. -->
+<ng-template #rich let-r>@for (seg of parts(r); track $index) {@if (asLink(seg); as l) {<a [routerLink]="l.href | localize" class="text-primary font-semibold underline decoration-primary/30 underline-offset-4 hover:decoration-primary transition-colors">{{ l.text }}</a>} @else {<ng-container>{{ seg }}</ng-container>}}</ng-template>
+
+@if (guide(); as g) {
+  <main class="animate-fade-in bg-white">
+    <article>
+      <!-- Header -->
+      <header class="relative overflow-hidden pt-28 pb-14 px-6 md:px-8 border-b border-zinc-50">
+        <div class="absolute inset-0 bg-gradient-to-br from-white via-white/95 to-primary/5 pointer-events-none"></div>
+        <div class="max-w-3xl mx-auto relative z-10">
+          <nav [attr.aria-label]="ui().breadcrumbLabel" class="mb-8">
+            <ol class="flex flex-wrap items-center gap-1.5 text-sm text-zinc-500 font-label">
+              <li><a [routerLink]="'/' | localize" class="hover:text-primary transition-colors">{{ ui().home }}</a></li>
+              <li aria-hidden="true" class="material-symbols-outlined text-base text-zinc-300">chevron_right</li>
+              <li><a [routerLink]="'/guides' | localize" class="hover:text-primary transition-colors">{{ ui().guides }}</a></li>
+              <li aria-hidden="true" class="material-symbols-outlined text-base text-zinc-300">chevron_right</li>
+              <li aria-current="page" class="text-zinc-700">{{ g.title }}</li>
+            </ol>
+          </nav>
+
+          <div class="inline-flex items-center gap-2 bg-primary/5 px-4 py-1.5 rounded-sm mb-6">
+            <span class="material-symbols-outlined text-primary text-sm" aria-hidden="true">{{ g.icon }}</span>
+            <span class="text-primary font-label text-xs font-bold tracking-widest uppercase">{{ g.kicker }}</span>
+          </div>
+
+          <h1 class="text-4xl md:text-5xl xl:text-6xl font-black text-zinc-900 leading-[1.05] tracking-tighter mb-8">{{ g.title }}</h1>
+
+          <p class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-zinc-500 font-label">
+            <span>{{ ui().by }} <a [routerLink]="'/about' | localize" rel="author" class="font-bold text-zinc-800 hover:text-primary transition-colors">{{ ui().authorName }}</a>, {{ ui().authorRole }}</span>
+            <span aria-hidden="true" class="text-zinc-300">·</span>
+            <span>{{ ui().published }} <time [attr.datetime]="date">{{ ui().dateText }}</time></span>
+            <span aria-hidden="true" class="text-zinc-300">·</span>
+            <span>{{ g.readMinutes }} {{ ui().minRead }}</span>
+          </p>
+
+          <section aria-labelledby="short-answer" class="mt-10 p-6 md:p-8 rounded-2xl bg-primary/5 border-l-4 border-primary">
+            <h2 id="short-answer" class="text-primary font-label text-xs font-black tracking-widest uppercase mb-3">{{ ui().answerLabel }}</h2>
+            <p class="text-lg md:text-xl text-zinc-800 leading-relaxed">{{ g.answer }}</p>
+          </section>
+        </div>
+      </header>
+
+      <div class="px-6 md:px-8 py-14 md:py-20">
+        <div class="max-w-3xl mx-auto">
+          <!-- Table of contents -->
+          <nav aria-labelledby="toc-title" class="mb-16 p-6 md:p-8 rounded-2xl bg-zinc-50/60 border border-zinc-100">
+            <h2 id="toc-title" class="flex items-center gap-2 text-sm font-black tracking-widest uppercase text-zinc-900 mb-4">
+              <span class="material-symbols-outlined text-primary text-lg" aria-hidden="true">toc</span>{{ ui().tocTitle }}
+            </h2>
+            <ol class="space-y-2 list-decimal pl-6 marker:text-primary marker:font-bold">
+              @for (s of g.sections; track s.id) {
+                <li><a [attr.href]="pagePath() + '#' + s.id" (click)="jump($event, s.id)" class="text-zinc-700 hover:text-primary transition-colors leading-snug">{{ s.heading }}</a></li>
+              }
+              <li><a [attr.href]="pagePath() + '#faq'" (click)="jump($event, 'faq')" class="text-zinc-700 hover:text-primary transition-colors leading-snug">{{ ui().faqTitle }}</a></li>
+            </ol>
+          </nav>
+
+          <!-- Sections -->
+          @for (s of g.sections; track s.id) {
+            <section [id]="s.id" class="scroll-mt-28 mb-16" [attr.aria-labelledby]="s.id + '-title'">
+              <h2 [id]="s.id + '-title'" class="text-2xl md:text-3xl font-black text-zinc-900 leading-tight tracking-tight mb-6">{{ s.heading }}</h2>
+              @for (b of s.blocks; track $index) {
+                @switch (b.type) {
+                  @case ('p') {
+                    <p class="text-lg text-zinc-600 leading-relaxed mb-5"><ng-container *ngTemplateOutlet="rich; context: { $implicit: b.text }" /></p>
+                  }
+                  @case ('h3') {
+                    <h3 class="text-xl font-black text-zinc-900 mt-8 mb-3">{{ b.text }}</h3>
+                  }
+                  @case ('ul') {
+                    <ul class="space-y-3 mb-6">
+                      @for (item of b.items; track $index) {
+                        <li class="flex gap-3 text-lg text-zinc-600 leading-relaxed">
+                          <span class="material-symbols-outlined text-primary text-xl shrink-0 mt-1" aria-hidden="true">check_circle</span>
+                          <span><ng-container *ngTemplateOutlet="rich; context: { $implicit: item }" /></span>
+                        </li>
+                      }
+                    </ul>
+                  }
+                  @case ('ol') {
+                    <ol class="space-y-4 mb-6">
+                      @for (item of b.items; track $index; let i = $index) {
+                        <li class="flex gap-4 text-lg text-zinc-600 leading-relaxed">
+                          <span class="shrink-0 w-8 h-8 rounded-full bg-primary/10 text-primary font-black text-sm flex items-center justify-center mt-0.5" aria-hidden="true">{{ i + 1 }}</span>
+                          <span><ng-container *ngTemplateOutlet="rich; context: { $implicit: item }" /></span>
+                        </li>
+                      }
+                    </ol>
+                  }
+                  @case ('box') {
+                    <div role="note" [attr.aria-label]="b.title" class="my-8 rounded-2xl p-6 md:p-8" [class]="boxStyle[b.kind].box">
+                      <p class="flex items-center gap-2 font-label text-xs font-black tracking-widest uppercase mb-4" [class]="boxStyle[b.kind].title">
+                        <span class="material-symbols-outlined text-lg text-primary" aria-hidden="true">{{ boxStyle[b.kind].icon }}</span>{{ b.title }}
+                      </p>
+                      <ul class="space-y-3">
+                        @for (line of b.lines; track $index) {
+                          <li class="leading-relaxed" [class]="boxStyle[b.kind].line"><ng-container *ngTemplateOutlet="rich; context: { $implicit: line }" /></li>
+                        }
+                      </ul>
+                    </div>
+                  }
+                  @case ('table') {
+                    <div class="my-8 overflow-x-auto rounded-2xl border border-zinc-100">
+                      <table class="w-full min-w-[640px] text-left text-sm md:text-base">
+                        <caption class="caption-bottom text-left text-xs text-zinc-500 font-label px-4 py-3">{{ b.caption }}</caption>
+                        <thead class="bg-zinc-50">
+                          <tr>
+                            @for (h of b.head; track $index) {
+                              @if (h) {
+                                <th scope="col" class="p-4 font-black text-zinc-900">{{ h }}</th>
+                              } @else {
+                                <td class="p-4"></td>
+                              }
+                            }
+                          </tr>
+                        </thead>
+                        <tbody>
+                          @for (row of b.rows; track $index) {
+                            <tr class="border-t border-zinc-100 align-top">
+                              @for (cell of row; track $index; let first = $first) {
+                                @if (first) {
+                                  <th scope="row" class="p-4 font-bold text-zinc-900">{{ cell }}</th>
+                                } @else {
+                                  <td class="p-4 text-zinc-600">{{ cell }}</td>
+                                }
+                              }
+                            </tr>
+                          }
+                        </tbody>
+                      </table>
+                    </div>
+                  }
+                }
+              }
+            </section>
+          }
+
+          <!-- FAQ -->
+          <section id="faq" class="scroll-mt-28 mb-16" aria-labelledby="faq-title">
+            <h2 id="faq-title" class="text-2xl md:text-3xl font-black text-zinc-900 leading-tight tracking-tight mb-6">{{ ui().faqTitle }}</h2>
+            <div class="divide-y divide-zinc-100 border-y border-zinc-100">
+              @for (item of g.faq; track item.q; let i = $index) {
+                <details class="group py-5" [open]="i === 0">
+                  <summary class="flex justify-between items-center gap-6 cursor-pointer list-none">
+                    <h3 class="text-lg font-bold text-zinc-900">{{ item.q }}</h3>
+                    <span class="material-symbols-outlined text-primary transition-transform group-open:rotate-45" aria-hidden="true">add</span>
+                  </summary>
+                  <p class="text-zinc-600 leading-relaxed mt-4">{{ item.a }}</p>
+                </details>
+              }
+            </div>
+          </section>
+
+          <!-- Related: calculator, course, consultancy -->
+          <section aria-labelledby="related-title" class="mb-16">
+            <h2 id="related-title" class="text-2xl md:text-3xl font-black text-zinc-900 leading-tight tracking-tight mb-6">{{ ui().relatedTitle }}</h2>
+            <ul class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              @for (r of g.related; track r.href) {
+                <li>
+                  <a [routerLink]="r.href | localize" class="group flex flex-col h-full p-6 bg-zinc-50/60 rounded-2xl border border-zinc-100 hover:border-primary/30 transition-all">
+                    <span class="material-symbols-outlined text-primary text-3xl mb-3" aria-hidden="true">{{ r.icon }}</span>
+                    <span class="text-primary font-label text-[10px] font-black tracking-widest uppercase mb-1">{{ r.label }}</span>
+                    <span class="font-black text-zinc-900 leading-snug mb-2 group-hover:text-primary transition-colors">{{ r.title }}</span>
+                    <span class="text-sm text-zinc-500 leading-relaxed">{{ r.text }}</span>
+                  </a>
+                </li>
+              }
+            </ul>
+          </section>
+
+          <!-- Other guides -->
+          <nav aria-labelledby="more-guides-title">
+            <h2 id="more-guides-title" class="text-sm font-black tracking-widest uppercase text-zinc-900 mb-4">{{ ui().moreGuides }}</h2>
+            <ul class="space-y-3">
+              @for (o of others(); track o.slug) {
+                <li>
+                  <a [routerLink]="('/guides/' + o.slug) | localize" class="group flex items-center gap-3 text-zinc-700 hover:text-primary transition-colors">
+                    <span class="material-symbols-outlined text-primary" aria-hidden="true">{{ o.icon }}</span>
+                    <span class="font-bold">{{ o.title }}</span>
+                    <span class="material-symbols-outlined text-base transition-transform group-hover:translate-x-1" aria-hidden="true">arrow_forward</span>
+                  </a>
+                </li>
+              }
+              <li>
+                <a [routerLink]="'/guides' | localize" class="inline-flex items-center gap-2 text-sm font-bold text-zinc-500 hover:text-primary transition-colors">
+                  <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_back</span>{{ ui().backToGuides }}
+                </a>
+              </li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </article>
+
+    <!-- CTA -->
+    <section class="section-padding bg-zinc-900 text-white relative overflow-hidden" aria-labelledby="guide-cta-title">
+      <div class="absolute -top-24 -right-24 w-96 h-96 bg-primary rounded-full blur-[120px] opacity-20 pointer-events-none"></div>
+      <div class="max-w-3xl mx-auto text-center relative z-10">
+        <h2 id="guide-cta-title" class="text-3xl md:text-5xl font-black tracking-tighter leading-tight mb-6">{{ g.cta.title }}</h2>
+        <p class="text-lg text-zinc-400 mb-10 font-label">{{ g.cta.text }}</p>
+        <div class="flex flex-wrap justify-center gap-4">
+          <a [routerLink]="'/contact' | localize" class="premium-gradient-btn !px-10 !py-5 !text-lg shadow-2xl shadow-primary/30">{{ ui().ctaContact }}</a>
+          <a [routerLink]="'/time-study' | localize"
+            class="flex items-center gap-2 px-8 py-5 rounded-full border border-white/20 font-label font-bold text-white hover:border-primary hover:text-primary transition-all">
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">bar_chart</span>{{ ui().ctaTimeStudy }}
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+} @else {
+  <main class="bg-white pt-32 pb-24 px-6 md:px-8">
+    <div class="max-w-3xl mx-auto text-center">
+      <span class="material-symbols-outlined text-primary text-5xl mb-6 block" aria-hidden="true">menu_book</span>
+      <h1 class="text-4xl md:text-5xl font-black text-zinc-900 tracking-tighter mb-6">{{ ui().notFoundTitle }}</h1>
+      <p class="text-lg text-zinc-500 font-label mb-10">{{ ui().notFoundText }}</p>
+      <a [routerLink]="'/guides' | localize" class="premium-gradient-btn !px-10 !py-5">{{ ui().backToGuides }}</a>
+    </div>
+  </main>
+}

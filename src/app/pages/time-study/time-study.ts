@@ -6,16 +6,20 @@ import { WhyChooseComponent } from '../home/sections/why-choose/why-choose';
 import { VideoPlayerComponent } from '../../shared/components/video-player/video-player';
 import { TIME_STUDY_CONTENT, TIME_STUDY_SHOTS } from './time-study.content';
 import { FILM_TRANSCRIPTS } from './time-study.film-transcript';
+import { LocalizePipe } from '../../shared/pipes/localize.pipe';
+import { usePageSeo } from '../../core/page-seo';
+import { timeStudyJsonLd } from './time-study.jsonld';
 
 @Component({
   selector: 'app-time-study',
   standalone: true,
-  imports: [CommonModule, WhyChooseComponent, VideoPlayerComponent],
+  imports: [LocalizePipe, CommonModule, WhyChooseComponent, VideoPlayerComponent],
   templateUrl: './time-study.html'
 })
 export class TimeStudyComponent {
   private translationService = inject(TranslationService);
   private router = inject(Router);
+  private readonly seo = usePageSeo(lang => ({ ...this.translationService.t().seo.timeStudy, jsonLd: timeStudyJsonLd(lang) }));
 
   c = computed(() => TIME_STUDY_CONTENT[this.translationService.lang()]);
   shots = TIME_STUDY_SHOTS;
@@ -33,10 +37,10 @@ export class TimeStudyComponent {
   }
 
   navigateToContact() {
-    this.router.navigate(['/contact']).then(() => this.scrollToTop());
+    this.router.navigateByUrl(this.translationService.path('/contact')).then(() => this.scrollToTop());
   }
 
   navigateToTeamPlanner() {
-    this.router.navigate(['/teamplanner']).then(() => this.scrollToTop());
+    this.router.navigateByUrl(this.translationService.path('/teamplanner')).then(() => this.scrollToTop());
   }
 }

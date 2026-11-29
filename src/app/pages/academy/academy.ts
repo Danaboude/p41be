@@ -4,6 +4,7 @@ import { RouterLink } from '@angular/router';
 import { TranslationService } from '../../core/services/translation.service';
 import { DataService } from '../../core/services/data.service';
 import { SeoService } from '../../core/services/seo.service';
+import { coursePath } from '../../core/slug';
 
 export interface Course {
   id: string;
@@ -33,16 +34,14 @@ export class AcademyComponent implements OnInit {
   private translationService = inject(TranslationService);
   private dataService = inject(DataService);
   private seoService = inject(SeoService);
+  coursePath = coursePath;
   t = this.translationService.t;
 
   courses = signal<Course[]>([]);
   isLoading = signal(true);
 
   ngOnInit() {
-    this.seoService.updateSeoTags({
-      title: 'P41 Academy - Lean, Six Sigma & Industry 4.0 Training',
-      description: 'Boost your career with our professional training courses in Lean Manufacturing, Six Sigma, Change Management, and Industry 4.0. Practical, expert-led sessions.',
-    });
+    // Title and description come from the route's seoKey (per language), set in App.updateSeo().
     this.dataService.getCourses().subscribe({
       next: (data) => {
         this.courses.set(data);

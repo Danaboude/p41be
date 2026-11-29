@@ -51,23 +51,23 @@ export class HomeComponent implements OnDestroy {
   }
 
   navigateToAbout() {
-    this.router.navigate(['/about']).then(() => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    this.router.navigateByUrl(this.translationService.path('/about')).then(() => window.scrollTo({ top: 0, behavior: 'smooth' }));
   }
 
   navigateToConsultancy() {
-    this.router.navigate(['/consultancy']).then(() => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    this.router.navigateByUrl(this.translationService.path('/consultancy')).then(() => window.scrollTo({ top: 0, behavior: 'smooth' }));
   }
 
   navigateToAcademy() {
-    this.router.navigate(['/academy']).then(() => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    this.router.navigateByUrl(this.translationService.path('/academy')).then(() => window.scrollTo({ top: 0, behavior: 'smooth' }));
   }
 
   navigateToTimeStudy() {
-    this.router.navigate(['/time-study']).then(() => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    this.router.navigateByUrl(this.translationService.path('/time-study')).then(() => window.scrollTo({ top: 0, behavior: 'smooth' }));
   }
 
   navigateToTeamPlanner() {
-    this.router.navigate(['/teamplanner']).then(() => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    this.router.navigateByUrl(this.translationService.path('/teamplanner')).then(() => window.scrollTo({ top: 0, behavior: 'smooth' }));
   }
 
   pauseCarousel()  { this.carouselPaused.set(true);  }

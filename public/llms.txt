@@ -1,0 +1,25 @@
+# P41 Industrial Intelligence
+
+> Belgian shop-floor efficiency firm (Hemiksem, founder Ives De Saeger, since 1995). Time study and error analysis consultancy, Time Study software (time study, line balancing, takt time, cost price per unit, work instructions), TeamPlanner (day planning for field crews) and free P41 Academy courses. Serves Belgium, the Netherlands and Germany. Pages exist in English (root), Dutch (/nl), French (/fr) and German (/de).
+
+## Products and services
+- [Time Study software](https://www.p41.be/time-study): time study, line balancing, takt time, balance loss, cost price per unit and operator work instructions from one dataset.
+- [TeamPlanner](https://www.p41.be/teamplanner): day planning for field crews to the quarter hour: people, teams and vans on one card, warnings, draft invoices.
+- [TeamPlanner for installers](https://www.p41.be/teamplanner/installers): crew scheduling for installers and field technicians.
+- [Consultancy](https://www.p41.be/consultancy): time study, error analysis and practical improvements on the shop floor.
+- [P41 Academy](https://www.p41.be/academy): free online courses on time study, Yamazumi, Lean, Six Sigma Yellow Belt, SMED, FMEA and change management.
+
+## Free calculators
+- [Takt time calculator](https://www.p41.be/tools/takt-time-calculator)
+- [Line balancing calculator with Yamazumi chart](https://www.p41.be/tools/line-balancing-calculator)
+- [Cost price per unit calculator](https://www.p41.be/tools/cost-price-calculator)
+
+## Guides
+- [How to do a time study, step by step](https://www.p41.be/guides/time-study)
+- [Line balancing with a Yamazumi chart](https://www.p41.be/guides/line-balancing)
+- [Takt time vs cycle time vs lead time](https://www.p41.be/guides/takt-cycle-lead-time)
+
+## Company
+- [About P41 and Ives De Saeger](https://www.p41.be/about)
+- [Contact](https://www.p41.be/contact): ives@p41.be, +32 496 16 65 54
+- [Legal notice](https://www.p41.be/impressum)

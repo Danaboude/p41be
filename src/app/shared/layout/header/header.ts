@@ -4,11 +4,13 @@ import { Router, NavigationEnd, RouterLink } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { filter, map } from 'rxjs';
 import { TranslationService } from '../../../core/services/translation.service';
+import { LANGS, LANG_LABEL, isEnglishOnly, localizePath, stripLang } from '../../../core/i18n/lang';
+import { LocalizePipe } from '../../../shared/pipes/localize.pipe';
 
 @Component({
   selector: 'app-header',
   standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [LocalizePipe, CommonModule, RouterLink],
   templateUrl: './header.html',
   styleUrls: ['./header.css']
 })
@@ -30,40 +32,48 @@ export class HeaderComponent {
       filter(e => e instanceof NavigationEnd),
       map(e => (e as NavigationEnd).urlAfterRedirects)
     ),
-    { initialValue: this.router.url }
+    { initialValue: this.router.url },
   );
 
+  /** Current path without the language prefix, so '/nl/time-study' counts as '/time-study'. */
+  private path = computed(() => stripLang(this.currentUrl()));
+
   /** True only on the homepage */
-  isHome = computed(() => this.currentUrl().split(/[?#]/)[0] === '/' || this.currentUrl().split(/[?#]/)[0] === '');
+  isHome = computed(() => this.path() === '/');
 
   /** True when on any /academy route */
-  isAcademy = computed(() => this.currentUrl().startsWith('/academy'));
+  isAcademy = computed(() => this.path().startsWith('/academy'));
 
   /** True when on /blog route */
-  isBlog = computed(() => this.currentUrl().startsWith('/blog'));
+  isBlog = computed(() => this.path().startsWith('/blog'));
 
   /** True when on /about route */
-  isAbout = computed(() => this.currentUrl().startsWith('/about'));
+  isAbout = computed(() => this.path().startsWith('/about'));
 
   /** True when on /consultancy route */
-  isConsultancy = computed(() => this.currentUrl().startsWith('/consultancy'));
+  isConsultancy = computed(() => this.path().startsWith('/consultancy'));
 
   /** True when on /contact route */
-  isContact = computed(() => this.currentUrl().startsWith('/contact'));
+  isContact = computed(() => this.path().startsWith('/contact'));
 
   /** True when on /time-study route */
-  isTimeStudy = computed(() => this.currentUrl().startsWith('/time-study'));
+  isTimeStudy = computed(() => this.path().startsWith('/time-study'));
 
   /** True when on /teamplanner route */
-  isTeamPlanner = computed(() => this.currentUrl().startsWith('/teamplanner'));
+  isTeamPlanner = computed(() => this.path().startsWith('/teamplanner'));
 
   /** True when on any product page, used to highlight the "Products" nav item */
   isProducts = computed(() => this.isTimeStudy() || this.isTeamPlanner());
 
-  switchLang() {
-    const nextLang = this.currentLang() === 'en' ? 'nl' : 'en';
-    this.translationService.setLang(nextLang);
-  }
+  /**
+   * Language menu: links to the same page in each language. Blog posts and course pages
+   * are English only, so from there the other languages go to the blog or academy overview.
+   */
+  langLinks = computed(() => {
+    const path = this.path();
+    const base = isEnglishOnly(path) ? '/' + path.split('/')[1] : path;
+    return LANGS.map(l => ({ lang: l, code: l.toUpperCase(), label: LANG_LABEL[l], href: l === 'en' && isEnglishOnly(path) ? path : localizePath(base, l) }));
+  });
 
   private scrollToTop() {
     if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -76,35 +86,35 @@ export class HeaderComponent {
   }
 
   navigateToConsultancy() {
-    this.router.navigate(['/consultancy']).then(() => this.scrollToTop());
+    this.router.navigateByUrl(this.translationService.path('/consultancy')).then(() => this.scrollToTop());
   }
 
   navigateToAcademy() {
-    this.router.navigate(['/academy']).then(() => this.scrollToTop());
+    this.router.navigateByUrl(this.translationService.path('/academy')).then(() => this.scrollToTop());
   }
 
   navigateToBlog() {
-    this.router.navigate(['/blog']).then(() => this.scrollToTop());
+    this.router.navigateByUrl(this.translationService.path('/blog')).then(() => this.scrollToTop());
   }
 
   navigateToAbout() {
-    this.router.navigate(['/about']).then(() => this.scrollToTop());
+    this.router.navigateByUrl(this.translationService.path('/about')).then(() => this.scrollToTop());
   }
 
   navigateToContact() {
-    this.router.navigate(['/contact']).then(() => this.scrollToTop());
+    this.router.navigateByUrl(this.translationService.path('/contact')).then(() => this.scrollToTop());
   }
 
   navigateToTimeStudy() {
-    this.router.navigate(['/time-study']).then(() => this.scrollToTop());
+    this.router.navigateByUrl(this.translationService.path('/time-study')).then(() => this.scrollToTop());
   }
 
   navigateToTeamPlanner() {
-    this.router.navigate(['/teamplanner']).then(() => this.scrollToTop());
+    this.router.navigateByUrl(this.translationService.path('/teamplanner')).then(() => this.scrollToTop());
   }
 
   navigateHome() {
-    this.router.navigate(['']).then(() => this.scrollToTop());
+    this.router.navigateByUrl(this.translationService.path('/')).then(() => this.scrollToTop());
   }
 }
 

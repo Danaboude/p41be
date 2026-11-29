@@ -14,7 +14,7 @@
         <p class="text-lg md:text-xl text-zinc-500 max-w-xl mb-10 leading-relaxed font-label">{{ c().desc }}</p>
         <div class="flex flex-wrap gap-4 items-center">
           <button (click)="navigateToContact()" class="premium-gradient-btn !px-10 !py-5 !text-lg shadow-2xl shadow-primary/20">{{ c().cta1 }}</button>
-          <a href="/teamplanner#film"
+          <a [href]="'/teamplanner#film' | localize"
             class="flex items-center gap-2 px-8 py-5 rounded-full border border-zinc-200 font-label font-bold text-zinc-700 hover:border-primary hover:text-primary transition-all">
             <span class="material-symbols-outlined text-lg">play_circle</span>{{ c().cta2 }}
           </a>
@@ -287,7 +287,7 @@
       <p class="text-zinc-600 font-label">
         <span class="material-symbols-outlined text-primary align-middle text-lg mr-2">timer</span>{{ c().cross_link_text }}
       </p>
-      <a href="/time-study" (click)="$event.preventDefault(); navigateToTimeStudy()" class="text-primary font-bold flex items-center gap-2 hover:gap-4 transition-all">
+      <a [href]="'/time-study' | localize" (click)="$event.preventDefault(); navigateToTimeStudy()" class="text-primary font-bold flex items-center gap-2 hover:gap-4 transition-all">
         {{ c().cross_link_cta }} <span class="material-symbols-outlined">arrow_forward</span>
       </a>
     </div>

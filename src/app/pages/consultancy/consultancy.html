@@ -27,7 +27,7 @@
         </p>
 
         <div class="flex flex-wrap gap-4">
-          <a routerLink="/contact" class="premium-gradient-btn !px-10 !py-5 !text-lg shadow-2xl shadow-primary/20">
+          <a [routerLink]="'/contact' | localize" class="premium-gradient-btn !px-10 !py-5 !text-lg shadow-2xl shadow-primary/20">
             {{ t().consultancy_page.cta1 }}
           </a>
           <div class="flex items-center gap-4 px-6 py-4 rounded-full border border-zinc-100 bg-zinc-50/50">
@@ -185,7 +185,7 @@
       <p class="text-xl text-zinc-500 mb-12 max-w-2xl mx-auto font-label">
         {{ t().consultancy_page.final_cta_desc }}
       </p>
-      <a routerLink="/contact"
+      <a [routerLink]="'/contact' | localize"
         class="premium-gradient-btn !px-12 !py-6 !text-xl shadow-2xl shadow-primary/30 hover:scale-105 active:scale-95 transition-all">
         {{ t().consultancy_page.final_cta_button }}
       </a>

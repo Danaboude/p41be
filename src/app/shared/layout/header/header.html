@@ -2,7 +2,7 @@
   [class]="'relative z-[60] px-6 py-3 flex justify-between items-center max-w-[96%] mx-auto my-3 rounded-2xl animate-fade-in border border-white/30 backdrop-blur-2xl shadow-[0_4px_40px_rgba(33,85,157,0.08)] ' + 
   (isBlog() ? 'bg-white/90' : 'bg-white/75')">
   
-  <a routerLink="/" (click)="afterNav()" aria-label="P41 home" class="flex items-center gap-2 cursor-pointer group relative z-10">
+  <a [routerLink]="'/' | localize" (click)="afterNav()" aria-label="P41 home" class="flex items-center gap-2 cursor-pointer group relative z-10">
     <div
       class="bg-white/50 p-1 rounded-lg backdrop-blur-sm border border-white/20 group-hover:border-primary/30 transition-all duration-500">
       <img width="210" height="375" [src]="isAcademy() ? 'logo-Y.jpg' : (isBlog() ? 'logo-R.jpg' : 'logo.jpg')" alt="P41 Logo"
@@ -11,7 +11,7 @@
   </a>
 
   <div class="hidden md:flex items-center gap-10 relative z-10">
-    <a routerLink="/" (click)="afterNav()"
+    <a [routerLink]="'/' | localize" (click)="afterNav()"
       [class]="isHome()
       ? 'text-primary border-b-2 border-primary pb-1 font-label font-bold tracking-tight hover:opacity-80 transition-all cursor-pointer relative after:absolute after:bottom-0 after:left-0 after:w-full after:h-[2px] after:bg-primary after:scale-x-100'
       : 'text-on-surface-variant font-label font-bold transition-all hover:-translate-y-0.5 cursor-pointer ' + 
@@ -31,7 +31,7 @@
       <div
         class="absolute left-1/2 -translate-x-1/2 top-full pt-3 w-64 opacity-0 invisible translate-y-2 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 transition-all duration-300 z-20">
         <div class="bg-white rounded-2xl shadow-2xl shadow-zinc-300/40 border border-zinc-100 overflow-hidden p-2">
-          <a routerLink="/time-study" (click)="afterNav()"
+          <a [routerLink]="'/time-study' | localize" (click)="afterNav()"
             [class]="'flex items-start gap-3 rounded-xl p-3 cursor-pointer transition-colors ' + (isTimeStudy() ? 'bg-primary/5' : 'hover:bg-zinc-50')">
             <span class="material-symbols-outlined text-primary text-xl mt-0.5">timer</span>
             <span class="flex flex-col">
@@ -39,7 +39,7 @@
               <span class="text-xs text-zinc-500">{{ t().nav.timeStudyTagline }}</span>
             </span>
           </a>
-          <a routerLink="/teamplanner" (click)="afterNav()"
+          <a [routerLink]="'/teamplanner' | localize" (click)="afterNav()"
             [class]="'flex items-start gap-3 rounded-xl p-3 cursor-pointer transition-colors ' + (isTeamPlanner() ? 'bg-primary/5' : 'hover:bg-zinc-50')">
             <span class="material-symbols-outlined text-primary text-xl mt-0.5">groups</span>
             <span class="flex flex-col">
@@ -51,31 +51,31 @@
       </div>
     </div>
 
-    <a routerLink="/consultancy" (click)="afterNav()"
+    <a [routerLink]="'/consultancy' | localize" (click)="afterNav()"
       [class]="isConsultancy()
       ? 'text-primary border-b-2 border-primary pb-1 font-label font-bold tracking-tight hover:opacity-80 transition-all cursor-pointer relative after:absolute after:bottom-0 after:left-0 after:w-full after:h-[2px] after:bg-primary after:scale-x-100'
       : 'text-on-surface-variant font-label font-bold transition-all hover:-translate-y-0.5 cursor-pointer ' + 
         (isAcademy() ? 'hover:text-[#D4A843]' : (isBlog() ? 'hover:text-[#E53935]' : 'hover:text-primary'))">{{
       t().nav.consultancy
       }}</a>
-    <a routerLink="/academy" (click)="afterNav()"
+    <a [routerLink]="'/academy' | localize" (click)="afterNav()"
       [class]="isAcademy()
       ? 'text-[#D4A843] border-b-2 border-[#D4A843] pb-1 font-label font-bold tracking-tight hover:opacity-80 transition-all cursor-pointer relative after:absolute after:bottom-0 after:left-0 after:w-full after:h-[2px] after:bg-[#D4A843] after:scale-x-100'
       : 'text-on-surface-variant font-label font-bold transition-all hover:-translate-y-0.5 cursor-pointer ' + 
         (isBlog() ? 'hover:text-[#E53935]' : 'hover:text-primary')">{{ t().nav.academy
       }}</a>
-    <a routerLink="/blog" (click)="afterNav()"
+    <a [routerLink]="'/blog' | localize" (click)="afterNav()"
       [class]="isBlog()
       ? 'text-[#E53935] border-b-2 border-[#E53935] pb-1 font-label font-bold tracking-tight hover:opacity-80 transition-all cursor-pointer relative after:absolute after:bottom-0 after:left-0 after:w-full after:h-[2px] after:bg-[#E53935] after:scale-x-100'
       : 'text-on-surface-variant font-label font-bold transition-all hover:-translate-y-0.5 cursor-pointer ' + 
         (isAcademy() ? 'hover:text-[#D4A843]' : 'hover:text-[#E53935]')">{{ t().nav.blog
       }}</a>
-    <a routerLink="/about" (click)="afterNav()" [class]="isAbout()
+    <a [routerLink]="'/about' | localize" (click)="afterNav()" [class]="isAbout()
       ? 'text-primary border-b-2 border-primary pb-1 font-label font-bold tracking-tight hover:opacity-80 transition-all cursor-pointer relative after:absolute after:bottom-0 after:left-0 after:w-full after:h-[2px] after:bg-primary after:scale-x-100'
       : 'text-on-surface-variant font-label font-bold transition-all hover:-translate-y-0.5 cursor-pointer ' + 
         (isAcademy() ? 'hover:text-[#D4A843]' : (isBlog() ? 'hover:text-[#E53935]' : 'hover:text-primary'))">{{ t().nav.about
       }}</a>
-    <a routerLink="/contact" (click)="afterNav()" [class]="isContact()
+    <a [routerLink]="'/contact' | localize" (click)="afterNav()" [class]="isContact()
       ? 'text-primary border-b-2 border-primary pb-1 font-label font-bold tracking-tight hover:opacity-80 transition-all cursor-pointer relative after:absolute after:bottom-0 after:left-0 after:w-full after:h-[2px] after:bg-primary after:scale-x-100'
       : 'text-on-surface-variant font-label font-bold transition-all hover:-translate-y-0.5 cursor-pointer ' + 
         (isAcademy() ? 'hover:text-[#D4A843]' : (isBlog() ? 'hover:text-[#E53935]' : 'hover:text-primary'))">{{ t().nav.contact
@@ -85,16 +85,12 @@
   <div class="flex items-center gap-6">
     <div
       class="flex items-center gap-1 bg-zinc-100/50 p-1 rounded-xl border border-zinc-200/50 backdrop-blur-md">
-      <button (click)="translationService.setLang('en')"
-        [class]="'px-3 py-1.5 rounded-lg text-[10px] font-black transition-all duration-300 ' + 
-        (currentLang() === 'en' ? 'bg-white text-primary shadow-sm' : 'text-zinc-400 hover:text-zinc-600')">
-        EN
-      </button>
-      <button (click)="translationService.setLang('nl')"
-        [class]="'px-3 py-1.5 rounded-lg text-[10px] font-black transition-all duration-300 ' + 
-        (currentLang() === 'nl' ? 'bg-white text-primary shadow-sm' : 'text-zinc-400 hover:text-zinc-600')">
-        NL
-      </button>
+      @for (l of langLinks(); track l.lang) {
+        <a [routerLink]="l.href" [attr.hreflang]="l.lang" [attr.lang]="l.lang" [attr.aria-label]="l.label"
+          [attr.aria-current]="currentLang() === l.lang ? 'true' : null" (click)="afterNav()"
+          [class]="'px-2.5 py-1.5 rounded-lg text-[10px] font-black transition-all duration-300 ' +
+          (currentLang() === l.lang ? 'bg-white text-primary shadow-sm' : 'text-zinc-400 hover:text-zinc-600')">{{ l.code }}</a>
+      }
     </div>
 
     <!-- Mobile menu button -->
@@ -107,16 +103,16 @@
 <!-- Mobile Menu Overlay -->
 <div *ngIf="isMobileMenuOpen()" class="md:hidden fixed inset-0 z-50 bg-white/95 backdrop-blur-md pt-24 px-6 overflow-y-auto">
   <div class="flex flex-col gap-6 items-center text-xl mt-12 pb-12">
-    <a routerLink="/" (click)="afterNav()" class="font-label font-bold text-zinc-900 cursor-pointer">{{ t().nav.home }}</a>
+    <a [routerLink]="'/' | localize" (click)="afterNav()" class="font-label font-bold text-zinc-900 cursor-pointer">{{ t().nav.home }}</a>
     <div class="flex flex-col items-center gap-4">
       <span class="font-label font-bold text-zinc-500">{{ t().nav.products }}</span>
-      <a routerLink="/time-study" (click)="afterNav()" class="font-label text-zinc-900 cursor-pointer">{{ t().nav.timeStudy }}</a>
-      <a routerLink="/teamplanner" (click)="afterNav()" class="font-label text-zinc-900 cursor-pointer">{{ t().nav.teamPlanner }}</a>
+      <a [routerLink]="'/time-study' | localize" (click)="afterNav()" class="font-label text-zinc-900 cursor-pointer">{{ t().nav.timeStudy }}</a>
+      <a [routerLink]="'/teamplanner' | localize" (click)="afterNav()" class="font-label text-zinc-900 cursor-pointer">{{ t().nav.teamPlanner }}</a>
     </div>
-    <a routerLink="/consultancy" (click)="afterNav()" class="font-label font-bold text-zinc-900 cursor-pointer">{{ t().nav.consultancy }}</a>
-    <a routerLink="/academy" (click)="afterNav()" class="font-label font-bold text-zinc-900 cursor-pointer">{{ t().nav.academy }}</a>
-    <a routerLink="/blog" (click)="afterNav()" class="font-label font-bold text-zinc-900 cursor-pointer">{{ t().nav.blog }}</a>
-    <a routerLink="/about" (click)="afterNav()" class="font-label font-bold text-zinc-900 cursor-pointer">{{ t().nav.about }}</a>
-    <a routerLink="/contact" (click)="afterNav()" class="font-label font-bold text-zinc-900 cursor-pointer">{{ t().nav.contact }}</a>
+    <a [routerLink]="'/consultancy' | localize" (click)="afterNav()" class="font-label font-bold text-zinc-900 cursor-pointer">{{ t().nav.consultancy }}</a>
+    <a [routerLink]="'/academy' | localize" (click)="afterNav()" class="font-label font-bold text-zinc-900 cursor-pointer">{{ t().nav.academy }}</a>
+    <a [routerLink]="'/blog' | localize" (click)="afterNav()" class="font-label font-bold text-zinc-900 cursor-pointer">{{ t().nav.blog }}</a>
+    <a [routerLink]="'/about' | localize" (click)="afterNav()" class="font-label font-bold text-zinc-900 cursor-pointer">{{ t().nav.about }}</a>
+    <a [routerLink]="'/contact' | localize" (click)="afterNav()" class="font-label font-bold text-zinc-900 cursor-pointer">{{ t().nav.contact }}</a>
   </div>
 </div>

@@ -1,16 +1,18 @@
 import { Component, inject, OnInit, signal, computed } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { CommonModule, Location } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
 import { DataService } from '../../../core/services/data.service';
 import { NotificationService } from '../../../core/services/notification.service';
 import { SeoService } from '../../../core/services/seo.service';
+import { slugify, coursePath } from '../../../core/slug';
+import { LocalizePipe } from '../../../shared/pipes/localize.pipe';
 
 @Component({
   selector: 'app-course-detail',
   standalone: true,
-  imports: [CommonModule, RouterLink, ReactiveFormsModule],
+  imports: [LocalizePipe, CommonModule, RouterLink, ReactiveFormsModule],
   templateUrl: './course-detail.html',
   styleUrls: ['./course-detail.css']
 })
@@ -21,6 +23,8 @@ export class CourseDetailComponent implements OnInit {
   private http = inject(HttpClient);
   private notificationService = inject(NotificationService);
   private seoService = inject(SeoService);
+  private location = inject(Location);
+  coursePath = coursePath;
 
   checkoutForm: FormGroup;
   showCheckout = signal(false);
@@ -96,30 +100,66 @@ export class CourseDetailComponent implements OnInit {
     this.dataService.getCourses().subscribe({
       next: (courses) => {
         this.allCourses.set(courses);
-        const found = courses.find(c => c.id === courseId);
+        // Courses are addressed by a slug made from the title; old id links still resolve.
+        const found = courses.find(c => slugify(c.title) === courseId) || courses.find(c => c.id === courseId);
         this.course.set(found || null);
-        
+
         if (found) {
+          const path = coursePath(found);
+          const url = 'https://www.p41.be' + path;
+          // Old /academy/<id> link opened in the browser: show the readable URL.
+          if (courseId !== path.split('/').pop() && typeof window !== 'undefined') {
+            this.location.replaceState(path);
+          }
+          const description = found.description || found.shortDescription;
+          const free = this.isFree();
           this.seoService.updateSeoTags({
             title: `${found.title} | P41 Academy`,
-            description: found.description || found.shortDescription,
-            image: found.image ? `https://www.p41.be/${found.image}` : undefined,
-            type: 'video.other',
+            description,
+            url,
+            image: found.image ? new URL(found.image, 'https://www.p41.be/').href : undefined,
             jsonLd: {
               '@context': 'https://schema.org',
-              '@type': 'Course',
-              'name': found.title,
-              'description': found.description || found.shortDescription,
-              'provider': {
-                '@type': 'Organization',
-                '@id': 'https://www.p41.be/#organization',
-                'name': 'P41 Industrial Intelligence',
-                'url': 'https://www.p41.be'
-              }
+              '@graph': [
+                {
+                  '@type': 'Course',
+                  '@id': url + '#course',
+                  name: found.title,
+                  description,
+                  url,
+                  inLanguage: 'en',
+                  ...(found.level ? { educationalLevel: found.level } : {}),
+                  ...(Array.isArray(found.whatYouLearn) && found.whatYouLearn.length ? { teaches: found.whatYouLearn } : {}),
+                  ...(found.image ? { image: new URL(found.image, 'https://www.p41.be/').href } : {}),
+                  provider: { '@type': 'Organization', '@id': 'https://www.p41.be/#organization', name: 'P41 Industrial Intelligence', url: 'https://www.p41.be' },
+                  instructor: { '@type': 'Person', name: found.instructor || 'Ives De Saeger' },
+                  offers: {
+                    '@type': 'Offer',
+                    category: free ? 'Free' : 'Paid',
+                    price: free ? 0 : (parseFloat(String(found.price).replace(/[^0-9.,]/g, '').replace(',', '.')) || undefined),
+                    priceCurrency: 'EUR',
+                    availability: 'https://schema.org/InStock',
+                    url
+                  },
+                  hasCourseInstance: {
+                    '@type': 'CourseInstance',
+                    courseMode: 'Online',
+                    inLanguage: 'en'
+                  }
+                },
+                {
+                  '@type': 'BreadcrumbList',
+                  itemListElement: [
+                    { '@type': 'ListItem', position: 1, name: 'P41', item: 'https://www.p41.be/' },
+                    { '@type': 'ListItem', position: 2, name: 'Academy', item: 'https://www.p41.be/academy' },
+                    { '@type': 'ListItem', position: 3, name: found.title, item: url }
+                  ]
+                }
+              ]
             }
           });
         }
-        
+
         this.isLoading.set(false);
       },
       error: () => this.isLoading.set(false)

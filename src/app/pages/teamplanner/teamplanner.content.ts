@@ -1,3 +1,6 @@
+import type { Lang } from '../../core/i18n/lang';
+import { TEAMPLANNER_FR } from '../../core/i18n/fr-pages';
+import { TEAMPLANNER_DE } from '../../core/i18n/de-pages';
 // Page copy for /teamplanner (EN + NL, NL in Flemish with informal "je").
 // Source of truth: teamplanner-page-handoff/BRIEF.md (claims guardrails §4 and §6).
 // Say "warns you", never "prevents all errors" or an absolute "never blocks". No competitor names.
@@ -149,7 +152,7 @@ const en = {
   cross_link_cta: 'Explore Time Study'
 };
 
-type TpContent = typeof en;
+export type TpContent = typeof en;
 
 const nl: TpContent = {
   tag: 'TeamPlanner',
@@ -262,4 +265,4 @@ const nl: TpContent = {
   cross_link_cta: 'Ontdek Time Study'
 };
 
-export const TEAMPLANNER_CONTENT = { en, nl };
+export const TEAMPLANNER_CONTENT: Record<Lang, TpContent> = { en, nl, fr: TEAMPLANNER_FR, de: TEAMPLANNER_DE };

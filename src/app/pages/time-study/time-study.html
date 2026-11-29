@@ -21,7 +21,7 @@
           <button (click)="navigateToContact()" class="premium-gradient-btn !px-10 !py-5 !text-lg shadow-2xl shadow-primary/20">
             {{ c().cta1 }}
           </button>
-          <a href="/time-study#video"
+          <a [href]="'/time-study#video' | localize"
             class="flex items-center gap-2 px-8 py-5 rounded-full border border-zinc-200 font-label font-bold text-zinc-700 hover:border-primary hover:text-primary transition-all">
             <span class="material-symbols-outlined text-lg">play_circle</span>
             {{ c().cta2 }}
@@ -224,7 +224,7 @@
         <span class="material-symbols-outlined text-primary align-middle text-lg mr-2">groups</span>
         {{ c().cross_link_text }}
       </p>
-      <a href="/teamplanner" (click)="$event.preventDefault(); navigateToTeamPlanner()" class="text-primary font-bold flex items-center gap-2 hover:gap-4 transition-all">
+      <a [href]="'/teamplanner' | localize" (click)="$event.preventDefault(); navigateToTeamPlanner()" class="text-primary font-bold flex items-center gap-2 hover:gap-4 transition-all">
         {{ c().cross_link_cta }} <span class="material-symbols-outlined">arrow_forward</span>
       </a>
     </div>

@@ -27,7 +27,7 @@
           </p>
 
           <div class="flex flex-wrap gap-8 items-center">
-            <a [routerLink]="['/academy', featuredCourse.id]" class="bg-[#D4A843] text-white font-label font-bold px-10 py-5 rounded-2xl flex items-center gap-3 hover:translate-x-2 transition-all shadow-xl shadow-[#D4A843]/20">
+            <a [routerLink]="coursePath(featuredCourse)" class="bg-[#D4A843] text-white font-label font-bold px-10 py-5 rounded-2xl flex items-center gap-3 hover:translate-x-2 transition-all shadow-xl shadow-[#D4A843]/20">
               Enroll Now
               <span class="material-symbols-outlined">arrow_forward</span>
             </a>
@@ -61,7 +61,7 @@
 
               <span class="text-2xl font-black text-[#D4A843]">{{ featuredCourse.price }}</span>
             </div>
-            <a [routerLink]="['/academy', featuredCourse.id]" class="academy-btn block text-center w-full !py-3">
+            <a [routerLink]="coursePath(featuredCourse)" class="academy-btn block text-center w-full !py-3">
               Enroll Now
             </a>
           </div>
@@ -94,7 +94,7 @@
       <!-- Course Grid -->
       <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
         <a *ngFor="let course of courses()"
-           [routerLink]="['/academy', course.id]"
+           [routerLink]="coursePath(course)"
            class="course-card course-card--compact group cursor-pointer block">
 
           <!-- Image -->
