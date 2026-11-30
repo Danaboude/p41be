@@ -90,9 +90,10 @@ export class SeoService {
     if (jsonLd) {
       this.setJsonLd(jsonLd);
     } else {
-      // Default Organization Schema
+      // Default schema: Organization + WebSite
       this.setJsonLd({
         '@context': 'https://schema.org',
+        '@graph': [{
         '@type': 'Organization',
         '@id': 'https://www.p41.be/#organization',
         'name': 'P41 Industrial Intelligence',
@@ -133,6 +134,15 @@ export class SeoService {
           'areaServed': ['BE', 'NL', 'DE'],
           'availableLanguage': ['en', 'nl']
         }
+      }, {
+        '@type': 'WebSite',
+        '@id': 'https://www.p41.be/#website',
+        'url': 'https://www.p41.be/',
+        'name': 'P41 Industrial Intelligence',
+        'alternateName': 'P41',
+        'inLanguage': ['en', 'nl', 'fr', 'de'],
+        'publisher': { '@id': 'https://www.p41.be/#organization' }
+      }]
       });
     }
   }

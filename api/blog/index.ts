@@ -20,7 +20,13 @@ export function validatePost(body: any) {
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) throw new Error('Use lowercase letters, numbers and hyphens for the slug.');
   const image = typeof body.image === 'string' ? body.image.trim() : '';
   if (image && !/^(https:\/\/|\/?[a-zA-Z0-9])/.test(image)) throw new Error('Enter a valid image path or HTTPS URL.');
-  return { title: body.title.trim(), slug, excerpt: body.excerpt.trim(), content: body.content,
+  const optional = (key: string, max: number) => {
+    const v = typeof body[key] === 'string' ? body[key].trim() : '';
+    if (v.length > max) throw new Error(`${key} is too long (max ${max} characters).`);
+    return v || null;
+  };
+  const seo = { seoTitle: optional('seoTitle', 80), seoDescription: optional('seoDescription', 200), imageAlt: optional('imageAlt', 160) };
+  return { ...seo, title: body.title.trim(), slug, excerpt: body.excerpt.trim(), content: body.content,
     image: image || 'ives front look.jpg', date, readTime: body.readTime.trim(), tags: body.tags,
     kind: body.kind || 'ARTICLE', sourceUrl: body.sourceUrl || null, videoUrl,
     dateApproximate: body.dateApproximate === true };
@@ -47,6 +53,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       }
       const posts = await prisma.blogPost.findMany();
       posts.sort((a, b) => (Date.parse(b.date) || 0) - (Date.parse(a.date) || 0) || b.createdAt.getTime() - a.createdAt.getTime());
+      // ?summary=1: list fields only. Public list pages use this so the full text of every post
+      // is not embedded in each prerendered page; the admin still loads full posts.
+      if (req.query['summary']) return res.status(200).json(posts.map(({ content, ...rest }) => rest));
       return res.status(200).json(posts);
     }
     if (req.method === 'DELETE') {

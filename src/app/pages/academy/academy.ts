@@ -12,6 +12,7 @@ export interface Course {
   subtitle: string;
   description: string;
   image: string;
+  imageAlt?: string | null;
   duration: string;
   level: string;
   modules?: any[];

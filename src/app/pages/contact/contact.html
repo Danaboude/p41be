@@ -140,22 +140,22 @@
             <h4 class="text-xs font-label uppercase tracking-widest text-zinc-400 font-black mb-6">{{
               t().contact.info.social }}</h4>
             <div class="flex gap-4">
-              <a href="https://www.linkedin.com/company/p41-partners-in-process-innovation/" target="_blank"
+              <a href="https://www.linkedin.com/company/p41-partners-in-process-innovation/" target="_blank" rel="noopener" aria-label="P41 on LinkedIn"
                 class="w-12 h-12 rounded-full bg-zinc-900 flex items-center justify-center text-white hover:bg-primary transition-all duration-300">
-                <i class="fab fa-linkedin"></i>
+                <app-social-icon name="linkedin"></app-social-icon>
               </a>
-              <a href="https://www.linkedin.com/in/ivesdesaeger/" target="_blank"
+              <a href="https://www.linkedin.com/in/ivesdesaeger/" target="_blank" rel="noopener" aria-label="Ives De Saeger on LinkedIn"
                 class="w-12 h-12 rounded-full bg-zinc-900 flex items-center justify-center text-white hover:bg-primary transition-all duration-300">
-                <i class="fab fa-linkedin-in"></i>
+                <app-social-icon name="linkedin-in"></app-social-icon>
               </a>
-              <a href="https://x.com/inventives" target="_blank"
+              <a href="https://x.com/inventives" target="_blank" rel="noopener" aria-label="X (Twitter)"
                 class="w-12 h-12 rounded-full bg-zinc-900 flex items-center justify-center text-white hover:bg-primary transition-all duration-300">
-                <i class="fab fa-x-twitter"></i>
+                <app-social-icon name="x"></app-social-icon>
               </a>
               <a href="https://api.whatsapp.com/send?phone=+32%20496%20166%20554&text=Hi,%20I%20contacted%20you%20through%20your%20website."
-                target="_blank"
+                target="_blank" rel="noopener" aria-label="WhatsApp"
                 class="w-12 h-12 rounded-full bg-zinc-900 flex items-center justify-center text-white hover:bg-primary transition-all duration-300">
-                <i class="fab fa-whatsapp"></i>
+                <app-social-icon name="whatsapp"></app-social-icon>
               </a>
             </div>
           </div>
@@ -186,7 +186,7 @@
 
   <!-- Visual Accent Section -->
   <section class="h-[40vh] relative overflow-hidden">
-    <img loading="lazy" decoding="async" width="1920" height="1282" src="crossroads-room.webp" class="w-full h-full object-cover grayscale" alt="Industrial Environment">
+    <img loading="lazy" decoding="async" width="1920" height="1282" src="crossroads-room.webp" srcset="crossroads-room-640.webp 640w, crossroads-room-960.webp 960w, crossroads-room.webp 1920w" sizes="(min-width: 1024px) 50vw, 100vw" class="w-full h-full object-cover grayscale" alt="Industrial Environment">
     <div class="absolute inset-0 bg-primary/20 mix-blend-multiply opacity-40"></div>
     <div class="absolute inset-0 bg-gradient-to-b from-zinc-50/30 to-white"></div>
   </section>

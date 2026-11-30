@@ -1,4 +1,5 @@
 import { Component, inject, computed } from '@angular/core';
+import { SocialIconComponent } from '../../components/social-icon/social-icon';
 import { CommonModule } from '@angular/common';
 import { Router, NavigationEnd, RouterLink } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
@@ -18,7 +19,7 @@ import { LocalizePipe } from '../../../shared/pipes/localize.pipe';
 @Component({
   selector: 'app-footer',
   standalone: true,
-  imports: [LocalizePipe, CommonModule, RouterLink],
+  imports: [LocalizePipe, CommonModule, RouterLink, SocialIconComponent],
   templateUrl: './footer.html',
   styleUrls: ['./footer.css']
 })

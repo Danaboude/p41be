@@ -7,7 +7,7 @@ import { SeoService } from './services/seo.service';
 import { TranslationService } from './services/translation.service';
 import type { Lang } from './i18n/lang';
 
-export interface PageSeo { title: string; description: string; jsonLd?: object; }
+export interface PageSeo { title: string; description: string; jsonLd?: object; image?: string; }
 
 /** Call from a component field initializer or constructor (needs an injection context). */
 export function usePageSeo(build: (lang: Lang, url: string) => PageSeo | null): void {
@@ -17,5 +17,5 @@ export function usePageSeo(build: (lang: Lang, url: string) => PageSeo | null): 
   const path = '/' + route.snapshot.pathFromRoot.flatMap(r => r.url.map(s => s.path)).filter(Boolean).join('/');
   const url = 'https://www.p41.be' + (path === '/' ? '/' : path);
   const data = build(lang, url);
-  if (data) seo.updateSeoTags({ title: data.title, description: data.description, url, jsonLd: data.jsonLd });
+  if (data) seo.updateSeoTags({ title: data.title, description: data.description, url, jsonLd: data.jsonLd, image: data.image });
 }

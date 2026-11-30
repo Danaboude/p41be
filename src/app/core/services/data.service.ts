@@ -43,6 +43,11 @@ export class DataService {
     return this.http.get<any[]>('/api/blog');
   }
 
+  /** List fields only (no content): for public list pages. */
+  getBlogSummaries(): Observable<any[]> {
+    return this.http.get<any[]>('/api/blog?summary=1');
+  }
+
   getBlogPost(slug: string): Observable<any> {
     return this.http.get<any>(`/api/blog?slug=${slug}`);
   }
@@ -57,17 +62,6 @@ export class DataService {
 
   deleteBlogPost(id: string): Observable<any> {
     return this.http.delete<any>(`/api/blog?id=${id}`, { headers: this.getHeaders() });
-  }
-
-  // Upload Image
-  uploadImage(file: File): Observable<any> {
-    return this.http.post<any>('/api/upload', file, {
-      headers: {
-        ...this.getHeaders(),
-        'x-filename': file.name,
-        'Content-Type': file.type
-      }
-    });
   }
 
   // Lead Submission

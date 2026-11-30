@@ -8,7 +8,7 @@ import { LocalizePipe } from '../../shared/pipes/localize.pipe';
 import { usePageSeo } from '../../core/page-seo';
 import {
   GUIDES, GUIDE_SLUGS, GUIDE_UI, GUIDE_DATE, GuideBoxKind, GuideLink, Inline, Rich, isGuideSlug,
-  GUIDES_SEO, guideJsonLd
+  GUIDES_SEO, guideJsonLd, GUIDE_IMAGE
 } from './guides.content';
 
 /** One template for every guide. Title, meta and JSON-LD come from GUIDES_SEO and guideJsonLd via usePageSeo. */
@@ -23,7 +23,7 @@ export class GuideDetailComponent {
   private translation = inject(TranslationService);
   private readonly seo = usePageSeo((lang, url) => {
     const slug = this.route.snapshot.paramMap.get('slug') ?? this.route.snapshot.data['slug'];
-    return isGuideSlug(slug) ? { ...GUIDES_SEO[slug][lang], jsonLd: guideJsonLd(slug, lang, url) } : null;
+    return isGuideSlug(slug) ? { ...GUIDES_SEO[slug][lang], jsonLd: guideJsonLd(slug, lang, url), image: GUIDE_IMAGE[slug] } : null;
   });
 
   private slug = toSignal(

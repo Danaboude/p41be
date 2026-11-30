@@ -3,11 +3,13 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { DataService } from '../../../../core/services/data.service';
+import { ImageUploadComponent } from '../../../../shared/components/image-upload/image-upload';
+import { SeoFieldsComponent } from '../../../../shared/components/seo-fields/seo-fields';
 
 @Component({
   selector: 'app-admin-course-editor',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink],
+  imports: [CommonModule, FormsModule, RouterLink, ImageUploadComponent, SeoFieldsComponent],
   templateUrl: './editor.html'
 })
 export class AdminCourseEditorComponent implements OnInit {
@@ -37,7 +39,10 @@ export class AdminCourseEditorComponent implements OnInit {
     rating: 5.0,
     students: 0,
     whatYouLearn: [],
-    prerequisites: []
+    prerequisites: [],
+    seoTitle: '',
+    seoDescription: '',
+    imageAlt: ''
   };
 
   newTag = '';
@@ -74,23 +79,6 @@ export class AdminCourseEditorComponent implements OnInit {
     });
   }
 
-  onFileSelected(event: any) {
-    const file = event.target.files[0];
-    if (file) {
-      this.isUploadingImg = true;
-      this.dataService.uploadImage(file).subscribe({
-        next: (blob) => {
-          this.courseForm.image = blob.url;
-          this.isUploadingImg = false;
-        },
-        error: () => {
-          this.isUploadingImg = false;
-          alert('Upload failed');
-        }
-      });
-    }
-  }
-
   save() {
     this.isSaving.set(true);
     const obs$ = this.isEditMode 
@@ -102,7 +90,10 @@ export class AdminCourseEditorComponent implements OnInit {
         this.isSaving.set(false);
         this.router.navigate(['/admin/academy']);
       },
-      error: () => this.isSaving.set(false)
+      error: (err) => {
+        this.isSaving.set(false);
+        alert(err?.error?.message || 'Could not save the course. Please try again.');
+      }
     });
   }
 

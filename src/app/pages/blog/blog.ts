@@ -29,7 +29,7 @@ export class BlogComponent implements OnInit {
   loadPosts() {
     this.isLoading.set(true);
     this.failed.set(false);
-    this.dataService.getBlogPosts().subscribe({
+    this.dataService.getBlogSummaries().subscribe({
       next: (data) => {
         this.blogs.set([...data].sort((a, b) => (Date.parse(b.date) || 0) - (Date.parse(a.date) || 0)));
         this.isLoading.set(false);

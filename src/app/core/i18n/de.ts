@@ -418,8 +418,8 @@ export const de: Ui = {
   },
   privacy_page: {
     back: 'Zurück zum Blog',
-    title1: 'Datenschutz',
-    title2: 'erklärung',
+    title1: 'Unsere',
+    title2: 'Datenschutzerklärung',
     intro: 'P41 liegt Ihre Privatsphäre sehr am Herzen und achtet Ihre Rechte nach den geltenden Datenschutzgesetzen.',
     contents: 'Inhalt',
     nav: {
@@ -496,6 +496,43 @@ export const de: Ui = {
         last_updated: 'Stand: April 2026. Wir können diese Erklärung regelmäßig anpassen, um gesetzlichen Änderungen oder technischen Neuerungen zu entsprechen.'
       }
     }
+  },
+  academy_page: {
+    h1: "P41 Academy: kostenlose Kurse zu Zeitstudie, Lean und Six Sigma",
+    enroll: "Jetzt anmelden",
+    courses: "Kurse",
+    years: "Jahre Praxiserfahrung",
+    books: "Veröffentlichte Bücher",
+    featured: "Empfohlen",
+    loading: "Kurse werden geladen...",
+    all: "Alle",
+    all_accent: "Kurse",
+    all_desc: "Praxisnahe Kurse aus mehr als 30 Jahren Erfahrung in der Fertigung. Jeder Kurs arbeitet mit echten Praxisfällen und Methoden, die Sie am nächsten Tag anwenden können.",
+    lang_note: "Die Kursseiten sind auf Englisch.",
+    why_tag: "Warum P41 Academy",
+    why_title: "Lernen an",
+    why_accent: "der Quelle",
+    f1_title: "Echte Praxisfälle",
+    f1_text: "Jedes Modul nutzt echte Projektdaten aus mehr als 100 Unternehmen. Keine Theorie ohne Praxis.",
+    f2_title: "Videos auf Abruf",
+    f2_text: "Videolektionen, die Sie jederzeit und überall ansehen, mit dauerhaftem Zugang zu den Kursunterlagen und Aktualisierungen.",
+    f3_title: "Zertifikat zum Abschluss",
+    f3_text: "Nach Abschluss eines Kurses erhalten Sie ein P41-Zertifikat als Nachweis Ihres Wissens.",
+    companies: "Unternehmen begleitet seit 1995",
+    since: "In der Industrie tätig seit",
+    your_instructor: "Ihr Dozent",
+    meet: "Ihr Dozent",
+    quote: "„Ich lehre keine Theorie. Ich teile jahrzehntelange Erfahrung aus der Fertigung.“",
+    bio: "Mit 31 Jahren Praxiserfahrung und mehr als 100 begleiteten Unternehmen verbindet Ives klassisches Industrial Engineering mit Industrie-4.0-Technik.",
+    cta_title: "Starten Sie Ihre",
+    cta_accent: "Weiterbildung",
+    cta_desc: "Bauen Sie mit Ives De Saeger praktische Fähigkeiten in Zeitstudie, Qualität und Prozessverbesserung auf.",
+    name: "Vollständiger Name",
+    name_ph: "Ihr Name",
+    email: "Geschäftliche E-Mail",
+    course: "Kurs, der Sie interessiert",
+    select: "Kurs wählen...",
+    submit: "Kursinformationen anfordern"
   },
   seo: {
     home: {

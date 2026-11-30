@@ -495,6 +495,43 @@ export const en = {
       }
     }
   },
+  academy_page: {
+    h1: "P41 Academy: free courses in time study, Lean and Six Sigma",
+    enroll: "Enroll Now",
+    courses: "Courses",
+    years: "Years of practical experience",
+    books: "Published books",
+    featured: "Featured",
+    loading: "Loading courses...",
+    all: "All",
+    all_accent: "Courses",
+    all_desc: "Practical programmes built on more than 30 years of shop-floor experience. Each course uses real-world cases and frameworks you can apply the next day.",
+    lang_note: "",
+    why_tag: "Why P41 Academy",
+    why_title: "Learn from",
+    why_accent: "the source",
+    f1_title: "Real-World Case Studies",
+    f1_text: "Every module uses real project data from more than 100 companies. No theory without practice.",
+    f2_title: "On-Demand Video Content",
+    f2_text: "Video lessons you can watch anywhere, at any time, with lasting access to the course materials and future updates.",
+    f3_title: "Certified Completion",
+    f3_text: "Receive a P41 certificate when you complete a course, to show what you have learned.",
+    companies: "Companies helped since 1995",
+    since: "Working with industry since",
+    your_instructor: "Your Instructor",
+    meet: "Meet Your Instructor",
+    quote: "“I don't teach theory. I share decades of shop-floor experience.”",
+    bio: "With 31 years of hands-on experience and more than 100 companies helped, Ives combines classical industrial engineering with Industry 4.0 technology.",
+    cta_title: "Start Your",
+    cta_accent: "Journey",
+    cta_desc: "Build practical skills in time study, quality and process improvement with Ives De Saeger.",
+    name: "Full Name",
+    name_ph: "Your name",
+    email: "Business Email",
+    course: "Course you are interested in",
+    select: "Select a course...",
+    submit: "Request Course Info"
+  },
   seo: {
     home: {
       title: 'P41 | Time Study, Line Balancing & Shop Floor Consultancy',
@@ -514,7 +551,7 @@ export const en = {
     },
     blog: {
       title: 'Industry Insights Blog | P41 Industrial Intelligence',
-      description: 'Latest insights, trends, and case studies on Industry 4.0, digital transformation, and industrial efficiency.'
+      description: 'Blog by Ives De Saeger on time study, Lean, Industry 4.0 and shop-floor efficiency: insights, practical cases and lessons from 30 years in industry.'
     },
     contact: {
       title: 'Contact P41 | Book a Free Talk About Your Shop Floor',
@@ -522,7 +559,7 @@ export const en = {
     },
     privacy: {
       title: 'Privacy Policy | P41 Industrial Intelligence',
-      description: 'Our commitment to protecting your privacy and managing your data securely.'
+      description: 'How P41 collects, uses and protects your personal data, how long we keep it, and which rights you have under the GDPR.'
     },
     timeStudy: {
       title: 'Time Study Software: Line Balancing & Costing | P41',

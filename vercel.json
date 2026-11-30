@@ -177,6 +177,24 @@
       }
     },
     {
+      "src": "/index\\.html",
+      "status": 308,
+      "headers": {
+        "Location": "/"
+      }
+    },
+    {
+      "src": "/((?!api/).+)/",
+      "status": 308,
+      "headers": {
+        "Location": "/$1"
+      }
+    },
+    {
+      "src": "/media/(.+)",
+      "dest": "/api/media?path=$1"
+    },
+    {
       "src": "/sitemap\\.xml",
       "dest": "/api/sitemap"
     },

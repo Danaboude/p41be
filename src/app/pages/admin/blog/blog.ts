@@ -3,11 +3,13 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { publicationDate, linkedinUrl, videoEmbedUrl } from '../../../core/blog-utils';
 import { DataService } from '../../../core/services/data.service';
+import { ImageUploadComponent } from '../../../shared/components/image-upload/image-upload';
+import { SeoFieldsComponent } from '../../../shared/components/seo-fields/seo-fields';
 
 @Component({
   selector: 'app-admin-blog',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, ImageUploadComponent, SeoFieldsComponent],
   templateUrl: './blog.html'
 })
 export class AdminBlogComponent implements OnInit {
@@ -37,29 +39,11 @@ export class AdminBlogComponent implements OnInit {
     image: '',
     date: '',
     readTime: '5 min read',
-    tags: []
+    tags: [], seoTitle: '', seoDescription: '', imageAlt: ''
   };
 
   ngOnInit() {
     this.loadPosts();
-  }
-
-  onFileSelected(event: any) {
-    const file = event.target.files[0];
-    if (file) {
-      this.isUploadingImg.set(true);
-      this.dataService.uploadImage(file).subscribe({
-        next: (blob) => {
-          this.postForm.image = blob.url;
-          this.isUploadingImg.set(false);
-        },
-        error: (err) => {
-          console.error('Upload failed', err);
-          this.isUploadingImg.set(false);
-          alert('Failed to upload image. Please try again.');
-        }
-      });
-    }
   }
 
   loadPosts() {
@@ -78,7 +62,7 @@ export class AdminBlogComponent implements OnInit {
     this.error.set('');
     this.tagInput.set('');
     this.editingPost = null;
-    this.postForm = { kind: 'ARTICLE', sourceUrl: '', videoUrl: '', dateApproximate: false, title: '', slug: '', excerpt: '', content: '', image: '', date: new Date().toISOString().slice(0, 10), readTime: '5 min read', tags: [] };
+    this.postForm = { kind: 'ARTICLE', sourceUrl: '', videoUrl: '', dateApproximate: false, title: '', slug: '', excerpt: '', content: '', image: '', date: new Date().toISOString().slice(0, 10), readTime: '5 min read', tags: [], seoTitle: '', seoDescription: '', imageAlt: '' };
     this.previousFocus = document.activeElement as HTMLElement;
     this.isModalOpen = true;
     setTimeout(() => this.editorDialog?.nativeElement.querySelector<HTMLElement>('button')?.focus());

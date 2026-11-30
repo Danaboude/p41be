@@ -7,9 +7,11 @@ import { slugify } from '../src/app/core/slug';
 const base = 'https://www.p41.be';
 
 const day = (d: Date) => d.toISOString().slice(0, 10);
+// Last content change of the static (code-built) pages. Bump this when a release changes their copy.
+const STATIC_LASTMOD = '2026-11-30';
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-// Google video sitemap entries for the self-hosted films shown on a page (English page only).
+// Google video sitemap entries for the self-hosted films shown on a page (all language versions show the films).
 const videoTags = (path: string) => SITE_FILMS.filter(f => f.page === path).map(f =>
   '<video:video>'
   + `<video:thumbnail_loc>${esc(base + f.poster)}</video:thumbnail_loc>`
@@ -38,7 +40,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     for (const path of LOCALIZED_STATIC_PATHS) {
       for (const lang of LANGS) {
         const loc = base + localizePath(path, lang);
-        entries.push(`  <url><loc>${esc(loc)}</loc>${alternates(path)}${lang === 'en' ? videoTags(path) : ''}</url>`);
+        entries.push(`  <url><loc>${esc(loc)}</loc><lastmod>${STATIC_LASTMOD}</lastmod>${alternates(path)}${videoTags(path)}</url>`);
       }
     }
     for (const p of posts) {

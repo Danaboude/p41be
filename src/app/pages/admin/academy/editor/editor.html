@@ -11,7 +11,7 @@
       </div>
       
       <div class="flex gap-4">
-        <button (click)="save()" [disabled]="isSaving()" 
+        <button (click)="save()" [disabled]="isSaving() || isUploadingImg" 
                 class="bg-primary text-white font-label font-bold px-8 py-4 rounded-2xl flex items-center gap-2 hover:scale-105 active:scale-95 transition-all shadow-xl shadow-primary/20 disabled:opacity-50">
           <span class="material-symbols-outlined">{{ isEditMode ? 'save' : 'add' }}</span>
           {{ isSaving() ? 'Saving...' : (isEditMode ? 'Save Changes' : 'Publish Course') }}
@@ -52,6 +52,12 @@
               <label class="text-[10px] font-black uppercase tracking-widest text-on-surface-variant/60 ml-1">Short Description</label>
               <textarea [(ngModel)]="courseForm.description" rows="3" class="w-full px-5 py-4 bg-surface-container-low rounded-2xl outline-none focus:ring-2 focus:ring-primary/20 transition-all font-medium" placeholder="Used in grid cards..."></textarea>
             </div>
+
+            <app-seo-fields [title]="courseForm.title" [fallbackDescription]="courseForm.description" fallbackLabel="short description"
+              titleSuffix=": Free Course | P41 Academy" [pathLabel]="'academy › ' + (courseForm.title || 'new-course')"
+              [seoTitle]="courseForm.seoTitle" (seoTitleChange)="courseForm.seoTitle = $event"
+              [seoDescription]="courseForm.seoDescription" (seoDescriptionChange)="courseForm.seoDescription = $event"
+              [imageAlt]="courseForm.imageAlt" (imageAltChange)="courseForm.imageAlt = $event"></app-seo-fields>
           </div>
         </div>
 
@@ -118,23 +124,11 @@
         <div class="bg-white rounded-[32px] p-8 border border-outline-variant/10 shadow-sm space-y-8">
           <!-- Featured Image -->
           <div class="space-y-4">
-            <label class="text-[10px] font-black uppercase tracking-widest text-on-surface-variant/60 ml-1">Featured Artwork</label>
-            <div class="aspect-video rounded-2xl overflow-hidden bg-surface-container-low border border-outline-variant/10 relative mb-4">
-              <img *ngIf="courseForm.image" [src]="courseForm.image" class="w-full h-full object-cover" (error)="courseForm.image = ''">
-              <div *ngIf="!courseForm.image" class="w-full h-full flex items-center justify-center text-on-surface-variant/20 italic">
-                <span class="material-symbols-outlined text-4xl">image</span>
-              </div>
-            </div>
-            <div class="space-y-2">
-              <label class="text-[10px] font-black uppercase tracking-widest text-on-surface-variant/60 ml-1">Image URL</label>
-              <div class="relative">
-                <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant/40 text-lg">link</span>
-                <input type="text" [(ngModel)]="courseForm.image" class="w-full pl-12 pr-4 py-3 bg-surface-container-lowest rounded-xl outline-none border border-outline-variant/20 focus:border-primary transition-all text-sm font-medium" placeholder="Paste image link here...">
-              </div>
-              <p class="text-[10px] text-on-surface-variant/50 leading-relaxed px-1">
-                Supports Unsplash, Pexels or any public URL.
-              </p>
-            </div>
+            <app-image-upload label="Course image" folder="courses" [value]="courseForm.image" [alt]="courseForm.imageAlt || courseForm.title"
+              (valueChange)="courseForm.image = $event" (busyChange)="isUploadingImg = $event"></app-image-upload>
+            <p class="text-[10px] text-on-surface-variant/50 leading-relaxed px-1">
+              Use your own photo, diagram or screenshot (or one you have the rights to). Landscape, at least 1200 × 675 px.
+            </p>
           </div>
 
           <!-- Pricing -->

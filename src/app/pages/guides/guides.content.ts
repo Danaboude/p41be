@@ -1565,6 +1565,13 @@ export const GUIDES: Record<GuideSlug, Record<Lang, Guide>> = {
 
 const SITE = 'https://www.p41.be';
 const ORG_REF = { '@id': `${SITE}/#organization` };
+const PUBLISHER = { '@type': 'Organization', '@id': `${SITE}/#organization`, name: 'P41 Industrial Intelligence', url: SITE, logo: `${SITE}/logo.jpg` };
+/** Lead image per guide (Article image, og:image): screens of the line balancing workflow. */
+export const GUIDE_IMAGE: Record<GuideSlug, string> = {
+  'time-study': `${SITE}/time-study/linebalance-film-poster.jpg`,
+  'line-balancing': `${SITE}/time-study/station-balance-chart.webp`,
+  'takt-cycle-lead-time': `${SITE}/time-study/gantt-operators.webp`
+};
 const AUTHOR = {
   '@type': 'Person',
   name: 'Ives De Saeger',
@@ -1593,8 +1600,9 @@ export function guideJsonLd(slug: GuideSlug, lang: Lang, url: string): object {
         '@id': `${url}#article`,
         headline: g.title,
         description: seo.description,
+        image: GUIDE_IMAGE[slug],
         author: AUTHOR,
-        publisher: ORG_REF,
+        publisher: PUBLISHER,
         datePublished: GUIDE_DATE,
         dateModified: GUIDE_DATE,
         inLanguage: lang,

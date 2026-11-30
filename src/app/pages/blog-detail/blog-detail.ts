@@ -21,6 +21,9 @@ interface BlogPost {
   author?: string;
   tags: string[];
   image: string;
+  imageAlt?: string | null;
+  seoTitle?: string | null;
+  seoDescription?: string | null;
   content: any;  // Can be string or array
   readTime: string;
 }
@@ -59,7 +62,7 @@ export class BlogDetailComponent implements OnInit {
     });
 
     // Load others for related (only once)
-    this.dataService.getBlogPosts().subscribe({ next: (posts: any[]) => this.allPosts.set(posts), error: () => this.allPosts.set([]) });
+    this.dataService.getBlogSummaries().subscribe({ next: (posts: any[]) => this.allPosts.set(posts), error: () => this.allPosts.set([]) });
   }
 
   private loadPost(slug: string) {
@@ -94,13 +97,13 @@ export class BlogDetailComponent implements OnInit {
           const embed = this.post.videoUrl ? videoEmbedUrl(this.post.videoUrl) : null;
           this.video = embed ? this.sanitizer.bypassSecurityTrustResourceUrl(embed) : null;
           this.seoService.updateSeoTags({
-            title: this.post.title.length > 52 ? this.post.title : `${this.post.title} | P41 Blog`,
-            description: this.post.excerpt,
+            title: this.post.seoTitle?.trim() || (this.post.title.length > 49 ? this.post.title : `${this.post.title} | P41 Blog`),
+            description: this.post.seoDescription?.trim() || this.post.excerpt,
             image, url, type: 'article', publishedDate,
             section: this.post.kind === 'LINKEDIN' ? 'LinkedIn updates' : 'Industrial efficiency',
             jsonLd: {
               '@context': 'https://schema.org', '@type': 'BlogPosting',
-              headline: this.post.title, description: this.post.excerpt,
+              headline: this.post.title, description: this.post.seoDescription?.trim() || this.post.excerpt,
               image, url, mainEntityOfPage: url,
               ...(publishedDate ? { datePublished: publishedDate } : {}),
               author: { '@type': 'Person', name: 'Ives De Saeger', url: 'https://www.p41.be/about' },

@@ -33,6 +33,10 @@ model Course {
   whatYouLearn    Json? // Array of strings
   prerequisites   Json? // Array of strings
   order           Int              @default(100) // Lower shows first; unset courses default to the back of the list.
+  // SEO (optional; the page falls back to title/description when empty). See the help text in the admin editor.
+  seoTitle        String?
+  seoDescription  String?
+  imageAlt        String?
   createdAt       DateTime         @default(now())
   updatedAt       DateTime         @updatedAt
   materials       CourseMaterial[]
@@ -63,6 +67,10 @@ model BlogPost {
   date      String
   readTime  String
   tags      String[]
+  // SEO (optional; the page falls back to title/excerpt when empty). See the help text in the admin editor.
+  seoTitle       String?
+  seoDescription String?
+  imageAlt       String?
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }

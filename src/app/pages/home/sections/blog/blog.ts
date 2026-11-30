@@ -20,7 +20,7 @@ export class BlogSectionComponent implements OnInit {
   realPosts = signal<any[]>([]);
 
   ngOnInit() {
-    this.dataService.getBlogPosts().subscribe({
+    this.dataService.getBlogSummaries().subscribe({
       next: (posts) => {
         if (posts && posts.length > 0) {
           this.realPosts.set(posts.slice(0, 3));

@@ -38,7 +38,7 @@ interface Common {
 
 const en: { common: Common; tools: Record<ToolKey, ToolCopy> } = {
   common: {
-    hubSeoTitle: 'Free Takt Time, Line Balancing & Cost Price Calculators | P41',
+    hubSeoTitle: 'Free Takt Time, Line Balancing & Cost Calculators | P41',
     hubSeoDesc: 'Free calculators for manufacturers: takt time, line balancing with balance loss and a Yamazumi chart, and cost price per unit including waiting time.',
     hubTag: 'Free tools',
     hubH1: 'Calculators for the shop floor',
@@ -154,7 +154,7 @@ const en: { common: Common; tools: Record<ToolKey, ToolCopy> } = {
 
 const nl: typeof en = {
   common: {
-    hubSeoTitle: 'Gratis calculators: takttijd, lijnbalancering, kostprijs | P41',
+    hubSeoTitle: 'Gratis calculators: takttijd, balancering, kostprijs | P41',
     hubSeoDesc: 'Gratis calculators voor de productie: takttijd, lijnbalancering met balansverlies en Yamazumi-grafiek, en kostprijs per stuk inclusief wachttijd.',
     hubTag: 'Gratis tools',
     hubH1: 'Calculators voor de werkvloer',
@@ -209,7 +209,7 @@ const nl: typeof en = {
     },
     balance: {
       seoTitle: 'Lijnbalancering-calculator met Yamazumi-grafiek | P41',
-      seoDesc: 'Gratis calculator voor lijnbalancering: vul de tijden per post en de takttijd in en zie de bottleneck, het balansverlies, de efficiëntie en het minimum aantal posten.',
+      seoDesc: 'Gratis calculator voor lijnbalancering: vul de tijden per post en de takttijd in en zie de bottleneck, het balansverlies en het minimum aantal posten.',
       name: 'Lijnbalancering-calculator',
       h1: 'Lijnbalancering berekenen',
       answer: 'Lijnbalancering verdeelt het werk over de posten zodat elke post ongeveer even lang nodig heeft, net onder de takttijd. De traagste post bepaalt het tempo; alle andere posten wachten. Het balansverlies is het deel van de betaalde tijd dat aan dat wachten verloren gaat.',
@@ -298,7 +298,7 @@ const fr: typeof en = {
   tools: {
     takt: {
       seoTitle: 'Calcul du takt time : calculateur gratuit | P41',
-      seoDesc: 'Calculez le takt time à partir du temps de travail disponible et de la demande client. Calculateur gratuit avec formule, exemple chiffré et questions fréquentes.',
+      seoDesc: 'Calculez le takt time à partir du temps de travail disponible et de la demande client. Calculateur gratuit avec formule, exemple chiffré et FAQ.',
       name: 'Calculateur de takt time',
       h1: 'Calculer le takt time',
       answer: 'Le takt time est le rythme auquel vous devez terminer une pièce pour répondre à la demande du client. Divisez le temps de travail net disponible par le nombre de pièces demandées sur cette période. Si un poste a besoin de plus de temps que le takt time, la commande sera en retard.',
@@ -325,7 +325,7 @@ const fr: typeof en = {
     },
     balance: {
       seoTitle: 'Calculateur d\'équilibrage de ligne avec Yamazumi | P41',
-      seoDesc: 'Calculateur gratuit d\'équilibrage de ligne : saisissez les temps par poste et le takt time pour voir le goulot, la perte d\'équilibrage et le nombre minimal de postes.',
+      seoDesc: 'Calculateur gratuit d\'équilibrage de ligne : saisissez les temps par poste et le takt time pour voir le goulot, la perte d\'équilibrage et le minimum de postes.',
       name: 'Calculateur d\'équilibrage',
       h1: 'Calculer l\'équilibrage de ligne',
       answer: 'L\'équilibrage de ligne répartit le travail entre les postes pour que chacun demande à peu près le même temps, juste sous le takt time. Le poste le plus lent impose le rythme ; tous les autres attendent. La perte d\'équilibrage est la part du temps payé perdue dans cette attente.',
@@ -353,7 +353,7 @@ const fr: typeof en = {
     },
     cost: {
       seoTitle: 'Calcul du prix de revient par pièce en production | P41',
-      seoDesc: 'Calculez le prix de revient par pièce d\'une ligne d\'assemblage : main-d\'œuvre, attente due à la perte d\'équilibrage, machines, matières, frais généraux et marge.',
+      seoDesc: 'Calculez le prix de revient par pièce d\'une ligne d\'assemblage : main-d\'œuvre, attente due au déséquilibre, machines, matières, frais généraux et marge.',
       name: 'Calculateur de prix de revient',
       h1: 'Calculer le prix de revient par pièce',
       answer: 'Le coût de main-d\'œuvre d\'une pièce n\'est pas le contenu de travail multiplié par le taux horaire. Sur une ligne, chacun est payé pour le temps de cycle du poste le plus lent : l\'attente fait donc partie du coût. Ajoutez machines, matières, frais généraux et marge pour obtenir un prix que vous pouvez défendre.',
@@ -414,7 +414,7 @@ const de: typeof en = {
   tools: {
     takt: {
       seoTitle: 'Taktzeit berechnen: kostenloser Rechner mit Beispiel | P41',
-      seoDesc: 'Berechnen Sie die Taktzeit aus verfügbarer Arbeitszeit und Kundenbedarf. Kostenloser Taktzeit-Rechner mit Formel, Rechenbeispiel und Antworten auf häufige Fragen.',
+      seoDesc: 'Berechnen Sie die Taktzeit aus verfügbarer Arbeitszeit und Kundenbedarf. Kostenloser Taktzeit-Rechner mit Formel, Beispiel und FAQ.',
       name: 'Taktzeit-Rechner',
       h1: 'Taktzeit berechnen',
       answer: 'Die Taktzeit ist das Tempo, in dem Sie ein Stück fertigstellen müssen, um den Kundenbedarf zu decken. Teilen Sie die verfügbare Nettoarbeitszeit durch die Stückzahl, die der Kunde in dieser Zeit braucht. Braucht eine Station länger als die Taktzeit, wird der Auftrag zu spät fertig.',
@@ -561,7 +561,7 @@ export function toolsHubJsonLd(lang: Lang, url: string): object {
     description: c.common.hubSeoDesc,
     inLanguage: lang,
     url,
-    isPartOf: { '@id': 'https://www.p41.be/#website' },
+    isPartOf: { '@type': 'WebSite', '@id': 'https://www.p41.be/#website', name: 'P41 Industrial Intelligence', url: 'https://www.p41.be/' },
     hasPart: (Object.keys(TOOL_PATHS) as ToolKey[]).map(k => ({ '@type': 'WebApplication', name: c.tools[k].h1, url: base + TOOL_PATHS[k] }))
   };
 }

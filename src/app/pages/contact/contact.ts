@@ -1,4 +1,5 @@
 import { Component, computed, inject, signal } from '@angular/core';
+import { SocialIconComponent } from '../../shared/components/social-icon/social-icon';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { TranslationService } from '../../core/services/translation.service';
@@ -36,7 +37,7 @@ const EXTRA = {
 @Component({
   selector: 'app-contact',
   standalone: true,
-  imports: [LocalizePipe, CommonModule, RouterLink],
+  imports: [LocalizePipe, CommonModule, RouterLink, SocialIconComponent],
   templateUrl: './contact.html'
 })
 export class ContactComponent {

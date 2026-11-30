@@ -166,3 +166,14 @@
     flex-shrink: 0;
   }
 }
+
+/* Long Dutch and German compound words ("werkvloerervaring", "Spitzenleistung") must not run off
+   a phone screen. The <html lang> is set per language, so the browser hyphenates correctly. */
+@layer base {
+  h1, h2, h3, h4 {
+    overflow-wrap: break-word;
+  }
+  :lang(nl) :is(h1, h2, h3, h4), :lang(de) :is(h1, h2, h3, h4) {
+    hyphens: auto;
+  }
+}

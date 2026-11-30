@@ -417,8 +417,8 @@ export const nl: Ui = {
   },
   privacy_page: {
     back: 'Terug naar de blog',
-    title1: 'Privacy',
-    title2: 'Verklaring',
+    title1: 'Onze',
+    title2: 'privacyverklaring',
     intro: 'P41 geeft veel om uw privacy en respecteert uw rechten onder de toepasselijke wetgeving inzake gegevensbescherming.',
     contents: 'Inhoud',
     nav: {
@@ -496,6 +496,43 @@ export const nl: Ui = {
       }
     }
   },
+  academy_page: {
+    h1: "P41 Academy: gratis cursussen tijdstudie, Lean en Six Sigma",
+    enroll: "Nu inschrijven",
+    courses: "Cursussen",
+    years: "Jaar praktijkervaring",
+    books: "Gepubliceerde boeken",
+    featured: "Uitgelicht",
+    loading: "Cursussen laden...",
+    all: "Alle",
+    all_accent: "cursussen",
+    all_desc: "Praktische opleidingen gebouwd op meer dan 30 jaar ervaring op de werkvloer. Elke cursus werkt met echte praktijkgevallen en methodes die u de volgende dag kunt toepassen.",
+    lang_note: "De cursuspagina's zijn in het Engels.",
+    why_tag: "Waarom P41 Academy",
+    why_title: "Leer van",
+    why_accent: "de bron",
+    f1_title: "Echte praktijkgevallen",
+    f1_text: "Elke module gebruikt echte projectgegevens van meer dan 100 bedrijven. Geen theorie zonder praktijk.",
+    f2_title: "Video op aanvraag",
+    f2_text: "Videolessen die u overal en op elk moment bekijkt, met blijvende toegang tot het cursusmateriaal en latere updates.",
+    f3_title: "Certificaat bij afronding",
+    f3_text: "U ontvangt een P41-certificaat wanneer u een cursus afrondt, als bewijs van wat u geleerd hebt.",
+    companies: "Bedrijven geholpen sinds 1995",
+    since: "Actief in de industrie sinds",
+    your_instructor: "Uw docent",
+    meet: "Maak kennis met uw docent",
+    quote: "“Ik geef geen theorie. Ik deel tientallen jaren ervaring op de werkvloer.”",
+    bio: "Met 31 jaar praktijkervaring en meer dan 100 geholpen bedrijven combineert Ives klassieke industriële engineering met Industrie 4.0-technologie.",
+    cta_title: "Begin uw",
+    cta_accent: "leertraject",
+    cta_desc: "Bouw praktische vaardigheden op in tijdstudie, kwaliteit en procesverbetering met Ives De Saeger.",
+    name: "Volledige naam",
+    name_ph: "Uw naam",
+    email: "Zakelijk e-mailadres",
+    course: "Cursus die u interesseert",
+    select: "Kies een cursus...",
+    submit: "Vraag cursusinfo aan"
+  },
   seo: {
     home: {
       title: 'P41 | Tijdstudie, Lijnbalancering & Advies op de Werkvloer',
@@ -514,8 +551,8 @@ export const nl: Ui = {
       description: 'Gratis online cursussen van Ives De Saeger: tijdstudie, lijnbalancering met Yamazumi, Lean, Six Sigma Yellow Belt, SMED, FMEA en verandermanagement.'
     },
     blog: {
-      title: 'Industry Insights Blog | P41 Industriële Intelligentie',
-      description: 'De nieuwste inzichten, trends en casestudies over Industrie 4.0, digitale transformatie en industriële efficiëntie.'
+      title: 'Blog over tijdstudie, Lean & Industrie 4.0 | P41',
+      description: 'Blog van Ives De Saeger over tijdstudie, Lean, Industrie 4.0 en efficiëntie op de werkvloer: inzichten, praktijkvoorbeelden en lessen uit de industrie.'
     },
     contact: {
       title: 'Contact P41 | Boek een Gratis Gesprek',
@@ -523,7 +560,7 @@ export const nl: Ui = {
     },
     privacy: {
       title: 'Privacybeleid | P41 Industriële Intelligentie',
-      description: 'Onze toewijding aan het beschermen van uw privacy en het veilig beheren van uw gegevens.'
+      description: 'Hoe P41 uw persoonsgegevens verzamelt, gebruikt en beschermt, hoe lang we ze bewaren en welke rechten u hebt onder de AVG.'
     },
     timeStudy: {
       title: 'Time Study Software: Lijnbalancering & Kostprijs | P41',

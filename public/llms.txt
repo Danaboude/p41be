@@ -10,16 +10,21 @@
 - [P41 Academy](https://www.p41.be/academy): free online courses on time study, Yamazumi, Lean, Six Sigma Yellow Belt, SMED, FMEA and change management.
 
 ## Free calculators
-- [Takt time calculator](https://www.p41.be/tools/takt-time-calculator)
-- [Line balancing calculator with Yamazumi chart](https://www.p41.be/tools/line-balancing-calculator)
-- [Cost price per unit calculator](https://www.p41.be/tools/cost-price-calculator)
+- [Takt time calculator](https://www.p41.be/tools/takt-time-calculator): takt time from available working time and customer demand, with a worked example.
+- [Line balancing calculator with Yamazumi chart](https://www.p41.be/tools/line-balancing-calculator): bottleneck, balance loss and minimum number of stations.
+- [Cost price per unit calculator](https://www.p41.be/tools/cost-price-calculator): labour incl. waiting time, machines, materials, overhead and margin.
 
 ## Guides
-- [How to do a time study, step by step](https://www.p41.be/guides/time-study)
-- [Line balancing with a Yamazumi chart](https://www.p41.be/guides/line-balancing)
-- [Takt time vs cycle time vs lead time](https://www.p41.be/guides/takt-cycle-lead-time)
+- [How to do a time study, step by step](https://www.p41.be/guides/time-study): elements, number of cycles, performance rating and allowances.
+- [Line balancing with a Yamazumi chart](https://www.p41.be/guides/line-balancing): takt, bottleneck and balance loss, step by step.
+- [Takt time vs cycle time vs lead time](https://www.p41.be/guides/takt-cycle-lead-time): what each measures and how they relate.
 
 ## Company
-- [About P41 and Ives De Saeger](https://www.p41.be/about)
+- [About P41 and Ives De Saeger](https://www.p41.be/about): the company, the founder and the method.
 - [Contact](https://www.p41.be/contact): ives@p41.be, +32 496 16 65 54
 - [Legal notice](https://www.p41.be/impressum)
+
+## Other languages
+- [Nederlands](https://www.p41.be/nl): same pages in Dutch, for example [tijdstudie-gids](https://www.p41.be/nl/guides/time-study) and [takttijd berekenen](https://www.p41.be/nl/tools/takt-time-calculator).
+- [Français](https://www.p41.be/fr): same pages in French, for example [guide de l'étude des temps](https://www.p41.be/fr/guides/time-study).
+- [Deutsch](https://www.p41.be/de): same pages in German, for example [Leitfaden Zeitstudie](https://www.p41.be/de/guides/time-study) and [Impressum](https://www.p41.be/de/impressum).

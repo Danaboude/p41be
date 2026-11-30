@@ -9,6 +9,24 @@ import { SeoService } from '../../../core/services/seo.service';
 import { slugify, coursePath } from '../../../core/slug';
 import { LocalizePipe } from '../../../shared/pipes/localize.pipe';
 
+interface RelatedLink { path: string; icon: string; title: string; text: string; }
+const GUIDE_TIME_STUDY: RelatedLink = { path: '/guides/time-study', icon: 'menu_book', title: 'Guide: how to do a time study', text: 'Elements, cycles, performance rating and allowances, with a worked example.' };
+const GUIDE_LINE_BALANCING: RelatedLink = { path: '/guides/line-balancing', icon: 'menu_book', title: 'Guide: line balancing with a Yamazumi chart', text: 'Takt, bottleneck and balance loss, step by step.' };
+const GUIDE_TAKT: RelatedLink = { path: '/guides/takt-cycle-lead-time', icon: 'menu_book', title: 'Guide: takt time vs cycle time vs lead time', text: 'What each one measures and how they fit together.' };
+const TOOL_TAKT: RelatedLink = { path: '/tools/takt-time-calculator', icon: 'calculate', title: 'Takt time calculator', text: 'Free: takt time from available time and customer demand.' };
+const TOOL_BALANCE: RelatedLink = { path: '/tools/line-balancing-calculator', icon: 'calculate', title: 'Line balancing calculator', text: 'Free: Yamazumi chart, bottleneck and balance loss.' };
+const TOOL_COST: RelatedLink = { path: '/tools/cost-price-calculator', icon: 'calculate', title: 'Cost price per unit calculator', text: 'Free: labour, waiting time, machines and overhead per unit.' };
+const RELATED: Record<string, RelatedLink[]> = {
+  'time-study': [GUIDE_TIME_STUDY, GUIDE_LINE_BALANCING, TOOL_BALANCE, TOOL_COST],
+  'yamazumi-reducing-balance-losses': [GUIDE_LINE_BALANCING, GUIDE_TAKT, TOOL_BALANCE, TOOL_TAKT],
+  'lean-thinking-intro-value-stream-mapping': [GUIDE_TAKT, GUIDE_LINE_BALANCING, TOOL_TAKT],
+  'improve-flow-with-smarter-layout': [GUIDE_TAKT, GUIDE_LINE_BALANCING, TOOL_TAKT],
+  'quick-changeover-smed': [GUIDE_TAKT, TOOL_TAKT],
+  'performance-improvement-for-smes': [TOOL_COST, GUIDE_TAKT],
+  'makigami-from-paper-to-digitalization': [GUIDE_TAKT],
+  'building-a-continuous-improvement-culture': [GUIDE_TIME_STUDY, GUIDE_LINE_BALANCING]
+};
+
 @Component({
   selector: 'app-course-detail',
   standalone: true,
@@ -111,10 +129,11 @@ export class CourseDetailComponent implements OnInit {
           if (courseId !== path.split('/').pop() && typeof window !== 'undefined') {
             this.location.replaceState(path);
           }
-          const description = found.description || found.shortDescription;
+          const description = found.seoDescription?.trim() || found.description || found.shortDescription;
+          const longTitle = `${found.title}: Free Course | P41 Academy`;
           const free = this.isFree();
           this.seoService.updateSeoTags({
-            title: `${found.title} | P41 Academy`,
+            title: found.seoTitle?.trim() || (this.isFree() && longTitle.length <= 60 ? longTitle : `${found.title} | P41 Academy`),
             description,
             url,
             image: found.image ? new URL(found.image, 'https://www.p41.be/').href : undefined,
@@ -165,6 +184,12 @@ export class CourseDetailComponent implements OnInit {
       error: () => this.isLoading.set(false)
     });
   }
+
+  /** Free guides and calculators on the same topic as this course (by course slug). */
+  relatedLinks = computed(() => {
+    const c = this.course();
+    return c ? RELATED[slugify(String(c.title))] ?? [] : [];
+  });
 
   onImgLoad(event: Event) {
     (event.target as HTMLImageElement).classList.remove('opacity-0');
