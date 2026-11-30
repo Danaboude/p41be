@@ -96,6 +96,10 @@ export class SeoService {
         '@type': 'Organization',
         '@id': 'https://www.p41.be/#organization',
         'name': 'P41 Industrial Intelligence',
+        'legalName': 'Principe 41',
+        'alternateName': ['P41', 'Principe 41'],
+        'vatID': 'BE0773583710',
+        'identifier': { '@type': 'PropertyValue', 'propertyID': 'KBO/BCE', 'value': '0773.583.710' },
         'url': 'https://www.p41.be',
         'logo': {
           '@type': 'ImageObject',
@@ -116,7 +120,8 @@ export class SeoService {
           { '@type': 'Country', 'name': 'Netherlands' },
           { '@type': 'Country', 'name': 'Germany' }
         ],
-        'foundingDate': '1995',
+        // Principe 41 was founded on 7 September 2021; Ives De Saeger has worked in this field since 1995.
+        'foundingDate': '2021-09-07',
         'sameAs': [
           'https://www.linkedin.com/company/p41-partners-in-process-innovation/'
         ],

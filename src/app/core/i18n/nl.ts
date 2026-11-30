@@ -216,7 +216,7 @@ export const nl: Ui = {
     company: 'Bedrijf',
     newsletter: 'Nieuwsbrief',
     newsletter_desc: 'Ontvang maandelijks ons \'State of Industry\' rapport direct in uw inbox.',
-    rights: '© {year} P41. Alle rechten voorbehouden.'
+    rights: '© {year} Principe 41 (P41) · btw BE0773.583.710 · Alle rechten voorbehouden.'
   },
   about_story: {
     intro: {
@@ -431,7 +431,7 @@ export const nl: Ui = {
       intro: 'We hebben dit privacybeleid opgesteld om u te informeren over hoe we uw persoonsgegevens verzamelen, opslaan, gebruiken en verwerken. Lees dit privacybeleid zorgvuldig door voordat u persoonsgegevens aan ons verstrekt. Onze website (www.P41.be) maakt gebruik van cookies en soortgelijke technologieën; lees voor meer informatie ook ons Cookiebeleid.',
       who: {
         title: 'Wie is P41?',
-        p1: 'P41 (“Wij” of “Ons”) is een Belgisch bedrijf met maatschappelijke zetel te Frans Blocklaan 14, 2620 Hemiksem, BELGIË, geregistreerd in de Belgische Kruispuntbank van Ondernemingen onder n° 0 894 236 070 (RPR Antwerpen).',
+        p1: 'Principe 41 (P41, “Wij” of “Ons”) is een Belgisch bedrijf met maatschappelijke zetel te Frans Blocklaan 14, 2620 Hemiksem, BELGIË, geregistreerd in de Belgische Kruispuntbank van Ondernemingen onder n° 0773.583.710 (RPR Antwerpen).',
         p2: 'U kent Ons als aanbieder van projecten, seminars, educatieve sessies en informatie over toekomstige manieren van werken en zakendoen. Als u persoonsgegevens aan ons verstrekt, worden wij in het algemeen beschouwd als Verwerkingsverantwoordelijke.'
       },
       data: {

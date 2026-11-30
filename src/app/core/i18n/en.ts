@@ -215,7 +215,7 @@ export const en = {
     company: 'Company',
     newsletter: 'Newsletter',
     newsletter_desc: 'Receive our monthly \'State of Industry\' report directly in your inbox.',
-    rights: '© {year} P41. All rights reserved.'
+    rights: '© {year} Principe 41 (P41) · VAT BE0773.583.710 · All rights reserved.'
   },
   about_story: {
     intro: {
@@ -430,7 +430,7 @@ export const en = {
       intro: 'We have developed this privacy policy to inform you how we collect, store, use and process your Personal Data. Please carefully read this privacy policy before providing Personal Data to Us. Our website (www.P41.be) makes use of cookies and similar technologies; to learn more on this, please also read our Cookie Policy.',
       who: {
         title: 'Who is P41?',
-        p1: 'P41 (“We” or “Us”) is a Belgian company with registered seated at Frans Blocklaan 14, 2620 Hemiksem, BELGIUM, registered in the Belgian Crossroad Bank for Enterprises under n° 0 894 236 070 (RPR Antwerpen).',
+        p1: 'Principe 41 (P41, “We” or “Us”) is a Belgian company with registered seated at Frans Blocklaan 14, 2620 Hemiksem, BELGIUM, registered in the Belgian Crossroad Bank for Enterprises under n° 0773.583.710 (RPR Antwerpen).',
         p2: 'You know Us as a provider of projects, seminars, educational sessions, and information on future ways of working and doing business. If you provide Personal Data to us, we will in general be considered as Data Controller.'
       },
       data: {

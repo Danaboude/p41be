@@ -218,7 +218,7 @@ export const fr: Ui = {
     company: "Entreprise",
     newsletter: "Newsletter",
     newsletter_desc: "Recevez chaque mois notre rapport « State of Industry » directement dans votre boîte de réception.",
-    rights: "© {year} P41. Tous droits réservés."
+    rights: "© {year} Principe 41 (P41) · TVA BE0773.583.710 · Tous droits réservés."
   },
   about_story: {
     intro: {
@@ -433,7 +433,7 @@ export const fr: Ui = {
       intro: "Nous avons rédigé cette politique de confidentialité pour vous informer de la manière dont nous collectons, conservons, utilisons et traitons vos données à caractère personnel. Veuillez la lire attentivement avant de nous communiquer des données à caractère personnel. Notre site web (www.P41.be) utilise des cookies et des technologies similaires ; pour en savoir plus, veuillez également lire notre politique en matière de cookies.",
       who: {
         title: "Qui est P41 ?",
-        p1: "P41 (« Nous ») est une société belge dont le siège social est établi Frans Blocklaan 14, 2620 Hemiksem, BELGIQUE, inscrite à la Banque-Carrefour des Entreprises sous le n° 0 894 236 070 (RPM Anvers).",
+        p1: "Principe 41 (P41, « Nous ») est une société belge dont le siège social est établi Frans Blocklaan 14, 2620 Hemiksem, BELGIQUE, inscrite à la Banque-Carrefour des Entreprises sous le n° 0773.583.710 (RPM Anvers).",
         p2: "Vous nous connaissez comme prestataire de projets, de séminaires, de sessions de formation et d'informations sur les façons de travailler et d'entreprendre de demain. Si vous nous communiquez des données à caractère personnel, nous serons en général considérés comme responsable du traitement."
       },
       data: {

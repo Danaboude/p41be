@@ -3,11 +3,11 @@
 
 import type { Lang } from '../../core/i18n/lang';
 
-/** VAT / company number. Unknown for now: the row is only shown when this is not empty. */
-export const COMPANY_VAT_ID: string = '';
+/** VAT / company number of Principe 41 (KBO). The row is only shown when this is not empty. */
+export const COMPANY_VAT_ID: string = 'BE0773.583.710';
 
 export const COMPANY = {
-  name: 'P41 Industrial Intelligence',
+  name: 'Principe 41 (P41 Industrial Intelligence)',
   linkedinName: 'P41 - Partners in Process Innovation',
   responsible: 'Ives De Saeger',
   street: 'Frans Blocklaan 14',

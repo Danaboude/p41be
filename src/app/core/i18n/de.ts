@@ -217,7 +217,7 @@ export const de: Ui = {
     company: 'Unternehmen',
     newsletter: 'Newsletter',
     newsletter_desc: 'Erhalten Sie unseren monatlichen Bericht „State of Industry“ direkt in Ihr Postfach.',
-    rights: '© {year} P41. Alle Rechte vorbehalten.'
+    rights: '© {year} Principe 41 (P41) · USt-IdNr. BE0773.583.710 · Alle Rechte vorbehalten.'
   },
   about_story: {
     intro: {
@@ -432,7 +432,7 @@ export const de: Ui = {
       intro: 'Mit dieser Datenschutzerklärung informieren wir Sie darüber, wie wir Ihre personenbezogenen Daten erheben, speichern, nutzen und verarbeiten. Bitte lesen Sie diese Erklärung sorgfältig, bevor Sie uns personenbezogene Daten übermitteln. Unsere Website (www.P41.be) verwendet Cookies und ähnliche Technologien; mehr dazu erfahren Sie in unserer Cookie-Richtlinie.',
       who: {
         title: 'Wer ist P41?',
-        p1: 'P41 („wir“ oder „uns“) ist ein belgisches Unternehmen mit Sitz in Frans Blocklaan 14, 2620 Hemiksem, BELGIEN, eingetragen in der belgischen Zentralen Datenbank der Unternehmen unter der Nr. 0 894 236 070 (RPR Antwerpen).',
+        p1: 'Principe 41 (P41, „wir“ oder „uns“) ist ein belgisches Unternehmen mit Sitz in Frans Blocklaan 14, 2620 Hemiksem, BELGIEN, eingetragen in der belgischen Zentralen Datenbank der Unternehmen unter der Nr. 0773.583.710 (RPR Antwerpen).',
         p2: 'Sie kennen uns als Anbieter von Projekten, Seminaren, Schulungen und Informationen über zukünftige Arbeits- und Geschäftsweisen. Wenn Sie uns personenbezogene Daten übermitteln, gelten wir in der Regel als Verantwortlicher.'
       },
       data: {
