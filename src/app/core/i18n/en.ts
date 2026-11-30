@@ -7,6 +7,8 @@ export const en = {
     timeStudyTagline: 'Line balancing & costing',
     teamPlanner: 'TeamPlanner',
     teamPlannerTagline: 'Field crew scheduling',
+    timeRegistration: "Time Registration",
+    timeRegistrationTagline: "QR check-in & worked hours",
     consultancy: 'Consultancy',
     academy: 'Academy',
     blog: 'Blog',
@@ -564,6 +566,10 @@ export const en = {
     timeStudy: {
       title: 'Time Study Software: Line Balancing & Costing | P41',
       description: 'Time study and line balancing software: takt time, balance loss, cost price per unit and operator work instructions, all from one dataset.'
+    },
+    timeRegistration: {
+      title: "Time Registration Software with QR Check-in | P41",
+      description: "Time registration for shop floor and site teams: QR badge check-in, a geofence per location, a live team board and monthly Excel exports for payroll."
     },
     teamPlanner: {
       title: 'TeamPlanner: Plan People, Not Blocks | Crew Scheduling | P41',

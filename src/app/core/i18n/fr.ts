@@ -10,6 +10,8 @@ export const fr: Ui = {
     timeStudyTagline: "Équilibrage de ligne & prix de revient",
     teamPlanner: "TeamPlanner",
     teamPlannerTagline: "Planification des équipes terrain",
+    timeRegistration: "Pointage",
+    timeRegistrationTagline: "Badge QR & heures prestées",
     consultancy: "Conseil",
     academy: "Academy",
     blog: "Blog",
@@ -567,6 +569,10 @@ export const fr: Ui = {
     timeStudy: {
       title: "Logiciel d'étude des temps et équilibrage de ligne | P41",
       description: "Logiciel d'étude des temps et d'équilibrage de ligne : temps takt, perte d'équilibrage, prix de revient par pièce et instructions de travail."
+    },
+    timeRegistration: {
+      title: "Pointage par badge QR et suivi du temps de travail | P41",
+      description: "Pointage par badge QR pour vos équipes en atelier et chez vos clients : zone GPS par site, tableau d'équipe en direct et export Excel pour la paie."
     },
     teamPlanner: {
       title: "Planification des équipes terrain : TeamPlanner | P41",

@@ -8,6 +8,8 @@ export const nl: Ui = {
     timeStudyTagline: 'Lijnbalancering & kostprijs',
     teamPlanner: 'TeamPlanner',
     teamPlannerTagline: 'Planning voor veldploegen',
+    timeRegistration: "Tijdsregistratie",
+    timeRegistrationTagline: "Inchecken met QR & uren",
     consultancy: 'Consultancy',
     academy: 'Academie',
     blog: 'Blog',
@@ -565,6 +567,10 @@ export const nl: Ui = {
     timeStudy: {
       title: 'Time Study Software: Lijnbalancering & Kostprijs | P41',
       description: 'Software voor tijdstudie en lijnbalancering: takttijd, balansverlies, kostprijs per eenheid en werkinstructies, alles vanuit één dataset.'
+    },
+    timeRegistration: {
+      title: "Tijdsregistratie en urenregistratie met QR-badge | P41",
+      description: "Tijdsregistratie voor ploegen op de werkvloer en bij klanten: inchecken met een QR-badge, geofence per locatie, live teambord en urenexport naar Excel."
     },
     teamPlanner: {
       title: 'TeamPlanner: Plan Mensen, Niet Blokjes | Ploegplanning | P41',

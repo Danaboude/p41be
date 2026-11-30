@@ -62,8 +62,11 @@ export class HeaderComponent {
   /** True when on /teamplanner route */
   isTeamPlanner = computed(() => this.path().startsWith('/teamplanner'));
 
+  /** True when on /time-registration route */
+  isTimeRegistration = computed(() => this.path().startsWith('/time-registration'));
+
   /** True when on any product page, used to highlight the "Products" nav item */
-  isProducts = computed(() => this.isTimeStudy() || this.isTeamPlanner());
+  isProducts = computed(() => this.isTimeStudy() || this.isTeamPlanner() || this.isTimeRegistration());
 
   /**
    * Language menu: links to the same page in each language. Blog posts and course pages

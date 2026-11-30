@@ -9,6 +9,8 @@ export const de: Ui = {
     timeStudyTagline: 'Austaktung & Stückkosten',
     teamPlanner: 'TeamPlanner',
     teamPlannerTagline: 'Einsatzplanung für Kolonnen',
+    timeRegistration: "Zeiterfassung",
+    timeRegistrationTagline: "QR-Badge & Arbeitsstunden",
     consultancy: 'Beratung',
     academy: 'Academy',
     blog: 'Blog',
@@ -566,6 +568,10 @@ export const de: Ui = {
     timeStudy: {
       title: 'Zeitstudien-Software: Austaktung & Stückkosten | P41',
       description: 'Software für Zeitstudie und Linienabtaktung: Taktzeit, Abtaktverlust, Stückkosten und Arbeitsanweisungen für Werker, alles aus einem Datensatz.'
+    },
+    timeRegistration: {
+      title: "Zeiterfassung per QR-Badge mit Geofence | P41",
+      description: "Arbeitszeiterfassung für Teams in Produktion und beim Kunden: Einchecken per QR-Badge, Geofence je Standort, Live-Teamübersicht und Excel-Export."
     },
     teamPlanner: {
       title: 'Einsatzplanung für Monteure & Kolonnen: TeamPlanner | P41',

@@ -35,6 +35,7 @@ const localizedPages: Routes = [
   { path: 'time-study', loadComponent: () => import('./pages/time-study/time-study').then(m => m.TimeStudyComponent), data: { seoKey: 'timeStudy', selfSeo: true } },
   { path: 'teamplanner', loadComponent: () => import('./pages/teamplanner/teamplanner').then(m => m.TeamPlannerComponent), data: { seoKey: 'teamPlanner', selfSeo: true } },
   { path: 'teamplanner/installers', loadComponent: () => import('./pages/teamplanner/installers/installers').then(m => m.TeamPlannerInstallersComponent), data: { seoKey: 'installers', selfSeo: true } },
+  { path: 'time-registration', loadComponent: () => import('./pages/time-registration/time-registration').then(m => m.TimeRegistrationComponent), data: { seoKey: 'timeRegistration', selfSeo: true } },
   { path: 'tools', loadComponent: () => import('./pages/tools/tools-hub').then(m => m.ToolsHubComponent), data: { seoKey: 'tools', selfSeo: true } },
   { path: 'tools/takt-time-calculator', loadComponent: () => import('./pages/tools/calculator').then(m => m.CalculatorComponent), data: { seoKey: 'tool:takt', selfSeo: true } },
   { path: 'tools/line-balancing-calculator', loadComponent: () => import('./pages/tools/calculator').then(m => m.CalculatorComponent), data: { seoKey: 'tool:balance', selfSeo: true } },

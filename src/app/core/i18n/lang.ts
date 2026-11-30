@@ -44,7 +44,7 @@ export function localizePath(path: string, lang: Lang): string {
  * so they live at the root only (a Dutch copy with English text would be duplicate content).
  */
 export const LOCALIZED_STATIC_PATHS = [
-  '/', '/about', '/consultancy', '/time-study', '/teamplanner', '/teamplanner/installers',
+  '/', '/about', '/consultancy', '/time-study', '/teamplanner', '/teamplanner/installers', '/time-registration',
   '/academy', '/blog', '/contact', '/privacy', '/impressum',
   '/tools', '/tools/takt-time-calculator', '/tools/line-balancing-calculator', '/tools/cost-price-calculator',
   '/guides', '/guides/time-study', '/guides/line-balancing', '/guides/takt-cycle-lead-time'

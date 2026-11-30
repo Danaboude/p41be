@@ -47,6 +47,14 @@
               <span class="text-xs text-zinc-500">{{ t().nav.teamPlannerTagline }}</span>
             </span>
           </a>
+          <a [routerLink]="'/time-registration' | localize" (click)="afterNav()"
+            [class]="'flex items-start gap-3 rounded-xl p-3 cursor-pointer transition-colors ' + (isTimeRegistration() ? 'bg-primary/5' : 'hover:bg-zinc-50')">
+            <span class="material-symbols-outlined text-primary text-xl mt-0.5">qr_code_scanner</span>
+            <span class="flex flex-col">
+              <span class="font-label font-bold text-sm text-zinc-900">{{ t().nav.timeRegistration }}</span>
+              <span class="text-xs text-zinc-500">{{ t().nav.timeRegistrationTagline }}</span>
+            </span>
+          </a>
         </div>
       </div>
     </div>
@@ -108,6 +116,7 @@
       <span class="font-label font-bold text-zinc-500">{{ t().nav.products }}</span>
       <a [routerLink]="'/time-study' | localize" (click)="afterNav()" class="font-label text-zinc-900 cursor-pointer">{{ t().nav.timeStudy }}</a>
       <a [routerLink]="'/teamplanner' | localize" (click)="afterNav()" class="font-label text-zinc-900 cursor-pointer">{{ t().nav.teamPlanner }}</a>
+      <a [routerLink]="'/time-registration' | localize" (click)="afterNav()" class="font-label text-zinc-900 cursor-pointer">{{ t().nav.timeRegistration }}</a>
     </div>
     <a [routerLink]="'/consultancy' | localize" (click)="afterNav()" class="font-label font-bold text-zinc-900 cursor-pointer">{{ t().nav.consultancy }}</a>
     <a [routerLink]="'/academy' | localize" (click)="afterNav()" class="font-label font-bold text-zinc-900 cursor-pointer">{{ t().nav.academy }}</a>

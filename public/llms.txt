@@ -1,11 +1,12 @@
 # P41 Industrial Intelligence
 
-> Belgian shop-floor efficiency firm in Hemiksem: Principe 41 (P41), company number BE0773.583.710, founded 7 September 2021 by Ives De Saeger, who has worked in industrial engineering since 1995. Time study and error analysis consultancy, Time Study software (time study, line balancing, takt time, cost price per unit, work instructions), TeamPlanner (day planning for field crews) and free P41 Academy courses. Serves Belgium, the Netherlands and Germany. Pages exist in English (root), Dutch (/nl), French (/fr) and German (/de).
+> Belgian shop-floor efficiency firm in Hemiksem: Principe 41 (P41), company number BE0773.583.710, founded 7 September 2021 by Ives De Saeger, who has worked in industrial engineering since 1995. Time study and error analysis consultancy, Time Study software (time study, line balancing, takt time, cost price per unit, work instructions), TeamPlanner (day planning for field crews), Time Registration (QR badge time registration for crews) and free P41 Academy courses. Serves Belgium, the Netherlands and Germany. Pages exist in English (root), Dutch (/nl), French (/fr) and German (/de).
 
 ## Products and services
 - [Time Study software](https://www.p41.be/time-study): time study, line balancing, takt time, balance loss, cost price per unit and operator work instructions from one dataset.
 - [TeamPlanner](https://www.p41.be/teamplanner): day planning for field crews to the quarter hour: people, teams and vans on one card, warnings, draft invoices.
 - [TeamPlanner for installers](https://www.p41.be/teamplanner/installers): crew scheduling for installers and field technicians.
+- [Time Registration](https://www.p41.be/time-registration): time registration for teams on the shop floor and at customer sites: QR badge check-in by the team lead, a geofence per customer location, a live attendance board and monthly Excel exports for payroll.
 - [Consultancy](https://www.p41.be/consultancy): time study, error analysis and practical improvements on the shop floor.
 - [P41 Academy](https://www.p41.be/academy): free online courses on time study, Yamazumi, Lean, Six Sigma Yellow Belt, SMED, FMEA and change management.
 
