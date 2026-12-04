@@ -1,0 +1,234 @@
+<main class="animate-fade-in bg-white">
+  <!-- Hero -->
+  <section class="relative overflow-hidden pt-28 pb-20 px-6 md:px-8 border-b border-zinc-50">
+    <div class="absolute inset-0 bg-gradient-to-br from-white via-white/95 to-primary/5 pointer-events-none"></div>
+    <div class="max-w-7xl mx-auto w-full relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
+      <div class="animate-slide-up">
+        <div class="inline-flex items-center gap-2 bg-primary/5 px-4 py-1.5 rounded-sm mb-8">
+          <span class="material-symbols-outlined text-primary text-sm">qr_code_scanner</span>
+          <span class="text-primary font-label text-xs font-bold tracking-widest uppercase">{{ c().tag }}</span>
+        </div>
+
+        <h1 class="text-4xl md:text-5xl xl:text-6xl font-black text-zinc-900 leading-[1.02] tracking-tighter mb-8">
+          {{ c().title1 }}<br />
+          <span class="text-primary">{{ c().title2 }}</span><br />
+          {{ c().title3 }}
+        </h1>
+
+        <p class="text-lg md:text-xl text-zinc-500 max-w-xl mb-10 leading-relaxed font-label">{{ c().desc }}</p>
+
+        <div class="flex flex-wrap gap-4 items-center">
+          <a [routerLink]="'/contact' | localize" (click)="afterNav()" class="premium-gradient-btn !px-10 !py-5 !text-lg shadow-2xl shadow-primary/20">
+            {{ c().cta1 }}
+          </a>
+          <a [href]="'/time-registration#how' | localize"
+            class="flex items-center gap-2 px-8 py-5 rounded-full border border-zinc-200 font-label font-bold text-zinc-700 hover:border-primary hover:text-primary transition-all">
+            <span class="material-symbols-outlined text-lg">arrow_downward</span>
+            {{ c().cta2 }}
+          </a>
+        </div>
+
+        <dl class="grid grid-cols-3 gap-4 mt-12 max-w-xl">
+          @for (f of c().facts; track f.label) {
+            <div class="border-l-2 border-primary/30 pl-4">
+              <dt class="sr-only">{{ f.label }}</dt>
+              <dd class="text-2xl md:text-3xl font-black text-zinc-900">{{ f.value }}</dd>
+              <dd class="text-xs text-zinc-500 font-label leading-snug mt-1">{{ f.label }}</dd>
+            </div>
+          }
+        </dl>
+      </div>
+
+      <figure class="relative">
+        <div class="absolute -inset-6 bg-primary/10 blur-3xl rounded-full opacity-40 pointer-events-none"></div>
+        <img fetchpriority="high" [src]="shots.board.src" [width]="shots.board.w" [height]="shots.board.h" [alt]="c().hero_alt"
+          class="relative z-10 w-full h-auto rounded-3xl shadow-2xl shadow-zinc-300/50 border border-zinc-100 bg-white">
+        <figcaption class="relative z-10 text-sm text-zinc-500 font-label mt-4 text-center">{{ c().hero_caption }}</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Problem -->
+  <section class="section-padding bg-zinc-50/40">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+      <div class="lg:col-span-7">
+        <div class="inline-flex items-center gap-2 bg-primary/5 px-4 py-1.5 rounded-sm mb-6">
+          <span class="text-primary font-label text-[10px] font-black tracking-widest uppercase">{{ c().problem_tag }}</span>
+        </div>
+        <h2 class="text-4xl md:text-5xl font-black text-zinc-900 leading-tight mb-8">
+          {{ c().problem_title1 }} <span class="text-primary">{{ c().problem_title2 }}</span>
+        </h2>
+        @for (p of c().problem_paras; track p) {
+          <p class="text-lg text-zinc-600 leading-relaxed mb-5">{{ p }}</p>
+        }
+      </div>
+      <ul class="lg:col-span-5 space-y-4 lg:mt-24">
+        @for (p of c().pains; track p) {
+          <li class="flex gap-3 p-5 bg-white rounded-2xl border border-zinc-100 text-zinc-700">
+            <span class="material-symbols-outlined text-red-500 shrink-0">error</span>
+            <span class="leading-relaxed">{{ p }}</span>
+          </li>
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section id="how" class="section-padding bg-white scroll-mt-24">
+    <div class="max-w-7xl mx-auto">
+      <div class="max-w-3xl mb-14">
+        <div class="inline-flex items-center gap-2 bg-primary/5 px-4 py-1.5 rounded-sm mb-6">
+          <span class="text-primary font-label text-[10px] font-black tracking-widest uppercase">{{ c().how_tag }}</span>
+        </div>
+        <h2 class="text-4xl md:text-5xl font-black text-zinc-900 leading-tight mb-4">
+          {{ c().how_title1 }} <span class="text-primary">{{ c().how_title2 }}</span>
+        </h2>
+        <p class="text-lg text-zinc-500 font-label leading-relaxed">{{ c().how_desc }}</p>
+      </div>
+
+      <ol class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        @for (s of c().steps; track s.n) {
+          <li class="p-8 bg-zinc-50/60 rounded-3xl border border-zinc-100">
+            <div class="flex items-center gap-3 mb-5">
+              <span class="text-3xl font-black text-primary/30">{{ s.n }}</span>
+              <span class="material-symbols-outlined text-primary text-3xl">{{ s.icon }}</span>
+            </div>
+            <h3 class="text-xl font-black text-zinc-900 mb-2">{{ s.title }}</h3>
+            <p class="text-sm text-zinc-500 leading-relaxed">{{ s.text }}</p>
+          </li>
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- Features with screenshots -->
+  <section class="section-padding bg-white">
+    <div class="max-w-7xl mx-auto">
+      <div class="max-w-3xl mb-20">
+        <div class="inline-flex items-center gap-2 bg-primary/5 px-4 py-1.5 rounded-sm mb-6">
+          <span class="text-primary font-label text-[10px] font-black tracking-widest uppercase">{{ c().features_tag }}</span>
+        </div>
+        <h2 class="text-4xl md:text-5xl font-black text-zinc-900 leading-tight">
+          {{ c().features_title1 }} <span class="text-primary">{{ c().features_title2 }}</span>
+        </h2>
+      </div>
+
+      <div class="space-y-24 md:space-y-32">
+        @for (f of c().features; track f.id; let odd = $odd) {
+          <article [id]="f.id" class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center scroll-mt-24">
+            <div class="lg:col-span-5" [class.lg:order-2]="odd">
+              <div class="flex items-center gap-2 mb-4">
+                <span class="material-symbols-outlined text-primary">{{ f.icon }}</span>
+                <span class="text-primary font-label text-xs font-black tracking-widest uppercase">{{ f.tag }}</span>
+              </div>
+              <h3 class="text-3xl md:text-4xl font-black text-zinc-900 leading-tight mb-5">{{ f.title }}</h3>
+              <p class="text-lg text-zinc-600 leading-relaxed mb-6">{{ f.text }}</p>
+              <ul class="space-y-3">
+                @for (p of f.points; track p) {
+                  <li class="flex gap-3 text-zinc-600">
+                    <span class="material-symbols-outlined text-primary text-xl shrink-0">check_circle</span>
+                    <span class="leading-relaxed">{{ p }}</span>
+                  </li>
+                }
+              </ul>
+            </div>
+            <figure class="lg:col-span-7" [class.lg:order-1]="odd">
+              <img loading="lazy" decoding="async" [src]="f.shot.src" [width]="f.shot.w" [height]="f.shot.h" [alt]="f.shot.alt"
+                [class]="'h-auto rounded-2xl shadow-2xl shadow-zinc-300/50 border border-zinc-100 bg-white ' + (f.phone ? 'w-full max-w-[300px] mx-auto rounded-[2rem] border-4 border-zinc-900' : 'w-full')">
+              <figcaption class="text-sm text-zinc-500 font-label mt-4" [class.text-center]="f.phone">{{ f.shot.caption }}</figcaption>
+            </figure>
+          </article>
+        }
+      </div>
+
+      <h3 class="text-2xl md:text-3xl font-black text-zinc-900 mt-28 mb-10">{{ c().more_title }}</h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        @for (m of c().more; track m.title) {
+          <div class="p-8 bg-zinc-50/60 rounded-2xl border border-zinc-100 hover:border-primary/20 transition-all">
+            <span class="material-symbols-outlined text-primary text-3xl mb-4 block">{{ m.icon }}</span>
+            <h4 class="font-black text-lg text-zinc-900 mb-2">{{ m.title }}</h4>
+            <p class="text-sm text-zinc-500 leading-relaxed">{{ m.text }}</p>
+          </div>
+        }
+      </div>
+      <p class="text-sm text-zinc-400 font-label mt-10">{{ c().example_note }}</p>
+    </div>
+  </section>
+
+  <!-- Who it is for -->
+  <section class="section-padding bg-zinc-900 text-white">
+    <div class="max-w-7xl mx-auto">
+      <div class="max-w-3xl mb-12">
+        <span class="text-primary font-label text-xs font-black tracking-widest uppercase">{{ c().who_tag }}</span>
+        <h2 class="text-4xl md:text-5xl font-black leading-tight mt-4 mb-4">{{ c().who_title }}</h2>
+        <p class="text-zinc-400 font-label text-lg">{{ c().who_desc }}</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        @for (w of c().who; track w.title) {
+          <div class="p-6 rounded-2xl bg-white/5 border border-white/10">
+            <span class="material-symbols-outlined text-primary text-3xl mb-4 block">{{ w.icon }}</span>
+            <h3 class="font-black text-lg text-white mb-2">{{ w.title }}</h3>
+            <p class="text-sm text-zinc-400 leading-relaxed">{{ w.text }}</p>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section-padding bg-white">
+    <div class="max-w-4xl mx-auto">
+      <div class="inline-flex items-center gap-2 bg-primary/5 px-4 py-1.5 rounded-sm mb-6">
+        <span class="text-primary font-label text-[10px] font-black tracking-widest uppercase">{{ c().faq_tag }}</span>
+      </div>
+      <h2 class="text-3xl md:text-5xl font-black text-zinc-900 leading-tight mb-10">{{ c().faq_title }}</h2>
+      <div class="divide-y divide-zinc-100 border-y border-zinc-100">
+        @for (item of c().faq; track item.q; let i = $index) {
+          <details class="group py-6" [open]="i === openFaq">
+            <summary class="flex justify-between items-center gap-6 cursor-pointer list-none">
+              <h3 class="text-lg md:text-xl font-bold text-zinc-900">{{ item.q }}</h3>
+              <span class="material-symbols-outlined text-primary transition-transform group-open:rotate-45">add</span>
+            </summary>
+            <p class="text-zinc-600 leading-relaxed mt-4">{{ item.a }}</p>
+          </details>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Lead Capture -->
+  <app-why-choose></app-why-choose>
+
+  <!-- Other tools -->
+  <section class="py-12 px-8 bg-zinc-50/30 border-y border-zinc-100">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="text-xl font-black text-zinc-900 mb-6 text-center md:text-left">{{ c().cross_title }}</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        @for (x of c().cross; track x.href) {
+          <a [routerLink]="x.href | localize" (click)="afterNav()"
+            class="flex items-start gap-4 p-5 rounded-2xl bg-white border border-zinc-100 hover:border-primary/30 transition-all group">
+            <span class="material-symbols-outlined text-primary text-2xl">{{ x.icon }}</span>
+            <span class="flex flex-col">
+              <span class="font-bold text-zinc-900 group-hover:text-primary flex items-center gap-1">{{ x.title }} <span class="material-symbols-outlined text-base">arrow_forward</span></span>
+              <span class="text-sm text-zinc-500">{{ x.text }}</span>
+            </span>
+          </a>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="section-padding bg-white relative overflow-hidden border-t border-zinc-50">
+    <div class="absolute inset-0 opacity-5">
+      <div class="absolute -top-24 -right-24 w-96 h-96 bg-primary rounded-full blur-[120px]"></div>
+    </div>
+    <div class="max-w-4xl mx-auto text-center relative z-10">
+      <h2 class="text-4xl md:text-6xl font-black tracking-tighter mb-8 italic">{{ c().final_cta_title }}</h2>
+      <p class="text-xl text-zinc-500 mb-12 max-w-2xl mx-auto font-label">{{ c().final_cta_desc }}</p>
+      <a [routerLink]="'/contact' | localize" (click)="afterNav()" class="inline-block premium-gradient-btn !px-12 !py-6 !text-xl shadow-2xl shadow-primary/30 hover:scale-105 active:scale-95 transition-all">
+        {{ c().final_cta_button }}
+      </a>
+    </div>
+  </section>
+</main>

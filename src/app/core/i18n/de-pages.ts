@@ -46,14 +46,14 @@ export const TIME_STUDY_DE: TsContent = {
       id: 'balance', icon: 'bar_chart', tag: 'Linienabtaktung',
       title: 'Sehen Sie auf einen Blick, ob Ihre Linie ausgetaktet ist',
       text: 'Jeder Balken ist eine Arbeitsstation, die gestrichelte Linie ist die Taktzeit. Sobald Sie eine Tätigkeit auf eine andere Station verschieben, werden Diagramm, Ergebnisse und Kosten neu berechnet.',
-      points: ['Farbe je Station: grün unter 20 % Verlust, orange 20 bis 30 %, rot über 30 %', 'Mehrere Werker an einer Station erhalten jeweils einen eigenen Balken', 'Logistik- und Parallelstationen werden angezeigt, zählen aber nicht zu Takt und Abtaktverlust'],
+      points: ['Eine Farbe je Station zeigt sofort, wo der Verlust liegt', 'Mehrere Werker an einer Station erhalten jeweils einen eigenen Balken', 'Logistik- und Parallelstationen werden angezeigt, zählen aber nicht zu Takt und Abtaktverlust'],
       shot: { src: '/time-study/station-balance-chart.webp', w: 960, h: 675, alt: 'Stationsauslastung mit Taktlinie und Abtaktverlust je Station', caption: 'Demo-Linie: Takt 7,18 s, Abtaktverlust je Station.' }
     },
     {
       id: 'cost', icon: 'payments', tag: 'Stückkosten',
       title: 'Von der Zeit zu Herstellkosten und Verkaufspreis pro Stück',
       text: 'Personal, Maschinen und Material stammen aus derselben Studie. Die Personalkosten werden in produktive Zeit und bezahlte Wartezeit aus dem Abtaktverlust aufgeteilt, damit die Kosten zur Vorgabezeit passen.',
-      points: ['Erholungs- und persönlicher Verteilzeitzuschlag je Tätigkeit, bewertet nach körperlicher Belastung, geistiger Belastung und Umgebung', 'Gemeinkosten und Marge auf die direkten Kosten', 'Vergleichen Sie die Studie mit einer anderen Austaktung, bevor Sie entscheiden'],
+      points: ['Erholungs- und Verteilzeitzuschlag inbegriffen', 'Gemeinkosten und Marge auf die direkten Kosten', 'Vergleichen Sie die Studie mit einer anderen Austaktung, bevor Sie entscheiden'],
       shot: { src: '/time-study/cost-price-per-unit.webp', w: 1400, h: 1086, alt: 'Kosten pro Stück: Personal, Maschinen, Material, Gemeinkosten, Marge und Verkaufspreis', caption: 'Demo-Linie: direkte Kosten 0,98 €, Verkaufspreis 1,18 € pro Stück.' },
       film: { key: 'price', src: '/time-study/price-film-720p.mp4', poster: '/time-study/price-film-poster.webp', duration: '2:17', title: 'Film: Der Preis bis morgen', desc: 'Ein Einkäufer will 48.000 Leuchten, vier von zehn mit USB-Kabel, und einen Preis bis morgen. Sehen Sie, wie die Studie jede Sekunde in einen Preis von 1,17 € pro Leuchte umrechnet, und warum bezahlte Wartezeit aus dem Abtaktverlust echtes Geld ist: 11 Cent pro Leuchte auf der ausgetakteten Linie, 39 Cent vorher.' }
     },
@@ -111,7 +111,7 @@ export const TIME_STUDY_DE: TsContent = {
   faq: [
     { q: 'Was ist eine Zeitstudie?', a: 'Eine Zeitstudie ermittelt durch Messung oder Aufbau, wie lange eine Aufgabe dauert. In Time Study bauen Sie jeden Arbeitsschritt (ein Element) aus vorbestimmten Zeitcodes auf, sodass sich die Zeit aus der Methode ergibt und nicht aus einer Stoppuhrmessung.' },
     { q: 'Was ist die Taktzeit?', a: 'Die Taktzeit ist die verfügbare Zeit pro Stück, um den Auftrag zu erfüllen: die verfügbare Produktionszeit geteilt durch die benötigte Stückzahl. In der Demo-Linie ergeben 48.000 Stück in 20 Arbeitstagen eine Taktzeit von 7,18 Sekunden.' },
-    { q: 'Was ist Abtaktverlust?', a: 'Abtaktverlust ist die Wartezeit auf einer Linie, weil nicht alle Stationen gleich lange brauchen. Time Study zeigt ihn je Station und für die gesamte Linie und färbt Stationen grün (unter 20 %), orange (20 bis 30 %) oder rot (über 30 %).' },
+    { q: 'Was ist Abtaktverlust?', a: 'Abtaktverlust ist die Wartezeit auf einer Linie, weil nicht alle Stationen gleich lange brauchen. Time Study zeigt ihn je Station und für die gesamte Linie, sodass Sie sofort sehen, wo Sie eingreifen müssen.' },
     { q: 'Wie berechnet Time Study die Stückkosten?', a: 'Die Software addiert Personal-, Maschinen- und Materialkosten pro Stück aus der ausgetakteten Linie, einschließlich Erholungs- und Verteilzeitzuschlag und bezahlter Wartezeit, und schlägt dann Gemeinkosten und Marge auf, um einen Verkaufspreis zu erhalten.' },
     { q: 'Können Werker die Software in der Fertigung nutzen?', a: 'Ja. Jede Arbeitsstation wird zu einer Arbeitsanweisung, der der Werker auf einem Tablet oder Bildschirm folgt, geöffnet per QR-Code, mit Hinweisen zu Sicherheit, Lernpunkten und Qualität je Schritt.' },
     { q: 'Für wen ist Time Study gedacht?', a: 'Für Industrial Engineers und Arbeitsplaner, Produktionsleiter und Vertriebsmitarbeiter, die eine belastbare Zeit und Kalkulation für Montage- und Produktionslinien brauchen.' }
@@ -146,7 +146,7 @@ export const TEAMPLANNER_DE: TpContent = {
   contrast_right: 'TeamPlanner',
   contrast: [
     ['Blöcke auf einer Zeitachse', 'Menschen, Teams und Transporter, auf die Viertelstunde'],
-    ['Einen Block verschieben', 'Aufträge und Menschen ziehen: einfügen & nachschieben, Teilschichten, tauschen, rückgängig'],
+    ['Einen Block verschieben', 'Aufträge und Menschen ziehen. Umplanen dauert Sekunden.'],
     ['Fehler zeigen sich erst vor Ort', 'Warnt vorab: Einarbeitung, Konflikte, Abwesenheit, Doppelbuchung, voller Transporter'],
     ['Dasselbe Produkt für alle', 'Ihre Aufgaben, Regeln, Ansicht und Begriffe'],
     ['Die Planung endet bei der Planung', 'Tagesabschluss → Rechnungsentwurf']
@@ -158,7 +158,7 @@ export const TEAMPLANNER_DE: TpContent = {
   card_points: [
     'Team und Vorarbeiter, Kunde und Adresse',
     'Die Aufgabe, der Transporter, die Startzeit und die Dauer',
-    'Nummerierte Kolonne: Position 0 ist der Vorarbeiter',
+    'Die Kolonne, mit dem Vorarbeiter vorne',
     'Wer abwesend ist, wird durchgestrichen, bleibt aber sichtbar',
     'Ein grüner Punkt, wenn der Auftrag voll besetzt ist',
     'Eine Verbindungslinie, wenn eine Kolonne zum nächsten Auftrag weiterzieht'
@@ -168,41 +168,39 @@ export const TEAMPLANNER_DE: TpContent = {
   drag_desc: 'Ändern Sie den Tag so, wie Sie darüber denken: Auftrag verschieben, Person verschieben.',
   drag: [
     { icon: 'drag_pan', title: 'Ziehen zum Umplanen', text: 'Die neue Uhrzeit erscheint live und rastet auf die Viertelstunde ein.', shot: { src: '/teamplanner/drag-to-replan.webp', w: 1200, h: 1016, alt: 'Beim Ziehen eines Auftrags erscheint die neue Uhrzeit live' } },
-    { icon: 'vertical_align_bottom', title: 'Einfügen & nachschieben', text: 'Halten Sie ↑ gedrückt und legen Sie einen Auftrag auf einen anderen: Er übernimmt dessen Platz, und der andere Auftrag rückt dahinter.', shot: { src: '/teamplanner/insert-and-push.webp', w: 1200, h: 729, alt: 'Einfügen und nachschieben: Der Auftrag übernimmt den Platz, der andere rückt dahinter' } },
-    { icon: 'inbox', title: 'Aus der Ablage', text: 'Nicht eingeplante Mitarbeiter warten in einer Ablage. Ziehen Sie sie auf eine Kolonne, nur für diesen Tag oder dauerhaft. Rückgängig steht direkt in der Meldung.', shot: { src: '/teamplanner/tray-undo.webp', w: 1200, h: 686, alt: 'Eine Person aus der Ablage einplanen, mit Meldung zum Rückgängigmachen' } },
-    { icon: 'schedule', title: 'Teilschichten', text: 'Schon eingeplant? Weisen Sie einen Teil der Schicht mit Stunden und Startzeit zu. Mit Strg-Ziehen setzen Sie jemanden zusätzlich auf einen zweiten Auftrag.', shot: { src: '/teamplanner/partial-shift.webp', w: 1200, h: 712, alt: 'Eine Teilschicht an jemanden vergeben, der an diesem Tag schon eingeplant ist' } },
+    { icon: 'vertical_align_bottom', title: 'Einfügen & nachschieben', text: 'Legen Sie einen Auftrag auf einen anderen, und der Rest des Tages rückt mit.', shot: { src: '/teamplanner/insert-and-push.webp', w: 1200, h: 729, alt: 'Einfügen und nachschieben: Der Auftrag übernimmt den Platz, der andere rückt dahinter' } },
+    { icon: 'inbox', title: 'Aus der Ablage', text: 'Wer noch keine Arbeit hat, wartet am Rand. Ziehen Sie die Person auf eine Kolonne.', shot: { src: '/teamplanner/tray-undo.webp', w: 1200, h: 686, alt: 'Eine Person aus der Ablage einplanen, mit Meldung zum Rückgängigmachen' } },
     { icon: 'person_off', title: 'Anwesend / abwesend', text: 'Ein Klick nimmt jemanden vom Auftrag. Die Person bleibt sichtbar, durchgestrichen.', shot: { src: '/teamplanner/absent-one-click.webp', w: 1200, h: 583, alt: 'Ein Kolonnenmitglied mit einem Klick abwesend melden' } },
-    { icon: 'swap_horiz', title: 'Tauschen & rückgängig', text: 'Tippen Sie auf zwei Positionsnummern, um die Plätze zu tauschen. Strg+Z oder Rückgängig bei Fehlern.', shot: tpCard }
+    { icon: 'swap_horiz', title: 'Tauschen & rückgängig', text: 'Tauschen Sie Mitarbeiter mit zwei Tipps. Jede Änderung lässt sich rückgängig machen.', shot: tpCard }
   ],
   warn_tag: 'Bevor es vor Ort auffällt',
   warn_title: 'Es warnt Sie. Sie entscheiden.',
   warn_desc: 'TeamPlanner prüft jede Planung und zeigt Ihnen, was Aufmerksamkeit braucht, bevor die Kolonne losfährt.',
   warn: [
-    { icon: 'report', title: 'Eine Problemliste', text: 'Jedes Problem im sichtbaren Zeitraum in einer Liste: nicht eingearbeitet, zwei Aufträge gleichzeitig, Vorarbeiter abwesend, Konflikt, Transporter voll. Ein Klick auf eine Zeile führt direkt dorthin. Gelöste Probleme verschwinden.', shot: { src: '/teamplanner/problem-box.webp', w: 700, h: 525, alt: 'Problemliste mit jedem Planungsproblem im sichtbaren Zeitraum' } },
-    { icon: 'school', title: 'Qualifikationsmatrix', text: 'Pro Person und pro Aufgabe: in Einarbeitung, Einsteiger oder Profi. Sie hebt hervor, wer weniger als drei Aufgaben auf Profi-Niveau beherrscht.', shot: { src: '/teamplanner/competence-matrix.webp', w: 1440, h: 900, alt: 'Qualifikationsmatrix pro Person und Aufgabe: Einarbeitung, Einsteiger oder Profi' } },
-    { icon: 'diversity_3', title: 'Konflikte & Vorlieben', text: 'Halten Sie fest, wer nicht zusammenarbeiten sollte und wer gerne zusammenarbeitet.', shot: { src: '/teamplanner/conflict-grid.webp', w: 1440, h: 800, alt: 'Raster für Konflikte und Vorlieben: wer nicht oder gerne zusammenarbeitet' } },
-    { icon: 'rule', title: 'Fünf Regelprüfungen', text: 'Qualifikation, Konflikt, Anwesenheit, Stunden und Kapazität des Transporters. Schalten Sie jede Regel ein oder aus, legen Sie die Reihenfolge fest und wählen Sie nacheinander oder parallel.', shot: { src: '/teamplanner/rule-checks.webp', w: 1440, h: 560, alt: 'Die fünf Regelprüfungen mit Reihenfolge und Ein/Aus-Schalter' } }
+    { icon: 'report', title: 'Eine Problemliste', text: 'Alles, was Aufmerksamkeit braucht, steht in einer Liste, bevor die Kolonne losfährt. Ein Klick führt Sie hin.', shot: { src: '/teamplanner/problem-box.webp', w: 700, h: 525, alt: 'Problemliste mit jedem Planungsproblem im sichtbaren Zeitraum' } },
+    { icon: 'diversity_3', title: 'Konflikte & Vorlieben', text: 'Halten Sie fest, wer nicht zusammenarbeiten sollte und wer gerne zusammenarbeitet.', shot: { src: '/teamplanner/conflict-grid.webp', w: 1440, h: 800, alt: 'Raster für Konflikte und Vorlieben: wer nicht oder gerne zusammenarbeitet' } }
   ],
+  warn_cta: 'Möchten Sie sehen, wie es Ihre eigene Planung prüft?',
   crews_tag: 'Für echte Kolonnen gebaut',
   crews_title: 'Für Kolonnen mit Vorarbeiter, fester Reihenfolge und Transporter',
   crews: [
     { icon: 'groups', title: 'Teams', text: 'Ein Team besteht aus einem Vorarbeiter, einer festen Reihenfolge der Kolonne und einem Transporter mit Sitzplätzen, sodass eine ganze Kolonne mit einem Klick auf einem Auftrag steht.', shot: { src: '/teamplanner/team-edit.webp', w: 1440, h: 671, alt: 'Team-Einstellungen: Vorarbeiter, Reihenfolge der Kolonne und Transporter' } },
-    { icon: 'event_available', title: 'Arbeitstage & Abwesenheiten', text: 'Arbeitstage pro Person, wechselnde Wochen und Abwesenheiten, auch für einen Teil des Tages: Der Auftrag teilt sich von selbst.', shot: { src: '/teamplanner/employee-work-days.webp', w: 1440, h: 699, alt: 'Arbeitstage, wechselnde Wochen und Abwesenheiten eines Mitarbeiters' } },
+    { icon: 'event_available', title: 'Arbeitstage & Abwesenheiten', text: 'Arbeitstage, wechselnde Wochen und Abwesenheiten pro Person. Die Planung folgt.', shot: { src: '/teamplanner/employee-work-days.webp', w: 1440, h: 699, alt: 'Arbeitstage, wechselnde Wochen und Abwesenheiten eines Mitarbeiters' } },
     { icon: 'badge', title: 'Anwesenheit für die Personalabteilung', text: 'Anwesenheits- und Abwesenheitstage sowie die Anwesenheitsquote pro Person.', shot: { src: '/teamplanner/attendance-hr.webp', w: 1440, h: 900, alt: 'Registerkarte Anwesenheit mit Anwesenheits- und Abwesenheitstagen' } }
   ],
-  crews_extra: 'Außerdem: eine Reservekolonne, Wechsel zwischen Teams pro Tag, Woche oder Monat und Praktikanten mit Start- und Enddatum.',
+  crews_extra: 'Auch für Reservekolonnen, Mitarbeiter, die zwischen Teams wechseln, und Praktikanten.',
   invoice_tag: 'Vom Plan zur Rechnung',
   invoice_title: 'Der Tag endet mit einem Rechnungsentwurf',
   invoice: [
     { icon: 'nightlight', title: 'Tagesabschluss', text: 'Markieren Sie jeden Auftrag als erledigt oder nicht erledigt, und wählen Sie für den Rest gleich einen neuen Termin.', shot: { src: '/teamplanner/evening-close.webp', w: 1440, h: 640, alt: 'Tagesabschluss: Aufträge als erledigt oder nicht erledigt markieren' } },
-    { icon: 'receipt_long', title: 'Rechnungsentwürfe', text: 'Ein erledigter Auftrag wird zum Rechnungsentwurf, wenn die Abrechnung aktiviert ist, kalkuliert mit Ihren Sätzen für Ressourcen und Rollen.', shot: { src: '/teamplanner/draft-invoices.webp', w: 1440, h: 640, alt: 'Rechnungsentwürfe aus erledigten Aufträgen' } },
-    { icon: 'monitoring', title: 'Kapazität', text: 'Geplant gegenüber verfügbar pro Tag, in Prozent. Rund 80 bis 85 % sind ideal.', shot: { src: '/teamplanner/capacity-week.webp', w: 1440, h: 520, alt: 'Kapazität pro Tag: geplant gegenüber verfügbar' } },
-    { icon: 'map', title: 'Karte & Arbeitsanweisungen', text: 'Aufträge, Kolonnen und Fahrzeuge auf einer Karte, dazu Arbeitsanweisungen pro Team als PDF mit geschätzter Fahrzeit zwischen den Aufträgen.', shot: { src: '/teamplanner/map.webp', w: 1440, h: 760, alt: 'Karte mit Aufträgen, Kolonnen und Fahrzeugen' } }
+    { icon: 'receipt_long', title: 'Rechnungsentwürfe', text: 'Ein erledigter Auftrag wird zum Rechnungsentwurf. Kein Abtippen.', shot: { src: '/teamplanner/draft-invoices.webp', w: 1440, h: 640, alt: 'Rechnungsentwürfe aus erledigten Aufträgen' } },
+    { icon: 'monitoring', title: 'Kapazität', text: 'Sehen Sie auf einen Blick, ob die Woche zu voll ist.', shot: { src: '/teamplanner/capacity-week.webp', w: 1440, h: 520, alt: 'Kapazität pro Tag: geplant gegenüber verfügbar' } },
+    { icon: 'map', title: 'Karte & Arbeitsanweisungen', text: 'Aufträge, Kolonnen und Fahrzeuge auf einer Karte, dazu Arbeitsanweisungen pro Team.', shot: { src: '/teamplanner/map.webp', w: 1440, h: 760, alt: 'Karte mit Aufträgen, Kolonnen und Fahrzeugen' } }
   ],
   you_tag: 'Rund um Sie gebaut',
   you_title: 'Wir passen uns Ihnen an. Nicht umgekehrt.',
   you: [
-    { icon: 'translate', title: 'Ihre Begriffe, Ihre Regeln', text: 'Ihre Aufgaben, Objekte, Elemente und Saisons, Ihre Regeln, Ihr Kapazitätspuffer, auf Niederländisch oder Englisch.', shot: { src: '/teamplanner/vocabulary-elements.webp', w: 1440, h: 520, alt: 'Ihr eigenes Vokabular: Elemente aus Code, Verb und Objekt' } },
+    { icon: 'translate', title: 'Ihre Begriffe, Ihre Regeln', text: 'Ihre Aufgaben, Ihre Begriffe und Ihre Arbeitsweise, auf Niederländisch oder Englisch.', shot: { src: '/teamplanner/vocabulary-elements.webp', w: 1440, h: 520, alt: 'TeamPlanner in Ihren eigenen Begriffen' } },
     { icon: 'dashboard_customize', title: 'Ihre Plantafel', text: 'Ihr Layout der Plantafel, das auch den Wandmonitor steuert.', shot: { src: '/teamplanner/board-layout.webp', w: 1440, h: 720, alt: 'Layout der Plantafel und des Wandmonitors' } },
     { icon: 'rate_review', title: 'Ihr Feedback', text: 'Machen Sie einen Screenshot, zeichnen Sie darauf und senden Sie ihn ab. Aus Ihrem Feedback werden neue Funktionen.', shot: { src: '/teamplanner/feedback-draw.webp', w: 1440, h: 872, alt: 'Feedback: Screenshot aufnehmen, darauf zeichnen und senden' } }
   ],
@@ -227,7 +225,7 @@ export const TEAMPLANNER_DE: TpContent = {
     { q: 'Für wen ist TeamPlanner gedacht?', a: 'Für Planer und Disponenten, Koordinatoren von Inklusionsbetrieben und Werkstätten, Betriebe für Grünpflege und Gebäudereinigung sowie die Geschäftsführung, Buchhaltung und Personalabteilung, die mit ihnen zusammenarbeiten.' },
     { q: 'Verhindert TeamPlanner Planungsfehler?', a: 'Die Software warnt Sie, bevor Fehler vor Ort ankommen: fehlende Einarbeitung, Konflikte, Abwesenheiten, Doppelbuchungen und volle Transporter erscheinen in einer Problemliste. Sie entscheiden, was zu tun ist.' },
     { q: 'Können Vorarbeiter die Software auf dem Handy nutzen?', a: 'Ja. Vorarbeiter sehen ihre eigenen Aufträge auf dem Smartphone. Planer arbeiten auf der vollständigen Plantafel, und eine Ansicht mit reinem Lesezugriff kann auf einem Wandmonitor laufen.' },
-    { q: 'Kann TeamPlanner Rechnungen erstellen?', a: 'Wenn die Abrechnung aktiviert ist, wird ein Auftrag, der im Tagesabschluss als erledigt markiert wurde, zum Rechnungsentwurf, kalkuliert mit Ihren Sätzen für Ressourcen und Rollen.' },
+    { q: 'Kann TeamPlanner Rechnungen erstellen?', a: 'Ja. Ein Auftrag, der am Ende des Tages erledigt ist, wird zum Rechnungsentwurf.' },
     { q: 'Welche Sprachen werden unterstützt?', a: 'Niederländisch und Englisch.' }
   ],
   final_cta_title: 'Buchen Sie eine Demo mit Ihren eigenen Teams.',

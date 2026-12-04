@@ -88,3 +88,13 @@ model Purchase {
   molliePaymentId String?
   createdAt       DateTime @default(now())
 }
+
+// Rate limit hits for the contact form and the admin login. Keys are hashed (no IP or email in clear text).
+// api/lib/rate-limit.ts also creates this table if it is missing.
+model RateLimitHit {
+  id        String   @id
+  key       String
+  createdAt DateTime @default(now())
+
+  @@index([key, createdAt])
+}

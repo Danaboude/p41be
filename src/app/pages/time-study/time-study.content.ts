@@ -66,14 +66,14 @@ const en = {
       id: 'balance', icon: 'bar_chart', tag: 'Line balancing',
       title: 'See at once whether your line is balanced',
       text: 'Each bar is one workstation, the dashed line is the takt time. As soon as you move an activity to another station, the chart, the results and the cost are recalculated.',
-      points: ['Colour per station: green below 20 % loss, orange 20 to 30 %, red above 30 %', 'Several operators on one station each get their own bar', 'Logistics and parallel stations are shown but kept out of takt and balance loss'],
+      points: ['A colour per station shows at once where the loss is', 'Several operators on one station each get their own bar', 'Logistics and parallel stations are shown but kept out of takt and balance loss'],
       shot: { ...SHOTS.chart, alt: 'Station balance chart with takt line and balance loss per station', caption: 'Demo line: takt 7.18 s, balance loss per station.' }
     },
     {
       id: 'cost', icon: 'payments', tag: 'Cost price',
       title: 'From time to cost price and selling price per unit',
       text: 'Personnel, machines and materials come from the same study. Personnel cost is split into productive time and paid idle time from balance loss, so the cost matches the norm time.',
-      points: ['Rest and personal allowance per activity, scored on physical load, mental load and environment', 'Overhead and margin on top of the direct cost', 'Compare the study with another balance before you decide'],
+      points: ['Rest and personal allowance included', 'Overhead and margin on top of the direct cost', 'Compare the study with another balance before you decide'],
       shot: { ...SHOTS.cost, alt: 'Cost price per unit: personnel, machines, materials, overhead, margin and selling price', caption: 'Demo line: direct cost €0.98, selling price €1.18 per unit.' },
       film: { ...FILMS.price, title: 'Film: The price by tomorrow', desc: 'A buyer wants 48,000 lights, four in ten with a USB cable, and a price by tomorrow. See how the study turns every second into a price of €1.17 per light, and why paid waiting time from balance loss is real money: 11 cents per light on the balanced line, 39 cents before.' }
     },
@@ -131,7 +131,7 @@ const en = {
   faq: [
     { q: 'What is a time study?', a: 'A time study measures or builds up how long a task takes. In Time Study you build each action (an element) from predetermined time codes, so the time follows from the method instead of from a stopwatch reading.' },
     { q: 'What is takt time?', a: 'Takt time is the time available per unit to meet the order: the available production time divided by the number of units needed. In the demo line, 48,000 units in 20 working days give a takt time of 7.18 seconds.' },
-    { q: 'What is balance loss?', a: 'Balance loss is the idle time on a line because stations do not all need the same time. Time Study shows it per station and for the whole line, and colours stations green (below 20 %), orange (20 to 30 %) or red (above 30 %).' },
+    { q: 'What is balance loss?', a: 'Balance loss is the idle time on a line because stations do not all need the same time. Time Study shows it per station and for the whole line, so you see at once where to act.' },
     { q: 'How does Time Study calculate the cost price?', a: 'It adds personnel, machine and material cost per unit from the balanced line, including rest and personal allowance and paid idle time, then adds overhead and margin to get a selling price.' },
     { q: 'Can operators use it on the shop floor?', a: 'Yes. Each workstation becomes a work instruction that the operator follows on a tablet or screen, opened by QR code, with safety, learning and quality notes per step.' },
     { q: 'Who is Time Study for?', a: 'Industrial engineers, production managers and sales people who need a defensible time and cost price for assembly and production lines.' }
@@ -185,14 +185,14 @@ const nl: TsContent = {
       id: 'balance', icon: 'bar_chart', tag: 'Lijnbalancering',
       title: 'Zie meteen of uw lijn in balans is',
       text: 'Elke staaf is één werkstation, de stippellijn is de takttijd. Zodra u een activiteit naar een ander station verplaatst, worden grafiek, resultaten en kost opnieuw berekend.',
-      points: ['Kleur per station: groen onder 20 % verlies, oranje 20 tot 30 %, rood boven 30 %', 'Meerdere operatoren op één station krijgen elk hun eigen staaf', 'Logistieke en parallelle stations worden getoond maar tellen niet mee voor takt en balansverlies'],
+      points: ['Een kleur per station toont meteen waar het verlies zit', 'Meerdere operatoren op één station krijgen elk hun eigen staaf', 'Logistieke en parallelle stations worden getoond maar tellen niet mee voor takt en balansverlies'],
       shot: { ...SHOTS.chart, alt: 'Stationsbalans met taktlijn en balansverlies per station', caption: 'Demolijn: takt 7,18 s, balansverlies per station.' }
     },
     {
       id: 'cost', icon: 'payments', tag: 'Kostprijs',
       title: 'Van tijd naar kostprijs en verkoopprijs per eenheid',
       text: 'Personeel, machines en materialen komen uit dezelfde studie. De personeelskost wordt gesplitst in productieve tijd en betaalde wachttijd door balansverlies, zodat de kost aansluit op de normtijd.',
-      points: ['Rust- en persoonlijke toeslag per activiteit, gescoord op fysieke belasting, mentale belasting en omgeving', 'Overhead en marge bovenop de directe kost', 'Vergelijk de studie met een andere balans voor u beslist'],
+      points: ['Rust- en persoonlijke toeslag inbegrepen', 'Overhead en marge bovenop de directe kost', 'Vergelijk de studie met een andere balans voor u beslist'],
       shot: { ...SHOTS.cost, alt: 'Kostprijs per eenheid: personeel, machines, materialen, overhead, marge en verkoopprijs', caption: 'Demolijn: directe kost € 0,98, verkoopprijs € 1,18 per eenheid.' },
       film: { ...FILMS.price, title: 'Film: De prijs tegen morgen', desc: 'Een koper wil 48.000 lampen, vier op tien met een USB-kabel, en een prijs tegen morgen. Zie hoe de studie elke seconde omzet in een prijs van € 1,17 per lamp, en waarom betaalde wachttijd door balansverlies echt geld is: 11 cent per lamp op de gebalanceerde lijn, 39 cent ervoor.' }
     },
@@ -250,7 +250,7 @@ const nl: TsContent = {
   faq: [
     { q: 'Wat is een tijdstudie?', a: 'Een tijdstudie meet of bouwt op hoe lang een taak duurt. In Time Study bouwt u elke handeling (een element) op uit vooraf bepaalde tijdcodes, zodat de tijd volgt uit de methode in plaats van uit een stopwatchmeting.' },
     { q: 'Wat is takttijd?', a: 'Takttijd is de beschikbare tijd per eenheid om de order te halen: de beschikbare productietijd gedeeld door het aantal nodige eenheden. In de demolijn geven 48.000 eenheden in 20 werkdagen een takttijd van 7,18 seconden.' },
-    { q: 'Wat is balansverlies?', a: 'Balansverlies is de wachttijd op een lijn omdat niet alle stations even lang nodig hebben. Time Study toont het per station en voor de hele lijn, en kleurt stations groen (onder 20 %), oranje (20 tot 30 %) of rood (boven 30 %).' },
+    { q: 'Wat is balansverlies?', a: 'Balansverlies is de wachttijd op een lijn omdat niet alle stations even lang nodig hebben. Time Study toont het per station en voor de hele lijn, zodat je meteen ziet waar je moet ingrijpen.' },
     { q: 'Hoe berekent Time Study de kostprijs?', a: 'Het telt personeels-, machine- en materiaalkost per eenheid op uit de gebalanceerde lijn, inclusief rust- en persoonlijke toeslag en betaalde wachttijd, en voegt overhead en marge toe voor een verkoopprijs.' },
     { q: 'Kunnen operatoren het op de werkvloer gebruiken?', a: 'Ja. Elk werkstation wordt een werkinstructie die de operator volgt op een tablet of scherm, geopend via een QR-code, met veiligheid, leerpunten en kwaliteit per stap.' },
     { q: 'Voor wie is Time Study?', a: 'Voor industrieel ingenieurs, productieverantwoordelijken en verkopers die een verdedigbare tijd en kostprijs nodig hebben voor assemblage- en productielijnen.' }

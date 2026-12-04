@@ -32,7 +32,7 @@ const shots = (l: 'en' | 'nl') => {
     capacity: img('capacity-week', 1440, 520, a('Capacity per day: planned versus available', 'Capaciteit per dag: gepland tegenover beschikbaar')),
     map: img('map', 1440, 760, a('Map with jobs, crews and vehicles', 'Kaart met jobs, ploegen en voertuigen')),
     instructions: img('work-instructions', 1440, 720, a('Work instructions per team as PDF', 'Werkinstructies per ploeg als PDF')),
-    vocab: img('vocabulary-elements', 1440, 520, a('Your own vocabulary: elements built from code, verb and object', 'Je eigen woordenschat: elementen uit code, werkwoord en object')),
+    vocab: img('vocabulary-elements', 1440, 520, a('TeamPlanner in your own words', 'TeamPlanner in je eigen woorden')),
     layout: img('board-layout', 1440, 720, a('Board and wall monitor layout', 'Indeling van het bord en de wandmonitor')),
     feedback: img('feedback-draw', 1440, 872, a('Feedback: take a screenshot, draw on it and send it', 'Feedback: neem een schermafbeelding, teken erop en verstuur'))
   };
@@ -60,7 +60,7 @@ const en = {
   contrast_right: 'TeamPlanner',
   contrast: [
     ['Blocks on a timeline', 'People, teams and vans, to the quarter hour'],
-    ['Drag a block', 'Drag jobs and people: insert & push, partial shifts, swap, undo'],
+    ['Drag a block', 'Drag jobs and people. Replanning takes seconds.'],
     ['Mistakes show up in the field', 'Warns ahead: training, conflicts, absence, double booking, full van'],
     ['Same product for everyone', 'Your tasks, rules, layout and language'],
     ['Planning stops at the planning', 'Evening close → draft invoice']
@@ -72,7 +72,7 @@ const en = {
   card_points: [
     'Team and coach, customer and address',
     'The task, the van, the start time and the duration',
-    'Numbered crew: position 0 is the coach',
+    'The crew, with the coach first',
     'Someone absent is struck through, but stays visible',
     'A green dot when the job is fully staffed',
     'A connector line when a crew moves on to its next job'
@@ -82,41 +82,39 @@ const en = {
   drag_desc: 'Change the day the way you think about it: move the job, move the person.',
   drag: [
     { icon: 'drag_pan', title: 'Drag to replan', text: 'The new time shows live and snaps to the quarter hour.', shot: enShots.drag },
-    { icon: 'vertical_align_bottom', title: 'Insert & push', text: 'Hold ↑ and drop a job onto another: it takes that slot and the other job moves after it.', shot: enShots.insert },
-    { icon: 'inbox', title: 'From the tray', text: 'Unassigned people wait in a tray. Drag them onto a crew, for this day only or for good. Undo sits in the message.', shot: enShots.tray },
-    { icon: 'schedule', title: 'Partial shifts', text: 'Already booked? Assign part of the shift with hours and a start time. Ctrl-drag adds someone to a second job.', shot: enShots.partial },
+    { icon: 'vertical_align_bottom', title: 'Insert & push', text: 'Drop a job onto another and the rest of the day moves along.', shot: enShots.insert },
+    { icon: 'inbox', title: 'From the tray', text: 'People without work wait on the side. Drag them onto a crew.', shot: enShots.tray },
     { icon: 'person_off', title: 'Present / absent', text: 'One click takes someone off the job. They stay visible, struck through.', shot: enShots.absent },
-    { icon: 'swap_horiz', title: 'Swap & undo', text: 'Tap two crew numbers to swap places. Ctrl+Z or Undo for mistakes.', shot: enShots.card }
+    { icon: 'swap_horiz', title: 'Swap & undo', text: 'Swap people in two taps. Every change can be undone.', shot: enShots.card }
   ],
   warn_tag: 'Before the field finds out',
   warn_title: 'It warns you. You decide.',
   warn_desc: 'TeamPlanner checks every plan and shows you what needs attention, before the crew is on the road.',
   warn: [
-    { icon: 'report', title: 'One problem list', text: 'Every issue in the visible period in one list: not trained, two jobs at once, coach absent, conflict, van full. Click a line to go there. Solved issues disappear.', shot: enShots.problems },
-    { icon: 'school', title: 'Competence matrix', text: 'Per person and per task: training, beginner or professional. It highlights who masters fewer than three tasks professionally.', shot: enShots.competence },
-    { icon: 'diversity_3', title: 'Conflicts & affinity', text: 'Record who should not work together, and who likes to.', shot: enShots.conflicts },
-    { icon: 'rule', title: 'Five rule checks', text: 'Competence, conflict, presence, hours and van capacity. Switch each on or off, set their order and choose sequenced or parallel.', shot: enShots.rules }
+    { icon: 'report', title: 'One problem list', text: 'Everything that needs attention sits in one list, before the crew leaves. One click takes you there.', shot: enShots.problems },
+    { icon: 'diversity_3', title: 'Conflicts & affinity', text: 'Record who should not work together, and who likes to.', shot: enShots.conflicts }
   ],
+  warn_cta: 'Want to see it check your own planning?',
   crews_tag: 'Built for real crews',
   crews_title: 'For crews with a coach, a fixed order and a van',
   crews: [
     { icon: 'groups', title: 'Teams', text: 'A team is a coach, a fixed crew order and a van with seats, so a whole crew goes on a job in one click.', shot: enShots.team },
-    { icon: 'event_available', title: 'Work days & absences', text: 'Work days per person, alternating weeks and absence periods, also for part of a day: the job splits itself.', shot: enShots.workdays },
+    { icon: 'event_available', title: 'Work days & absences', text: 'Work days, alternating weeks and absences per person. The planning follows.', shot: enShots.workdays },
     { icon: 'badge', title: 'Attendance for HR', text: 'Days present and absent and the attendance rate per person.', shot: enShots.hr }
   ],
-  crews_extra: 'Also: a reserve crew, alternation between teams per day, week or month, and interns with a start and end date.',
+  crews_extra: 'Also for reserve crews, people who rotate between teams, and interns.',
   invoice_tag: 'From plan to invoice',
   invoice_title: 'The day ends with a draft invoice',
   invoice: [
     { icon: 'nightlight', title: 'Evening close', text: 'Mark each job completed or not completed, and pick a new date right away for what is left.', shot: enShots.evening },
-    { icon: 'receipt_long', title: 'Draft invoices', text: 'A completed job becomes a draft invoice when invoicing is on, priced with your resource and role rates.', shot: enShots.invoices },
-    { icon: 'monitoring', title: 'Capacity', text: 'Planned versus available per day, as a percentage. Around 80 to 85 % is the ideal.', shot: enShots.capacity },
-    { icon: 'map', title: 'Map & work instructions', text: 'Jobs, crews and vehicles on a map, and work instructions per team as PDF with estimated travel time between jobs.', shot: enShots.map }
+    { icon: 'receipt_long', title: 'Draft invoices', text: 'A finished job becomes a draft invoice. No retyping.', shot: enShots.invoices },
+    { icon: 'monitoring', title: 'Capacity', text: 'See at a glance whether the week is too full.', shot: enShots.capacity },
+    { icon: 'map', title: 'Map & work instructions', text: 'Jobs, crews and vehicles on a map, and work instructions per team.', shot: enShots.map }
   ],
   you_tag: 'Built around you',
   you_title: 'We adapt to you. Not the other way round.',
   you: [
-    { icon: 'translate', title: 'Your words, your rules', text: 'Your tasks, objects, elements and seasons, your rules, your capacity margin, in Dutch or English.', shot: enShots.vocab },
+    { icon: 'translate', title: 'Your words, your rules', text: 'Your tasks, your words and your way of working, in Dutch or English.', shot: enShots.vocab },
     { icon: 'dashboard_customize', title: 'Your board', text: 'Your board layout, which also drives the wall monitor.', shot: enShots.layout },
     { icon: 'rate_review', title: 'Your feedback', text: 'Take a screenshot, draw on it and send it. Your feedback becomes features.', shot: enShots.feedback }
   ],
@@ -141,7 +139,7 @@ const en = {
     { q: 'Who is TeamPlanner for?', a: 'Planners and dispatchers, coordinators of sheltered workplaces, green maintenance and cleaning companies, and the directors, finance and HR people who work with them.' },
     { q: 'Does TeamPlanner stop planning mistakes?', a: 'It warns you before they reach the field: missing training, conflicts, absences, double bookings and full vans all appear in one problem list. You decide what to do.' },
     { q: 'Can coaches use it on their phone?', a: 'Yes. Coaches see their own jobs on the smartphone. Planners work on the full board, and a read-only view can run on a wall monitor.' },
-    { q: 'Can TeamPlanner create invoices?', a: 'When invoicing is switched on, a job marked completed in the evening close becomes a draft invoice, priced with your resource and role rates.' },
+    { q: 'Can TeamPlanner create invoices?', a: 'Yes. A job that is finished at the end of the day becomes a draft invoice.' },
     { q: 'Which languages does it support?', a: 'Dutch and English.' }
   ],
   final_cta_title: 'Book a demo with your own teams.',
@@ -173,7 +171,7 @@ const nl: TpContent = {
   contrast_right: 'TeamPlanner',
   contrast: [
     ['Blokjes op een tijdlijn', 'Mensen, ploegen en busjes, tot op het kwartier'],
-    ['Een blokje verslepen', 'Jobs én mensen slepen: invoegen & opschuiven, deelshifts, wisselen, ongedaan maken'],
+    ['Een blokje verslepen', 'Jobs én mensen slepen. Herplannen gaat in seconden.'],
     ['Fouten zie je pas op het terrein', 'Waarschuwt vooraf: opleiding, conflicten, afwezig, dubbel geboekt, busje vol'],
     ['Hetzelfde product voor iedereen', 'Jouw taken, jouw regels, jouw indeling, jouw taal'],
     ['De planning stopt bij de planning', 'Afgewerkt → conceptfactuur']
@@ -185,7 +183,7 @@ const nl: TpContent = {
   card_points: [
     'Ploeg en coach, klant en adres',
     'De taak, het busje, het startuur en de duur',
-    'Genummerde ploeg: positie 0 is de coach',
+    'De ploeg, met de coach voorop',
     'Wie afwezig is, wordt doorstreept maar blijft zichtbaar',
     'Een groen bolletje als de job volledig bemand is',
     'Een verbindingslijn als een ploeg naar de volgende job gaat'
@@ -195,41 +193,39 @@ const nl: TpContent = {
   drag_desc: 'Pas de dag aan zoals je erover denkt: verplaats de job, verplaats de persoon.',
   drag: [
     { icon: 'drag_pan', title: 'Slepen om te herplannen', text: 'Het nieuwe uur verschijnt live en klikt vast op het kwartier.', shot: nlShots.drag },
-    { icon: 'vertical_align_bottom', title: 'Invoegen & opschuiven', text: 'Hou ↑ ingedrukt en laat een job op een andere vallen: hij neemt die plaats in en de andere job schuift erachter.', shot: nlShots.insert },
-    { icon: 'inbox', title: 'Uit de lade', text: 'Niet-ingeplande mensen wachten in een lade. Sleep ze op een ploeg, voor vandaag of voorgoed. Ongedaan maken staat in de melding.', shot: nlShots.tray },
-    { icon: 'schedule', title: 'Deelshifts', text: 'Al ingepland? Wijs een deel van de shift toe met uren en een startuur. Ctrl-slepen zet iemand op een tweede job.', shot: nlShots.partial },
+    { icon: 'vertical_align_bottom', title: 'Invoegen & opschuiven', text: 'Laat een job op een andere vallen en de rest van de dag schuift mee.', shot: nlShots.insert },
+    { icon: 'inbox', title: 'Uit de lade', text: 'Wie nog geen werk heeft, wacht aan de zijkant. Sleep die persoon op een ploeg.', shot: nlShots.tray },
     { icon: 'person_off', title: 'Aanwezig / afwezig', text: 'Eén klik haalt iemand van de job. Die blijft zichtbaar, doorstreept.', shot: nlShots.absent },
-    { icon: 'swap_horiz', title: 'Wisselen & ongedaan maken', text: 'Tik op twee ploegnummers om van plaats te wisselen. Ctrl+Z of Ongedaan maken bij een fout.', shot: nlShots.card }
+    { icon: 'swap_horiz', title: 'Wisselen & ongedaan maken', text: 'Wissel mensen met twee tikken. Elke wijziging kan ongedaan.', shot: nlShots.card }
   ],
   warn_tag: 'Voor het terrein het merkt',
   warn_title: 'Het waarschuwt je. Jij beslist.',
   warn_desc: 'TeamPlanner controleert elke planning en toont wat aandacht nodig heeft, nog voor de ploeg vertrekt.',
   warn: [
-    { icon: 'report', title: 'Eén probleemlijst', text: 'Elk probleem in de zichtbare periode in één lijst: niet opgeleid, twee jobs tegelijk, coach afwezig, conflict, busje vol. Klik op een lijn om erheen te gaan. Opgeloste problemen verdwijnen.', shot: nlShots.problems },
-    { icon: 'school', title: 'Competentiematrix', text: 'Per persoon en per taak: opleiding, beginner of professional. Ze toont wie minder dan drie taken professioneel beheerst.', shot: nlShots.competence },
-    { icon: 'diversity_3', title: 'Conflicten & affiniteit', text: 'Leg vast wie niet samen mag werken, en wie graag samenwerkt.', shot: nlShots.conflicts },
-    { icon: 'rule', title: 'Vijf regelcontroles', text: 'Competentie, conflict, aanwezigheid, uren en capaciteit van het busje. Zet elke regel aan of uit, kies de volgorde en kies sequentieel of parallel.', shot: nlShots.rules }
+    { icon: 'report', title: 'Eén probleemlijst', text: 'Alles wat aandacht vraagt staat in één lijst, nog voor de ploeg vertrekt. Eén klik brengt je erheen.', shot: nlShots.problems },
+    { icon: 'diversity_3', title: 'Conflicten & affiniteit', text: 'Leg vast wie niet samen mag werken, en wie graag samenwerkt.', shot: nlShots.conflicts }
   ],
+  warn_cta: 'Wil je zien hoe het jouw planning controleert?',
   crews_tag: 'Gebouwd voor echte ploegen',
   crews_title: 'Voor ploegen met een coach, een vaste volgorde en een busje',
   crews: [
     { icon: 'groups', title: 'Ploegen', text: 'Een ploeg is een coach, een vaste volgorde en een busje met zitplaatsen, zodat een hele ploeg met één klik op een job staat.', shot: nlShots.team },
-    { icon: 'event_available', title: 'Werkdagen & afwezigheden', text: 'Werkdagen per persoon, wisselende weken en afwezigheden, ook voor een deel van de dag: de job splitst zichzelf.', shot: nlShots.workdays },
+    { icon: 'event_available', title: 'Werkdagen & afwezigheden', text: 'Werkdagen, wisselende weken en afwezigheden per persoon. De planning volgt.', shot: nlShots.workdays },
     { icon: 'badge', title: 'Aanwezigheid voor HR', text: 'Dagen aanwezig en afwezig en de aanwezigheidsgraad per persoon.', shot: nlShots.hr }
   ],
-  crews_extra: 'Ook: een reserveploeg, wisselen tussen ploegen per dag, week of maand, en stagiairs met een start- en einddatum.',
+  crews_extra: 'Ook voor reserveploegen, mensen die tussen ploegen wisselen, en stagiairs.',
   invoice_tag: 'Van planning tot factuur',
   invoice_title: 'De dag eindigt met een conceptfactuur',
   invoice: [
     { icon: 'nightlight', title: 'Avondafsluiting', text: 'Markeer elke job als afgewerkt of niet afgewerkt, en kies meteen een nieuwe datum voor wat overblijft.', shot: nlShots.evening },
-    { icon: 'receipt_long', title: 'Conceptfacturen', text: 'Een afgewerkte job wordt een conceptfactuur als facturatie aan staat, geprijsd met jouw tarieven per middel en rol.', shot: nlShots.invoices },
-    { icon: 'monitoring', title: 'Capaciteit', text: 'Gepland tegenover beschikbaar per dag, als percentage. Rond 80 tot 85 % is ideaal.', shot: nlShots.capacity },
-    { icon: 'map', title: 'Kaart & werkinstructies', text: 'Jobs, ploegen en voertuigen op een kaart, en werkinstructies per ploeg als PDF met geschatte reistijd tussen jobs.', shot: nlShots.map }
+    { icon: 'receipt_long', title: 'Conceptfacturen', text: 'Een afgewerkte job wordt een conceptfactuur. Niets overtypen.', shot: nlShots.invoices },
+    { icon: 'monitoring', title: 'Capaciteit', text: 'Zie in één oogopslag of de week te vol zit.', shot: nlShots.capacity },
+    { icon: 'map', title: 'Kaart & werkinstructies', text: 'Jobs, ploegen en voertuigen op een kaart, en werkinstructies per ploeg.', shot: nlShots.map }
   ],
   you_tag: 'Rond jou gebouwd',
   you_title: 'Wij passen ons aan jou aan. Niet omgekeerd.',
   you: [
-    { icon: 'translate', title: 'Jouw woorden, jouw regels', text: 'Jouw taken, objecten, elementen en seizoenen, jouw regels, jouw capaciteitsmarge, in het Nederlands of Engels.', shot: nlShots.vocab },
+    { icon: 'translate', title: 'Jouw woorden, jouw regels', text: 'Jouw taken, jouw woorden en jouw manier van werken, in het Nederlands of Engels.', shot: nlShots.vocab },
     { icon: 'dashboard_customize', title: 'Jouw bord', text: 'Jouw indeling van het bord, die ook de wandmonitor stuurt.', shot: nlShots.layout },
     { icon: 'rate_review', title: 'Jouw feedback', text: 'Neem een schermafbeelding, teken erop en verstuur. Jouw feedback wordt nieuwe functies.', shot: nlShots.feedback }
   ],
@@ -254,7 +250,7 @@ const nl: TpContent = {
     { q: 'Voor wie is TeamPlanner?', a: 'Voor planners en dispatchers, coördinatoren van maatwerkbedrijven, groenonderhoud- en schoonmaakbedrijven, en de directie, financiën en HR die met hen samenwerken.' },
     { q: 'Voorkomt TeamPlanner planningsfouten?', a: 'Het waarschuwt je voor ze het terrein bereiken: ontbrekende opleiding, conflicten, afwezigheden, dubbele boekingen en volle busjes staan in één probleemlijst. Jij beslist wat je doet.' },
     { q: 'Kunnen coaches het op hun gsm gebruiken?', a: 'Ja. Coaches zien hun eigen jobs op de smartphone. Planners werken op het volledige bord, en een alleen-lezen weergave kan op een wandmonitor draaien.' },
-    { q: 'Kan TeamPlanner facturen maken?', a: 'Als facturatie aan staat, wordt een job die bij de avondafsluiting als afgewerkt is gemarkeerd een conceptfactuur, geprijsd met jouw tarieven per middel en rol.' },
+    { q: 'Kan TeamPlanner facturen maken?', a: 'Ja. Een job die op het einde van de dag afgewerkt is, wordt een conceptfactuur.' },
     { q: 'Welke talen ondersteunt het?', a: 'Nederlands en Engels.' }
   ],
   final_cta_title: 'Vraag een demo, met jouw eigen ploegen.',

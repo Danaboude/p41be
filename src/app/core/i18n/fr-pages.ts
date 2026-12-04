@@ -50,14 +50,14 @@ export const TIME_STUDY_FR: TsContent = {
       id: "balance", icon: "bar_chart", tag: "Équilibrage de ligne",
       title: "Voyez immédiatement si votre ligne est équilibrée",
       text: "Chaque barre représente un poste de travail, la ligne pointillée le temps takt. Dès que vous déplacez une activité vers un autre poste, le graphique, les résultats et le coût sont recalculés.",
-      points: ["Une couleur par poste : vert sous 20 % de perte, orange de 20 à 30 %, rouge au-delà de 30 %", "Plusieurs opérateurs sur un même poste ont chacun leur propre barre", "Les postes logistiques et parallèles sont affichés, mais exclus du takt et de la perte d'équilibrage"],
+      points: ["Une couleur par poste montre tout de suite où se situe la perte", "Plusieurs opérateurs sur un même poste ont chacun leur propre barre", "Les postes logistiques et parallèles sont affichés, mais exclus du takt et de la perte d'équilibrage"],
       shot: { src: "/time-study/station-balance-chart.webp", w: 960, h: 675, alt: "Graphique d'équilibrage des postes avec ligne du takt et perte d'équilibrage par poste", caption: "Ligne de démonstration : takt de 7,18 s, perte d'équilibrage par poste." }
     },
     {
       id: "cost", icon: "payments", tag: "Prix de revient",
       title: "Du temps au prix de revient et au prix de vente par pièce",
       text: "Le personnel, les machines et les matières viennent de la même étude. Le coût du personnel est réparti entre temps productif et temps d'attente payé dû à la perte d'équilibrage, pour que le coût corresponde au temps standard.",
-      points: ["Majoration pour repos et besoins personnels par activité, évaluée selon la charge physique, la charge mentale et l'environnement", "Frais généraux et marge en plus du coût direct", "Comparez l'étude avec un autre équilibrage avant de décider"],
+      points: ["Majoration pour repos et besoins personnels incluse", "Frais généraux et marge en plus du coût direct", "Comparez l'étude avec un autre équilibrage avant de décider"],
       shot: { src: "/time-study/cost-price-per-unit.webp", w: 1400, h: 1086, alt: "Prix de revient par pièce : personnel, machines, matières, frais généraux, marge et prix de vente", caption: "Ligne de démonstration : coût direct 0,98 €, prix de vente 1,18 € par pièce." },
       film: { key: "price", src: "/time-study/price-film-720p.mp4", poster: "/time-study/price-film-poster.webp", duration: "2:17", title: "Film : Le prix pour demain", desc: "Un acheteur veut 48 000 feux, dont quatre sur dix avec un câble USB, et un prix pour demain. Découvrez comment l'étude transforme chaque seconde en un prix de 1,17 € par feu, et pourquoi le temps d'attente payé dû à la perte d'équilibrage, c'est de l'argent bien réel : 11 centimes par feu sur la ligne équilibrée, 39 centimes avant." }
     },
@@ -115,7 +115,7 @@ export const TIME_STUDY_FR: TsContent = {
   faq: [
     { q: "Qu'est-ce qu'une étude des temps ?", a: "Une étude des temps mesure ou construit la durée d'une tâche. Dans Time Study, vous construisez chaque action (un élément) à partir de codes de temps prédéterminés : le temps découle de la méthode, et non d'une lecture de chronomètre." },
     { q: "Qu'est-ce que le temps takt ?", a: "Le temps takt (takt time) est le temps disponible par pièce pour honorer la commande : le temps de production disponible divisé par le nombre de pièces à produire. Sur la ligne de démonstration, 48 000 pièces en 20 jours ouvrables donnent un temps takt de 7,18 secondes." },
-    { q: "Qu'est-ce que la perte d'équilibrage ?", a: "La perte d'équilibrage est le temps d'inactivité sur une ligne, parce que les postes n'ont pas tous besoin du même temps. Time Study l'affiche par poste et pour toute la ligne, et colore les postes en vert (sous 20 %), orange (de 20 à 30 %) ou rouge (au-delà de 30 %)." },
+    { q: "Qu'est-ce que la perte d'équilibrage ?", a: "La perte d'équilibrage est le temps d'inactivité sur une ligne, parce que les postes n'ont pas tous besoin du même temps. Time Study l'affiche par poste et pour toute la ligne, pour que vous voyiez tout de suite où agir." },
     { q: "Comment Time Study calcule-t-il le prix de revient ?", a: "Il additionne le coût du personnel, des machines et des matières par pièce à partir de la ligne équilibrée, majoration pour repos et besoins personnels et temps d'attente payé compris, puis ajoute les frais généraux et la marge pour obtenir un prix de vente." },
     { q: "Les opérateurs peuvent-ils l'utiliser dans l'atelier ?", a: "Oui. Chaque poste de travail devient une instruction de travail que l'opérateur suit sur une tablette ou un écran, ouverte par QR code, avec des remarques de sécurité, d'apprentissage et de qualité pour chaque étape." },
     { q: "À qui s'adresse Time Study ?", a: "Aux ingénieurs industriels (méthodes), aux responsables de production et aux commerciaux qui ont besoin d'un temps et d'un prix de revient défendables pour leurs lignes d'assemblage et de production." }
@@ -151,7 +151,7 @@ const TP_SHOTS_FR = {
   capacity: { src: "/teamplanner/capacity-week.webp", w: 1440, h: 520, alt: "Capacité par jour : planifié par rapport au disponible" },
   map: { src: "/teamplanner/map.webp", w: 1440, h: 760, alt: "Carte avec interventions, équipes et véhicules" },
   instructions: { src: "/teamplanner/work-instructions.webp", w: 1440, h: 720, alt: "Instructions de travail par équipe en PDF" },
-  vocab: { src: "/teamplanner/vocabulary-elements.webp", w: 1440, h: 520, alt: "Votre propre vocabulaire : des éléments construits à partir d'un code, d'un verbe et d'un objet" },
+  vocab: { src: "/teamplanner/vocabulary-elements.webp", w: 1440, h: 520, alt: "TeamPlanner dans vos propres mots" },
   layout: { src: "/teamplanner/board-layout.webp", w: 1440, h: 720, alt: "Disposition du tableau de planning et de l'écran mural" },
   feedback: { src: "/teamplanner/feedback-draw.webp", w: 1440, h: 872, alt: "Feedback : faites une capture d'écran, dessinez dessus et envoyez-la" }
 };
@@ -175,7 +175,7 @@ export const TEAMPLANNER_FR: TpContent = {
   contrast_right: "TeamPlanner",
   contrast: [
     ["Des blocs sur une ligne du temps", "Des personnes, des équipes et des camionnettes, au quart d'heure"],
-    ["Faire glisser un bloc", "Faire glisser interventions et personnes : insérer et décaler, parties de journée, échanger, annuler"],
+    ["Faire glisser un bloc", "Faire glisser interventions et personnes. Replanifier prend quelques secondes."],
     ["Les erreurs apparaissent sur le terrain", "Alerte en amont : formation, conflits, absences, double réservation, camionnette pleine"],
     ["Le même produit pour tout le monde", "Vos tâches, vos règles, votre disposition et votre langue"],
     ["La planification s'arrête au planning", "Clôture du soir → projet de facture"]
@@ -187,7 +187,7 @@ export const TEAMPLANNER_FR: TpContent = {
   card_points: [
     "L'équipe et son coach, le client et l'adresse",
     "La tâche, la camionnette, l'heure de début et la durée",
-    "Équipe numérotée : la position 0 est le coach",
+    "L'équipe, avec le coach en tête",
     "Une personne absente est barrée, mais reste visible",
     "Un point vert quand l'intervention est entièrement pourvue",
     "Une ligne de liaison quand une équipe passe à l'intervention suivante"
@@ -197,41 +197,39 @@ export const TEAMPLANNER_FR: TpContent = {
   drag_desc: "Modifiez la journée comme vous y pensez : déplacez l'intervention, déplacez la personne.",
   drag: [
     { icon: "drag_pan", title: "Glisser pour replanifier", text: "La nouvelle heure s'affiche en direct et se cale au quart d'heure.", shot: TP_SHOTS_FR.drag },
-    { icon: "vertical_align_bottom", title: "Insérer & décaler", text: "Maintenez ↑ et déposez une intervention sur une autre : elle prend ce créneau et l'autre intervention passe après.", shot: TP_SHOTS_FR.insert },
-    { icon: "inbox", title: "Depuis le bac", text: "Les personnes non affectées attendent dans un bac. Faites-les glisser sur une équipe, pour ce jour seulement ou définitivement. L'annulation se trouve dans le message.", shot: TP_SHOTS_FR.tray },
-    { icon: "schedule", title: "Parties de journée", text: "Déjà planifié ? Affectez une partie de la journée avec un nombre d'heures et une heure de début. Ctrl + glisser ajoute quelqu'un à une deuxième intervention.", shot: TP_SHOTS_FR.partial },
+    { icon: "vertical_align_bottom", title: "Insérer & décaler", text: "Déposez une intervention sur une autre et le reste de la journée suit.", shot: TP_SHOTS_FR.insert },
+    { icon: "inbox", title: "Depuis le bac", text: "Les personnes sans travail attendent sur le côté. Faites-les glisser sur une équipe.", shot: TP_SHOTS_FR.tray },
     { icon: "person_off", title: "Présent / absent", text: "Un clic retire quelqu'un de l'intervention. La personne reste visible, barrée.", shot: TP_SHOTS_FR.absent },
-    { icon: "swap_horiz", title: "Échanger & annuler", text: "Touchez deux numéros d'équipe pour échanger les places. Ctrl+Z ou Annuler en cas d'erreur.", shot: TP_SHOTS_FR.card }
+    { icon: "swap_horiz", title: "Échanger & annuler", text: "Échangez des personnes en deux touches. Chaque modification peut être annulée.", shot: TP_SHOTS_FR.card }
   ],
   warn_tag: "Avant que le terrain ne s'en aperçoive",
   warn_title: "Il vous alerte. Vous décidez.",
   warn_desc: "TeamPlanner vérifie chaque planning et vous montre ce qui demande votre attention, avant que l'équipe ne prenne la route.",
   warn: [
-    { icon: "report", title: "Une seule liste de problèmes", text: "Tous les problèmes de la période affichée dans une seule liste : personne non formée, deux interventions en même temps, coach absent, conflit, camionnette pleine. Cliquez sur une ligne pour y aller. Les problèmes résolus disparaissent.", shot: TP_SHOTS_FR.problems },
-    { icon: "school", title: "Matrice de compétences", text: "Par personne et par tâche : en formation, débutant ou professionnel. Elle met en évidence les personnes qui maîtrisent moins de trois tâches au niveau professionnel.", shot: TP_SHOTS_FR.competence },
-    { icon: "diversity_3", title: "Conflits & affinités", text: "Indiquez qui ne doit pas travailler ensemble, et qui aime travailler ensemble.", shot: TP_SHOTS_FR.conflicts },
-    { icon: "rule", title: "Cinq contrôles de règles", text: "Compétence, conflit, présence, heures et capacité de la camionnette. Activez ou désactivez chacun, fixez leur ordre et choisissez un contrôle séquentiel ou parallèle.", shot: TP_SHOTS_FR.rules }
+    { icon: "report", title: "Une seule liste de problèmes", text: "Tout ce qui demande votre attention figure dans une seule liste, avant le départ de l'équipe. Un clic vous y mène.", shot: TP_SHOTS_FR.problems },
+    { icon: "diversity_3", title: "Conflits & affinités", text: "Indiquez qui ne doit pas travailler ensemble, et qui aime travailler ensemble.", shot: TP_SHOTS_FR.conflicts }
   ],
+  warn_cta: "Vous voulez le voir contrôler votre propre planning ?",
   crews_tag: "Conçu pour de vraies équipes",
   crews_title: "Pour des équipes avec un coach, un ordre fixe et une camionnette",
   crews: [
     { icon: "groups", title: "Équipes", text: "Une équipe, c'est un coach, un ordre d'équipe fixe et une camionnette avec ses places assises : toute l'équipe est affectée à une intervention en un clic.", shot: TP_SHOTS_FR.team },
-    { icon: "event_available", title: "Jours de travail & absences", text: "Jours de travail par personne, semaines alternées et périodes d'absence, y compris pour une partie de journée : l'intervention se scinde d'elle-même.", shot: TP_SHOTS_FR.workdays },
+    { icon: "event_available", title: "Jours de travail & absences", text: "Jours de travail, semaines alternées et absences par personne. Le planning suit.", shot: TP_SHOTS_FR.workdays },
     { icon: "badge", title: "Présences pour les RH", text: "Les jours de présence et d'absence et le taux de présence par personne.", shot: TP_SHOTS_FR.hr }
   ],
-  crews_extra: "Et aussi : une équipe de réserve, l'alternance entre équipes par jour, par semaine ou par mois, et des stagiaires avec une date de début et de fin.",
+  crews_extra: "Aussi pour les équipes de réserve, les personnes qui tournent entre équipes et les stagiaires.",
   invoice_tag: "Du planning à la facture",
   invoice_title: "La journée se termine par un projet de facture",
   invoice: [
     { icon: "nightlight", title: "Clôture du soir", text: "Marquez chaque intervention comme terminée ou non terminée, et choisissez tout de suite une nouvelle date pour ce qui reste.", shot: TP_SHOTS_FR.evening },
-    { icon: "receipt_long", title: "Projets de facture", text: "Lorsque la facturation est activée, une intervention terminée devient un projet de facture, valorisé avec vos tarifs par ressource et par rôle.", shot: TP_SHOTS_FR.invoices },
-    { icon: "monitoring", title: "Capacité", text: "Le planifié par rapport au disponible, par jour, en pourcentage. L'idéal se situe autour de 80 à 85 %.", shot: TP_SHOTS_FR.capacity },
-    { icon: "map", title: "Carte & instructions de travail", text: "Les interventions, les équipes et les véhicules sur une carte, et les instructions de travail par équipe en PDF, avec le temps de trajet estimé entre les interventions.", shot: TP_SHOTS_FR.map }
+    { icon: "receipt_long", title: "Projets de facture", text: "Une intervention terminée devient un projet de facture. Rien à ressaisir.", shot: TP_SHOTS_FR.invoices },
+    { icon: "monitoring", title: "Capacité", text: "Voyez d'un coup d'œil si la semaine est trop chargée.", shot: TP_SHOTS_FR.capacity },
+    { icon: "map", title: "Carte & instructions de travail", text: "Les interventions, les équipes et les véhicules sur une carte, et les instructions de travail par équipe.", shot: TP_SHOTS_FR.map }
   ],
   you_tag: "Conçu autour de vous",
   you_title: "Nous nous adaptons à vous. Pas l'inverse.",
   you: [
-    { icon: "translate", title: "Vos mots, vos règles", text: "Vos tâches, objets, éléments et saisons, vos règles, votre marge de capacité, en néerlandais ou en anglais.", shot: TP_SHOTS_FR.vocab },
+    { icon: "translate", title: "Vos mots, vos règles", text: "Vos tâches, vos mots et votre façon de travailler, en néerlandais ou en anglais.", shot: TP_SHOTS_FR.vocab },
     { icon: "dashboard_customize", title: "Votre tableau", text: "La disposition de votre tableau de planning, qui pilote aussi l'écran mural.", shot: TP_SHOTS_FR.layout },
     { icon: "rate_review", title: "Votre feedback", text: "Faites une capture d'écran, dessinez dessus et envoyez-la. Votre feedback devient de nouvelles fonctionnalités.", shot: TP_SHOTS_FR.feedback }
   ],
@@ -256,7 +254,7 @@ export const TEAMPLANNER_FR: TpContent = {
     { q: "À qui s'adresse TeamPlanner ?", a: "Aux planificateurs et dispatchers, aux coordinateurs d'entreprises de travail adapté, aux entreprises d'entretien des espaces verts et de nettoyage, ainsi qu'aux directions, services financiers et RH qui travaillent avec eux." },
     { q: "TeamPlanner empêche-t-il les erreurs de planification ?", a: "Il vous alerte avant qu'elles n'atteignent le terrain : formation manquante, conflits, absences, doubles réservations et camionnettes pleines apparaissent dans une seule liste de problèmes. C'est vous qui décidez de la suite." },
     { q: "Les coachs peuvent-ils l'utiliser sur leur téléphone ?", a: "Oui. Les coachs voient leurs propres interventions sur leur smartphone. Les planificateurs travaillent sur le tableau complet, et une vue en lecture seule peut tourner sur un écran mural." },
-    { q: "TeamPlanner peut-il créer des factures ?", a: "Lorsque la facturation est activée, une intervention marquée comme terminée lors de la clôture du soir devient un projet de facture, valorisé avec vos tarifs par ressource et par rôle." },
+    { q: "TeamPlanner peut-il créer des factures ?", a: "Oui. Une intervention terminée en fin de journée devient un projet de facture." },
     { q: "Quelles langues sont prises en charge ?", a: "Le néerlandais et l'anglais." }
   ],
   final_cta_title: "Réservez une démo avec vos propres équipes.",

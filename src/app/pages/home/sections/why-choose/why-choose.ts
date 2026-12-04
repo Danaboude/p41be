@@ -32,8 +32,12 @@ export class WhyChooseComponent {
     email: '',
     phone: '',
     address: '',
-    subject: ''
+    subject: '',
+    website: '' // honeypot: hidden from people, bots fill it
   };
+
+  // When the form was shown. The server drops posts sent faster than a person can type.
+  private startedAt = Date.now();
 
   features = computed<Feature[]>(() => {
     const tFeatures = this.t().why_choose.features;
@@ -65,7 +69,7 @@ export class WhyChooseComponent {
     if (!this.form.firstName || !this.form.email) return;
     this.formLoading = true;
     
-    this.dataService.submitLead(this.form).subscribe({
+    this.dataService.submitLead({ ...this.form, startedAt: this.startedAt }).subscribe({
       next: () => {
         this.formLoading = false;
         this.formSubmitted = true;

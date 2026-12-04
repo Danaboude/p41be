@@ -2,7 +2,8 @@ import { VercelRequest, VercelResponse } from '@vercel/node';
 import prisma from '../../lib/prisma';
 import jwt from 'jsonwebtoken';
 
-const JWT_SECRET = process.env['JWT_SECRET'] || 'default-secret';
+// No fallback secret: if JWT_SECRET is missing, jwt.verify/jwt.sign fail and admin routes stay closed.
+const JWT_SECRET = process.env['JWT_SECRET'] || '';
 
 const verifyToken = (req: VercelRequest) => {
   const token = req.headers.authorization?.split(' ')[1];

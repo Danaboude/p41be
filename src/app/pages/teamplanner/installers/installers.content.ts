@@ -133,9 +133,8 @@ const en: InstallersContent = {
     { time: '07:50', icon: 'local_shipping', title: 'A van is out of action', text: 'Every job shows its van, and every team has one with a set number of seats. Move the job to a crew whose van is running: drop it with insert & push and the other jobs shift along. The van capacity check warns you when there are more people than seats.', shot: s.en.insert },
     { time: '07:55', icon: 'report', title: 'One last check before departure', text: 'Not trained, two jobs at once, coach absent, a conflict, a full van: every issue in the visible period sits in one list. Click a line to go there. You decide what to change.', shot: s.en.problems },
     { time: '08:00', icon: 'route', title: 'The crews hit the road', text: 'Coaches see their own jobs on their smartphone. Work instructions per team come as a PDF with estimated travel time between jobs, and a read-only view can run on a wall monitor.', shot: s.en.instructions },
-    { time: '11:30', icon: 'drag_pan', title: 'A job runs over', text: 'Drag the next job to its new time. The time shows live and snaps to the quarter hour. Tap two crew numbers to swap places, and Ctrl+Z undoes a mistake.', shot: s.en.drag },
-    { time: '13:00', icon: 'schedule', title: 'Someone is only free in the afternoon', text: 'Assign part of a shift with hours and a start time, also to someone already booked that day. An absence for part of the day splits the job by itself.', shot: s.en.partial },
-    { time: '17:00', icon: 'receipt_long', title: 'The day is done', text: 'Mark each job completed or not completed and pick a new date for what is left. With invoicing switched on, a completed job becomes a draft invoice, priced with your resource and role rates.', shot: s.en.invoices }
+    { time: '11:30', icon: 'drag_pan', title: 'A job runs over', text: 'Drag the next job to its new time. The time shows live and snaps to the quarter hour. Every change can be undone.', shot: s.en.drag },
+    { time: '17:00', icon: 'receipt_long', title: 'The day is done', text: 'Mark each job completed or not completed and pick a new date for what is left. With invoicing switched on, a completed job becomes a draft invoice.', shot: s.en.invoices }
   ],
   compare_tag: 'Compare',
   compare_title: 'Planning board, spreadsheet or rostering tool?',
@@ -145,7 +144,7 @@ const en: InstallersContent = {
     ['What you plan', 'Jobs with crew, van, start time and duration, to the quarter hour', 'Rows and cells you lay out yourself', 'Shifts per person'],
     ['Crews and vans', 'A team is a coach, a fixed crew order and a van with seats', 'Typed in by hand, job by job', 'Usually people only; vans are kept elsewhere'],
     ['Someone is ill', 'One click: struck through, and the gap shows in the problem list', 'Search, retype, call around', 'Change the shift, then check the jobs separately'],
-    ['Skills and training', 'Competence matrix per person and task, checked on every plan', 'In the planner\'s head', 'Depends on the tool; often not per task'],
+    ['Skills and training', 'A warning when someone is not trained for the task', 'In the planner\'s head', 'Depends on the tool; often not per task'],
     ['Double bookings and full vans', 'A warning before the crew leaves', 'You find out on site', 'Double shifts sometimes, van seats rarely'],
     ['End of the day', 'Evening close, then draft invoices', 'A separate list for invoicing', 'Hours for payroll']
   ],
@@ -154,9 +153,9 @@ const en: InstallersContent = {
   faq: [
     { q: 'Is TeamPlanner suitable for installers and technicians?', a: 'TeamPlanner is day planning software for crews in the field. If your work is jobs at a customer\'s address, done by a crew with a coach and a van, that is exactly what it plans: people, teams and vans, to the quarter hour.' },
     { q: 'What happens when someone calls in sick in the morning?', a: 'You mark them absent in one click. They stay visible, struck through, and the problem list shows the job that is now short. You drag a replacement from the tray or from another crew.' },
-    { q: 'Does it check skills and double bookings?', a: 'Yes. Five rule checks look at competence, conflicts, presence, hours and van capacity. You can switch each one on or off and set their order. TeamPlanner warns you; you decide.' },
+    { q: 'Does it check skills and double bookings?', a: 'Yes. TeamPlanner warns you about missing training, double bookings and a full van before the crew leaves. You decide.' },
     { q: 'Can technicians see their planning on their phone?', a: 'Coaches see their own jobs on their smartphone. Work instructions per team are available as a PDF, and a read-only view can run on a wall monitor.' },
-    { q: 'Can TeamPlanner create invoices from completed jobs?', a: 'When invoicing is switched on, a job marked completed in the evening close becomes a draft invoice, priced with your resource and role rates.' },
+    { q: 'Can TeamPlanner create invoices from completed jobs?', a: 'When invoicing is switched on, a job marked completed in the evening close becomes a draft invoice.' },
     { q: 'Which languages is TeamPlanner available in?', a: 'Dutch and English. You can also use your own words for tasks, objects and elements.' }
   ],
   back_text: 'Want the full tour of the planning board?',
@@ -191,9 +190,8 @@ const nl: InstallersContent = {
     { time: '07:50', icon: 'local_shipping', title: 'Een bestelwagen valt uit', text: 'Elke job toont zijn bestelwagen, en elke ploeg heeft er een met een vast aantal zitplaatsen. Verplaats de job naar een ploeg waarvan de wagen wel rijdt: met invoegen & opschuiven schuiven de andere jobs mee. De controle op de capaciteit van de wagen waarschuwt u als er meer mensen dan zitplaatsen zijn.', shot: s.nl.insert },
     { time: '07:55', icon: 'report', title: 'Laatste controle voor vertrek', text: 'Niet opgeleid, twee jobs tegelijk, coach afwezig, een conflict, een volle wagen: elk probleem in de zichtbare periode staat in één lijst. Klik op een lijn om erheen te gaan. U beslist wat u aanpast.', shot: s.nl.problems },
     { time: '08:00', icon: 'route', title: 'De ploegen vertrekken', text: 'Coaches zien hun eigen jobs op hun smartphone. Werkinstructies per ploeg krijgt u als PDF met geschatte reistijd tussen jobs, en een alleen-lezen weergave kan op een wandmonitor draaien.', shot: s.nl.instructions },
-    { time: '11:30', icon: 'drag_pan', title: 'Een job loopt uit', text: 'Sleep de volgende job naar zijn nieuwe uur. Het uur verschijnt live en klikt vast op het kwartier. Tik op twee ploegnummers om van plaats te wisselen, en Ctrl+Z maakt een fout ongedaan.', shot: s.nl.drag },
-    { time: '13:00', icon: 'schedule', title: 'Iemand is pas in de namiddag vrij', text: 'Wijs een deel van de shift toe met uren en een startuur, ook aan iemand die die dag al ingepland is. Een afwezigheid voor een deel van de dag splitst de job vanzelf.', shot: s.nl.partial },
-    { time: '17:00', icon: 'receipt_long', title: 'De dag zit erop', text: 'Markeer elke job als afgewerkt of niet afgewerkt en kies meteen een nieuwe datum voor wat overblijft. Staat facturatie aan, dan wordt een afgewerkte job een conceptfactuur, geprijsd met uw tarieven per middel en rol.', shot: s.nl.invoices }
+    { time: '11:30', icon: 'drag_pan', title: 'Een job loopt uit', text: 'Sleep de volgende job naar zijn nieuwe uur. Het uur verschijnt live en klikt vast op het kwartier. Elke wijziging kan ongedaan.', shot: s.nl.drag },
+    { time: '17:00', icon: 'receipt_long', title: 'De dag zit erop', text: 'Markeer elke job als afgewerkt of niet afgewerkt en kies meteen een nieuwe datum voor wat overblijft. Staat facturatie aan, dan wordt een afgewerkte job een conceptfactuur.', shot: s.nl.invoices }
   ],
   compare_tag: 'Vergelijking',
   compare_title: 'Planbord, spreadsheet of roostertool?',
@@ -203,7 +201,7 @@ const nl: InstallersContent = {
     ['Wat u plant', 'Jobs met ploeg, bestelwagen, startuur en duur, tot op het kwartier', 'Rijen en cellen die u zelf indeelt', 'Shifts per persoon'],
     ['Ploegen en wagens', 'Een ploeg is een coach, een vaste volgorde en een wagen met zitplaatsen', 'Met de hand ingetypt, job per job', 'Meestal alleen mensen; wagens staan elders'],
     ['Iemand is ziek', 'Eén klik: doorstreept, en het gat staat in de probleemlijst', 'Zoeken, overtypen, rondbellen', 'Shift aanpassen, daarna de jobs apart nakijken'],
-    ['Vaardigheden en opleiding', 'Competentiematrix per persoon en taak, bij elke planning gecontroleerd', 'In het hoofd van de planner', 'Hangt af van de tool; vaak niet per taak'],
+    ['Vaardigheden en opleiding', 'Een waarschuwing als iemand niet opgeleid is voor de taak', 'In het hoofd van de planner', 'Hangt af van de tool; vaak niet per taak'],
     ['Dubbele boekingen en volle wagens', 'Een waarschuwing voor de ploeg vertrekt', 'U merkt het op de werf', 'Soms dubbele shifts, zelden zitplaatsen'],
     ['Einde van de dag', 'Avondafsluiting, daarna conceptfacturen', 'Een aparte lijst voor de facturatie', 'Uren voor de loonadministratie']
   ],
@@ -212,9 +210,9 @@ const nl: InstallersContent = {
   faq: [
     { q: 'Is TeamPlanner geschikt als planningssoftware voor installateurs?', a: 'TeamPlanner is software voor dagplanning van ploegen op het terrein. Bestaat uw werk uit jobs op het adres van een klant, uitgevoerd door een ploeg met een coach en een bestelwagen, dan is dat precies wat het plant: mensen, ploegen en wagens, tot op het kwartier.' },
     { q: 'Wat gebeurt er als iemand zich \'s ochtends ziek meldt?', a: 'U zet die persoon met één klik afwezig. Die blijft zichtbaar, doorstreept, en de probleemlijst toont de job die nu iemand tekortkomt. U sleept een vervanger uit de lade of uit een andere ploeg.' },
-    { q: 'Controleert het opleidingen en dubbele boekingen?', a: 'Ja. Vijf regelcontroles kijken naar competentie, conflicten, aanwezigheid, uren en de capaciteit van de wagen. U zet elke controle aan of uit en kiest de volgorde. TeamPlanner waarschuwt u; u beslist.' },
+    { q: 'Controleert het opleidingen en dubbele boekingen?', a: 'Ja. TeamPlanner waarschuwt u voor ontbrekende opleiding, dubbele boekingen en een volle wagen, nog voor de ploeg vertrekt. U beslist.' },
     { q: 'Zien monteurs hun planning op hun gsm?', a: 'Coaches zien hun eigen jobs op hun smartphone. Werkinstructies per ploeg zijn beschikbaar als PDF, en een alleen-lezen weergave kan op een wandmonitor draaien.' },
-    { q: 'Maakt TeamPlanner facturen van afgewerkte jobs?', a: 'Als facturatie aan staat, wordt een job die bij de avondafsluiting als afgewerkt is gemarkeerd een conceptfactuur, geprijsd met uw tarieven per middel en rol.' },
+    { q: 'Maakt TeamPlanner facturen van afgewerkte jobs?', a: 'Als facturatie aan staat, wordt een job die bij de avondafsluiting als afgewerkt is gemarkeerd een conceptfactuur.' },
     { q: 'In welke talen is TeamPlanner beschikbaar?', a: 'In het Nederlands en het Engels. U kunt ook uw eigen woorden gebruiken voor taken, objecten en elementen.' }
   ],
   back_text: 'Wilt u het volledige planbord zien?',
@@ -249,9 +247,8 @@ const fr: InstallersContent = {
     { time: '7 h 50', icon: 'local_shipping', title: 'Une camionnette est immobilisée', text: 'Chaque intervention affiche sa camionnette, et chaque équipe en a une avec un nombre de places fixe. Déplacez l\'intervention vers une équipe dont le véhicule roule : avec « insérer et décaler », les autres interventions se décalent. Le contrôle de capacité vous avertit s\'il y a plus de personnes que de places.', shot: s.fr.insert },
     { time: '7 h 55', icon: 'report', title: 'Dernière vérification avant le départ', text: 'Pas formé, deux interventions en même temps, chef d\'équipe absent, un conflit, une camionnette pleine : chaque problème de la période visible figure dans une seule liste. Cliquez sur une ligne pour y aller. C\'est vous qui décidez.', shot: s.fr.problems },
     { time: '8 h 00', icon: 'route', title: 'Les équipes prennent la route', text: 'Les chefs d\'équipe voient leurs propres interventions sur leur smartphone. Les instructions de travail par équipe sont disponibles en PDF avec le temps de trajet estimé entre les interventions, et une vue en lecture seule peut s\'afficher sur un écran mural.', shot: s.fr.instructions },
-    { time: '11 h 30', icon: 'drag_pan', title: 'Une intervention prend du retard', text: 'Faites glisser l\'intervention suivante vers sa nouvelle heure. L\'heure s\'affiche en direct et se cale sur le quart d\'heure. Touchez deux numéros pour échanger deux membres de l\'équipe, et Ctrl+Z annule une erreur.', shot: s.fr.drag },
-    { time: '13 h 00', icon: 'schedule', title: 'Quelqu\'un n\'est libre que l\'après-midi', text: 'Attribuez une partie du service avec des heures et une heure de début, même à une personne déjà planifiée ce jour-là. Une absence sur une partie de la journée scinde l\'intervention d\'elle-même.', shot: s.fr.partial },
-    { time: '17 h 00', icon: 'receipt_long', title: 'La journée est finie', text: 'Marquez chaque intervention comme terminée ou non terminée et choisissez tout de suite une nouvelle date pour le reste. Si la facturation est activée, une intervention terminée devient un brouillon de facture, calculé avec vos tarifs par ressource et par rôle.', shot: s.fr.invoices }
+    { time: '11 h 30', icon: 'drag_pan', title: 'Une intervention prend du retard', text: 'Faites glisser l\'intervention suivante vers sa nouvelle heure. L\'heure s\'affiche en direct et se cale sur le quart d\'heure. Chaque modification peut être annulée.', shot: s.fr.drag },
+    { time: '17 h 00', icon: 'receipt_long', title: 'La journée est finie', text: 'Marquez chaque intervention comme terminée ou non terminée et choisissez tout de suite une nouvelle date pour le reste. Si la facturation est activée, une intervention terminée devient un brouillon de facture.', shot: s.fr.invoices }
   ],
   compare_tag: 'Comparatif',
   compare_title: 'Tableau de planning, tableur ou logiciel d\'horaires ?',
@@ -261,7 +258,7 @@ const fr: InstallersContent = {
     ['Ce que vous planifiez', 'Des interventions avec équipe, camionnette, heure de début et durée, au quart d\'heure', 'Des lignes et des cellules que vous organisez vous-même', 'Des horaires par personne'],
     ['Équipes et véhicules', 'Une équipe : un chef d\'équipe, un ordre fixe et une camionnette avec des places', 'Saisis à la main, intervention par intervention', 'Souvent uniquement les personnes ; les véhicules sont gérés ailleurs'],
     ['Quelqu\'un est malade', 'Un clic : nom barré, et le manque apparaît dans la liste de problèmes', 'Chercher, ressaisir, téléphoner', 'Modifier l\'horaire, puis vérifier les interventions à part'],
-    ['Compétences et formation', 'Matrice de compétences par personne et par tâche, vérifiée à chaque planning', 'Dans la tête du planificateur', 'Selon l\'outil ; souvent pas par tâche'],
+    ['Compétences et formation', 'Une alerte quand quelqu\'un n\'est pas formé pour la tâche', 'Dans la tête du planificateur', 'Selon l\'outil ; souvent pas par tâche'],
     ['Doubles réservations et camionnettes pleines', 'Un avertissement avant le départ de l\'équipe', 'Vous le découvrez sur le chantier', 'Parfois les doubles horaires, rarement les places'],
     ['Fin de journée', 'Clôture du soir, puis brouillons de facture', 'Une liste à part pour la facturation', 'Des heures pour la paie']
   ],
@@ -270,9 +267,9 @@ const fr: InstallersContent = {
   faq: [
     { q: 'TeamPlanner convient-il aux installateurs et aux techniciens ?', a: 'TeamPlanner est un logiciel de planification journalière pour les équipes terrain. Si votre travail consiste en interventions chez le client, réalisées par une équipe avec un chef d\'équipe et une camionnette, c\'est exactement ce qu\'il planifie : personnes, équipes et véhicules, au quart d\'heure.' },
     { q: 'Que se passe-t-il quand quelqu\'un se déclare malade le matin ?', a: 'Vous le marquez absent en un clic. Il reste visible, barré, et la liste de problèmes montre l\'intervention où il manque quelqu\'un. Vous faites glisser un remplaçant depuis le bac ou depuis une autre équipe.' },
-    { q: 'Le logiciel vérifie-t-il les compétences et les doubles réservations ?', a: 'Oui. Cinq contrôles portent sur les compétences, les conflits, la présence, les heures et la capacité de la camionnette. Vous activez ou désactivez chacun d\'eux et choisissez leur ordre. TeamPlanner vous avertit ; vous décidez.' },
+    { q: 'Le logiciel vérifie-t-il les compétences et les doubles réservations ?', a: 'Oui. TeamPlanner vous avertit d\'une formation manquante, d\'une double réservation ou d\'une camionnette pleine avant le départ de l\'équipe. Vous décidez.' },
     { q: 'Les techniciens voient-ils leur planning sur leur téléphone ?', a: 'Les chefs d\'équipe voient leurs propres interventions sur leur smartphone. Les instructions de travail par équipe existent en PDF, et une vue en lecture seule peut s\'afficher sur un écran mural.' },
-    { q: 'TeamPlanner peut-il créer des factures à partir des interventions terminées ?', a: 'Si la facturation est activée, une intervention marquée terminée lors de la clôture du soir devient un brouillon de facture, calculé avec vos tarifs par ressource et par rôle.' },
+    { q: 'TeamPlanner peut-il créer des factures à partir des interventions terminées ?', a: 'Si la facturation est activée, une intervention marquée terminée lors de la clôture du soir devient un brouillon de facture.' },
     { q: 'Dans quelles langues TeamPlanner est-il disponible ?', a: 'En néerlandais et en anglais. Vous pouvez aussi utiliser vos propres termes pour les tâches, les objets et les éléments.' }
   ],
   back_text: 'Vous voulez voir tout le tableau de planning ?',
@@ -307,9 +304,8 @@ const de: InstallersContent = {
     { time: '7:50', icon: 'local_shipping', title: 'Ein Transporter fällt aus', text: 'Jeder Auftrag zeigt seinen Transporter, und jedes Team hat einen mit einer festen Zahl an Sitzplätzen. Verschieben Sie den Auftrag zu einem Team, dessen Fahrzeug fährt: Mit „Einfügen und verschieben“ rücken die anderen Aufträge nach. Die Prüfung der Fahrzeugkapazität warnt Sie, wenn mehr Personen als Sitzplätze eingeplant sind.', shot: s.de.insert },
     { time: '7:55', icon: 'report', title: 'Letzte Prüfung vor der Abfahrt', text: 'Nicht geschult, zwei Aufträge gleichzeitig, Teamleiter abwesend, ein Konflikt, ein voller Transporter: Jedes Problem im sichtbaren Zeitraum steht in einer Liste. Ein Klick auf eine Zeile führt Sie hin. Sie entscheiden, was Sie ändern.', shot: s.de.problems },
     { time: '8:00', icon: 'route', title: 'Die Teams fahren los', text: 'Teamleiter sehen ihre eigenen Aufträge auf dem Smartphone. Arbeitsanweisungen pro Team gibt es als PDF mit geschätzter Fahrzeit zwischen den Aufträgen, und eine Nur-Lese-Ansicht kann auf einem Wandmonitor laufen.', shot: s.de.instructions },
-    { time: '11:30', icon: 'drag_pan', title: 'Ein Auftrag dauert länger', text: 'Ziehen Sie den nächsten Auftrag auf seine neue Uhrzeit. Die Zeit erscheint live und rastet auf der Viertelstunde ein. Tippen Sie auf zwei Teamnummern, um die Plätze zu tauschen; Strg+Z macht einen Fehler rückgängig.', shot: s.de.drag },
-    { time: '13:00', icon: 'schedule', title: 'Jemand ist erst am Nachmittag frei', text: 'Weisen Sie einen Teil der Schicht mit Stunden und Startzeit zu, auch einer Person, die an dem Tag schon eingeplant ist. Eine Abwesenheit für einen Teil des Tages teilt den Auftrag von selbst.', shot: s.de.partial },
-    { time: '17:00', icon: 'receipt_long', title: 'Feierabend', text: 'Markieren Sie jeden Auftrag als erledigt oder nicht erledigt und wählen Sie gleich ein neues Datum für den Rest. Ist die Fakturierung aktiviert, wird ein erledigter Auftrag zum Rechnungsentwurf, berechnet mit Ihren Sätzen pro Ressource und Rolle.', shot: s.de.invoices }
+    { time: '11:30', icon: 'drag_pan', title: 'Ein Auftrag dauert länger', text: 'Ziehen Sie den nächsten Auftrag auf seine neue Uhrzeit. Die Zeit erscheint live und rastet auf der Viertelstunde ein. Jede Änderung lässt sich rückgängig machen.', shot: s.de.drag },
+    { time: '17:00', icon: 'receipt_long', title: 'Feierabend', text: 'Markieren Sie jeden Auftrag als erledigt oder nicht erledigt und wählen Sie gleich ein neues Datum für den Rest. Ist die Fakturierung aktiviert, wird ein erledigter Auftrag zum Rechnungsentwurf.', shot: s.de.invoices }
   ],
   compare_tag: 'Vergleich',
   compare_title: 'Plantafel fürs Handwerk, Tabelle oder Dienstplan-Software?',
@@ -319,7 +315,7 @@ const de: InstallersContent = {
     ['Was Sie planen', 'Aufträge mit Team, Transporter, Startzeit und Dauer, auf die Viertelstunde', 'Zeilen und Zellen, die Sie selbst anlegen', 'Schichten pro Person'],
     ['Teams und Fahrzeuge', 'Ein Team ist ein Teamleiter, eine feste Reihenfolge und ein Transporter mit Sitzplätzen', 'Von Hand eingetippt, Auftrag für Auftrag', 'Meist nur Personen; Fahrzeuge werden anderswo geführt'],
     ['Jemand ist krank', 'Ein Klick: durchgestrichen, und die Lücke steht in der Problemliste', 'Suchen, neu tippen, herumtelefonieren', 'Schicht ändern, dann die Aufträge separat prüfen'],
-    ['Qualifikation und Schulung', 'Kompetenzmatrix pro Person und Aufgabe, bei jeder Planung geprüft', 'Im Kopf des Disponenten', 'Je nach Tool; oft nicht pro Aufgabe'],
+    ['Qualifikation und Schulung', 'Eine Warnung, wenn jemand für die Aufgabe nicht eingearbeitet ist', 'Im Kopf des Disponenten', 'Je nach Tool; oft nicht pro Aufgabe'],
     ['Doppelbuchungen und volle Transporter', 'Eine Warnung, bevor das Team losfährt', 'Sie merken es auf der Baustelle', 'Manchmal doppelte Schichten, selten Sitzplätze'],
     ['Tagesende', 'Abendabschluss, dann Rechnungsentwürfe', 'Eine separate Liste für die Abrechnung', 'Stunden für die Lohnabrechnung']
   ],
@@ -328,9 +324,9 @@ const de: InstallersContent = {
   faq: [
     { q: 'Eignet sich TeamPlanner für Monteure und Techniker?', a: 'TeamPlanner ist Software für die Tagesplanung von Teams im Außendienst. Besteht Ihre Arbeit aus Aufträgen beim Kunden, ausgeführt von einem Team mit Teamleiter und Transporter, dann plant es genau das: Personen, Teams und Fahrzeuge, auf die Viertelstunde.' },
     { q: 'Was passiert, wenn sich morgens jemand krank meldet?', a: 'Sie setzen die Person mit einem Klick auf abwesend. Sie bleibt sichtbar, durchgestrichen, und die Problemliste zeigt den Auftrag, dem jetzt jemand fehlt. Einen Ersatz ziehen Sie aus der Ablage oder aus einem anderen Team.' },
-    { q: 'Prüft die Software Qualifikationen und Doppelbuchungen?', a: 'Ja. Fünf Regelprüfungen betreffen Kompetenz, Konflikte, Anwesenheit, Stunden und Fahrzeugkapazität. Sie schalten jede Prüfung ein oder aus und legen die Reihenfolge fest. TeamPlanner warnt Sie; Sie entscheiden.' },
+    { q: 'Prüft die Software Qualifikationen und Doppelbuchungen?', a: 'Ja. TeamPlanner warnt Sie vor fehlender Einarbeitung, Doppelbuchungen und einem vollen Transporter, bevor die Kolonne losfährt. Sie entscheiden.' },
     { q: 'Sehen Monteure ihre Planung auf dem Handy?', a: 'Teamleiter sehen ihre eigenen Aufträge auf dem Smartphone. Arbeitsanweisungen pro Team gibt es als PDF, und eine Nur-Lese-Ansicht kann auf einem Wandmonitor laufen.' },
-    { q: 'Kann TeamPlanner aus erledigten Aufträgen Rechnungen erstellen?', a: 'Ist die Fakturierung aktiviert, wird ein Auftrag, der beim Abendabschluss als erledigt markiert wird, zum Rechnungsentwurf, berechnet mit Ihren Sätzen pro Ressource und Rolle.' },
+    { q: 'Kann TeamPlanner aus erledigten Aufträgen Rechnungen erstellen?', a: 'Ist die Fakturierung aktiviert, wird ein Auftrag, der beim Abendabschluss als erledigt markiert wird, zum Rechnungsentwurf.' },
     { q: 'In welchen Sprachen ist TeamPlanner verfügbar?', a: 'Auf Niederländisch und Englisch. Für Aufgaben, Objekte und Elemente können Sie Ihre eigenen Begriffe verwenden.' }
   ],
   back_text: 'Möchten Sie die ganze Plantafel sehen?',

@@ -2,7 +2,12 @@ import { VercelRequest, VercelResponse } from '@vercel/node';
 import prisma from '../../lib/prisma';
 import { createMollieClient } from '@mollie/api-client';
 import { Resend } from 'resend';
+import { clientIp, hashKey, overLimit, recordHits } from '../../lib/rate-limit';
 import { SITE_URL } from '../../lib/site-url';
+
+// User input goes into HTML emails: escape it, so nobody can make P41 send their links or markup.
+const esc = (v: unknown) =>
+  String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c] as string);
 
 const mollieClient = process.env['MOLLIE_API_KEY'] ? createMollieClient({ apiKey: process.env['MOLLIE_API_KEY'] }) : null;
 const resend = process.env['RESEND_API_KEY'] ? new Resend(process.env['RESEND_API_KEY']) : null;
@@ -47,8 +52,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
                            <img src="${baseUrl}/logo-Y.jpg" alt="P41 Academy Logo" style="max-height: 80px;" />
                          </div>
                          <h2 style="color: #D4A843; text-align: center;">Welcome to the Course!</h2>
-                         <p>Dear ${purchase.name},</p>
-                         <p>Thank you for enrolling in <strong>${course?.title}</strong>. Your payment has been successfully processed.</p>
+                         <p>Dear ${esc(purchase.name)},</p>
+                         <p>Thank you for enrolling in <strong>${esc(course?.title)}</strong>. Your payment has been successfully processed.</p>
                          <div style="text-align: center; margin: 30px 0;">
                            <a href="${baseUrl}/academy/access/${purchase.id}" style="background-color: #D4A843; color: white; padding: 12px 24px; text-decoration: none; border-radius: 8px; font-weight: bold;">
                              Access My Course Materials
@@ -76,6 +81,20 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       const { courseId, name, email, phone, address, vatCompany, vatAddress } = req.body;
       if (!courseId || !name || !email || !phone) {
         return res.status(400).json({ error: 'Missing required fields' });
+      }
+      if (typeof email !== 'string' || !/^[^@\s<>]{1,64}@[^@\s<>]{1,255}\.[a-z]{2,24}$/i.test(email.trim()) || String(name).length > 120) {
+        return res.status(400).json({ error: 'Please check your name and email address.' });
+      }
+
+      // Every enrollment sends an email, so limit it: 5 an hour per IP and per email address.
+      const enrollKeys = [hashKey('enroll-ip', clientIp(req)), hashKey('enroll-email', email)];
+      try {
+        if (await overLimit(enrollKeys, 5, 60 * 60 * 1000)) {
+          return res.status(429).json({ error: 'Too many requests. Please try again later.' });
+        }
+        await recordHits(enrollKeys);
+      } catch (error) {
+        console.error('[Enrollment] rate limit check failed:', error);
       }
 
       const course = await prisma.course.findUnique({ 
@@ -146,8 +165,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
                         <img src="${baseUrl}/logo-Y.jpg" alt="P41 Academy Logo" style="max-height: 80px;" />
                       </div>
                       <h2 style="color: #D4A843; text-align: center;">Welcome to the Course!</h2>
-                      <p>Dear ${name},</p>
-                      <p>You have successfully enrolled in <strong>${course.title}</strong> for free.</p>
+                      <p>Dear ${esc(name)},</p>
+                      <p>You have successfully enrolled in <strong>${esc(course.title)}</strong> for free.</p>
                       <div style="text-align: center; margin: 30px 0;">
                         <a href="${baseUrl}/academy/access/${purchase.id}" style="background-color: #D4A843; color: white; padding: 12px 24px; text-decoration: none; border-radius: 8px; font-weight: bold;">
                           Access My Course Materials
@@ -245,8 +264,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
                          <img src="${baseUrl}/logo-Y.jpg" alt="P41 Academy Logo" style="max-height: 80px;" />
                        </div>
                        <h2 style="color: #D4A843; text-align: center;">Welcome to the Course!</h2>
-                       <p>Dear ${purchase.name},</p>
-                       <p>Thank you for enrolling in <strong>${course?.title}</strong>. Your payment has been successfully processed.</p>
+                       <p>Dear ${esc(purchase.name)},</p>
+                       <p>Thank you for enrolling in <strong>${esc(course?.title)}</strong>. Your payment has been successfully processed.</p>
                        <div style="text-align: center; margin: 30px 0;">
                          <a href="${baseUrl}/academy/access/${purchase.id}" style="background-color: #D4A843; color: white; padding: 12px 24px; text-decoration: none; border-radius: 8px; font-weight: bold;">
                            Access My Course Materials

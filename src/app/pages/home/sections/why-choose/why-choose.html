@@ -146,6 +146,9 @@
                    class="w-full bg-surface-container-low/50 border border-outline-variant/20 rounded-xl px-4 py-3 font-headline text-sm focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/10 transition-all placeholder:text-on-surface-variant/30">
           </div>
 
+          <!-- Honeypot: hidden from people, bots fill it and the server drops the post -->
+          <div class="hidden" aria-hidden="true"><label>Website <input type="text" [(ngModel)]="form.website" name="website" tabindex="-1" autocomplete="off"></label></div>
+
           <!-- Submit -->
           <button type="submit"
                   [disabled]="formLoading"

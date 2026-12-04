@@ -150,6 +150,10 @@
           </article>
         }
       </div>
+      <div class="mt-16 flex flex-col sm:flex-row items-center justify-center gap-6 text-center">
+        <p class="text-xl font-bold text-zinc-900">{{ c().warn_cta }}</p>
+        <button (click)="navigateToContact()" class="premium-gradient-btn !px-8 !py-4">{{ c().final_cta_button }}</button>
+      </div>
     </div>
   </section>
 

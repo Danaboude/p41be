@@ -3,7 +3,8 @@ import jwt from 'jsonwebtoken';
 import { Resend } from 'resend';
 import { SITE_URL } from '../../lib/site-url';
 
-const JWT_SECRET = process.env['JWT_SECRET'] || 'default-secret';
+// No fallback secret: if JWT_SECRET is missing, jwt.verify/jwt.sign fail and admin routes stay closed.
+const JWT_SECRET = process.env['JWT_SECRET'] || '';
 const resend = process.env['RESEND_API_KEY'] ? new Resend(process.env['RESEND_API_KEY']) : null;
 
 const verifyToken = (req: VercelRequest) => {
@@ -56,9 +57,14 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
            `
        });
 
-       return res.status(200).json(response);
+       if (response.error) {
+         console.error('Resend refused the message:', response.error.name, response.error.message);
+         return res.status(502).json({ error: 'The email could not be sent.' });
+       }
+       return res.status(200).json({ success: true, id: response.data?.id });
      } catch(e: any) {
-        return res.status(500).json({ error: e.message });
+        console.error('Email send failed:', e);
+        return res.status(500).json({ error: 'The email could not be sent.' });
      }
   }
 

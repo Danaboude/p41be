@@ -46,6 +46,8 @@ export class ContactComponent {
   t = this.translationService.t;
   x = computed(() => ({ ...EXTRA, fr: CONTACT_EXTRA_FR, de: CONTACT_EXTRA_DE })[this.translationService.lang()]);
 
+  // When the form was shown. The server drops posts sent faster than a person can type.
+  private startedAt = Date.now();
   submitted = signal(false);
   sending = signal(false);
   failed = signal(false);
@@ -70,12 +72,14 @@ export class ContactComponent {
       email: value('email'),
       subject: value('subject'),
       message: value('message'),
-      website: value('website')
+      website: value('website'),
+      startedAt: this.startedAt
     }).subscribe({
       next: () => {
         this.sending.set(false);
         this.submitted.set(true);
         form.reset();
+        this.startedAt = Date.now();
         setTimeout(() => this.submitted.set(false), 8000);
       },
       error: () => {
