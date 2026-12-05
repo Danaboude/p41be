@@ -13,6 +13,7 @@ export const TIME_REGISTRATION_FR: TrContent = {
   cta2: 'Voir comment ça marche',
   hero_alt: "Tableau de présence en direct dans P41 Time Registration : trois clients, chacun avec une équipe dont les travailleurs n'ont pas commencé, sont au travail ou ont terminé",
   hero_caption: 'Le tableau de présence : chaque client, chaque équipe, chaque travailleur, en direct.',
+  customers_label: 'Utilisé sur le terrain par',
   facts: [
     { value: '1', label: 'badge QR par travailleur, sans appli ni identifiant' },
     { value: '20–500 m', label: 'zone de pointage par site client' },

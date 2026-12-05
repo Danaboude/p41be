@@ -48,6 +48,21 @@
     </div>
   </section>
 
+  <!-- Customers -->
+  <section class="py-10 px-6 md:px-8 border-b border-zinc-100" [attr.aria-label]="c().customers_label">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-center gap-6 md:gap-12">
+      <p class="text-[10px] font-label uppercase tracking-widest text-zinc-400 font-bold">{{ c().customers_label }}</p>
+      <ul class="flex flex-wrap items-center justify-center gap-12 md:gap-20">
+        @for (cu of customers; track cu.name) {
+          <li>
+            <img loading="lazy" decoding="async" [src]="cu.src" [width]="cu.w" [height]="cu.h" [alt]="cu.name"
+              class="h-12 md:h-14 w-auto object-contain grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-500">
+          </li>
+        }
+      </ul>
+    </div>
+  </section>
+
   <!-- Problem -->
   <section class="section-padding bg-zinc-50/40">
     <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">

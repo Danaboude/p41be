@@ -21,6 +21,10 @@ export const TIME_REGISTRATION_SHOTS = {
   teams: img('teams-overview', 1440, 560),
   reports: img('reports-and-check-in-rules', 1440, 830)
 };
+/** Customer logos shown under the hero (real customers, unlike the demo data in the screenshots). */
+export const TIME_REGISTRATION_CUSTOMERS = [
+  { name: 'Werken Vlaanderen', ...img('werken-vlaanderen', 340, 114) }
+];
 export const TIME_REGISTRATION_OG = 'https://www.p41.be/time-registration/time-registration-og.jpg';
 const S = TIME_REGISTRATION_SHOTS;
 
@@ -35,6 +39,7 @@ const en = {
   cta2: 'See how it works',
   hero_alt: 'Live attendance board in P41 Time Registration: three customers, each team with workers who are idle, on shift or finished',
   hero_caption: 'The attendance board: every customer, every team, every worker, live.',
+  customers_label: 'Used on the shop floor by',
   facts: [
     { value: '1', label: 'QR badge per worker, no app or login' },
     { value: '20–500 m', label: 'check-in zone per customer location' },
@@ -169,6 +174,7 @@ const nl: TrContent = {
   cta2: 'Bekijk hoe het werkt',
   hero_alt: 'Live aanwezigheidsbord in P41 Time Registration: drie klanten, elk met een ploeg waarvan de medewerkers nog niet gestart, aan het werk of klaar zijn',
   hero_caption: 'Het aanwezigheidsbord: elke klant, elke ploeg, elke medewerker, live.',
+  customers_label: 'Op de werkvloer gebruikt door',
   facts: [
     { value: '1', label: 'QR-badge per medewerker, zonder app of login' },
     { value: '20–500 m', label: 'incheckzone per klantlocatie' },

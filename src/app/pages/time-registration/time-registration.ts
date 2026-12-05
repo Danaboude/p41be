@@ -4,7 +4,7 @@ import { TranslationService } from '../../core/services/translation.service';
 import { WhyChooseComponent } from '../home/sections/why-choose/why-choose';
 import { LocalizePipe } from '../../shared/pipes/localize.pipe';
 import { usePageSeo } from '../../core/page-seo';
-import { TIME_REGISTRATION_CONTENT, TIME_REGISTRATION_OG, TIME_REGISTRATION_SHOTS } from './time-registration.content';
+import { TIME_REGISTRATION_CONTENT, TIME_REGISTRATION_CUSTOMERS, TIME_REGISTRATION_OG, TIME_REGISTRATION_SHOTS } from './time-registration.content';
 import { timeRegistrationJsonLd } from './time-registration.jsonld';
 
 @Component({
@@ -22,6 +22,7 @@ export class TimeRegistrationComponent {
 
   c = computed(() => TIME_REGISTRATION_CONTENT[this.translationService.lang()]);
   shots = TIME_REGISTRATION_SHOTS;
+  customers = TIME_REGISTRATION_CUSTOMERS;
   openFaq = 0;
 
   /** Used by the routerLink CTAs: new pages start at the top. */

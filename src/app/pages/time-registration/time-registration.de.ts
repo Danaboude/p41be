@@ -13,6 +13,7 @@ export const TIME_REGISTRATION_DE: TrContent = {
   cta2: 'So funktioniert es',
   hero_alt: 'Live-Anwesenheitsübersicht in P41 Time Registration: drei Kunden mit je einem Team, dessen Mitarbeitende noch nicht begonnen haben, arbeiten oder fertig sind',
   hero_caption: 'Die Anwesenheitsübersicht: jeder Kunde, jedes Team, jede Person, live.',
+  customers_label: 'Im Einsatz bei',
   facts: [
     { value: '1', label: 'QR-Badge pro Person, ohne App oder Login' },
     { value: '20–500 m', label: 'Check-in-Zone pro Kundenstandort' },
