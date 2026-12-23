@@ -1,4 +1,4 @@
-<main class="animate-fade-in bg-white">
+<main id="main" class="animate-fade-in bg-white">
   <!-- Hero Section -->
   <header class="privacy-header bg-surface-container-lowest">
     <div class="max-w-7xl mx-auto px-6 md:px-12">
@@ -23,7 +23,7 @@
       <aside class="hidden lg:block lg:col-span-3">
         <div class="sticky top-32 space-y-4">
           <p class="text-[10px] font-black uppercase tracking-widest text-primary mb-6">{{ t().privacy_page.contents }}</p>
-          <nav class="flex flex-col gap-4">
+          <nav class="flex flex-col gap-4" [attr.aria-label]="t().privacy_page.contents">
             <a href="#who" class="text-sm font-bold text-on-surface-variant hover:text-primary transition-colors">{{ t().privacy_page.nav.who }}</a>
             <a href="#data" class="text-sm font-bold text-on-surface-variant hover:text-primary transition-colors">{{ t().privacy_page.nav.data }}</a>
             <a href="#usage" class="text-sm font-bold text-on-surface-variant hover:text-primary transition-colors">{{ t().privacy_page.nav.usage }}</a>

@@ -1,7 +1,11 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { AuthService } from './auth.service';
-import { Observable } from 'rxjs';
+import { Observable, map } from 'rxjs';
+
+/** Images can be stored as 'photo.jpg'. Some crawlers ignore <base>, so make the path start at the root. */
+const rootImage = <T extends { image?: string } | null>(item: T): T =>
+  item?.image && !/^(\/|https?:|data:)/.test(item.image) ? { ...item, image: '/' + item.image } : item;
 
 @Injectable({
   providedIn: 'root'
@@ -23,7 +27,7 @@ export class DataService {
 
   // Academy Courses
   getCourses(): Observable<any[]> {
-    return this.http.get<any[]>('/api/academy');
+    return this.http.get<any[]>('/api/academy').pipe(map(list => list.map(rootImage)));
   }
 
   createCourse(course: any): Observable<any> {
@@ -40,16 +44,16 @@ export class DataService {
 
   // Blog Posts
   getBlogPosts(): Observable<any[]> {
-    return this.http.get<any[]>('/api/blog');
+    return this.http.get<any[]>('/api/blog').pipe(map(list => list.map(rootImage)));
   }
 
   /** List fields only (no content): for public list pages. */
   getBlogSummaries(): Observable<any[]> {
-    return this.http.get<any[]>('/api/blog?summary=1');
+    return this.http.get<any[]>('/api/blog?summary=1').pipe(map(list => list.map(rootImage)));
   }
 
   getBlogPost(slug: string): Observable<any> {
-    return this.http.get<any>(`/api/blog?slug=${slug}`);
+    return this.http.get<any>(`/api/blog?slug=${slug}`).pipe(map(rootImage));
   }
 
   createBlogPost(post: any): Observable<any> {

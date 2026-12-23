@@ -6,6 +6,7 @@ import { HttpClient } from '@angular/common/http';
 import { DataService } from '../../../core/services/data.service';
 import { NotificationService } from '../../../core/services/notification.service';
 import { SeoService } from '../../../core/services/seo.service';
+import { FOUNDER_REF } from '../../../core/site-graph';
 import { slugify, coursePath } from '../../../core/slug';
 import { LocalizePipe } from '../../../shared/pipes/localize.pipe';
 
@@ -151,7 +152,7 @@ export class CourseDetailComponent implements OnInit {
                   ...(Array.isArray(found.whatYouLearn) && found.whatYouLearn.length ? { teaches: found.whatYouLearn } : {}),
                   ...(found.image ? { image: new URL(found.image, 'https://www.p41.be/').href } : {}),
                   provider: { '@type': 'Organization', '@id': 'https://www.p41.be/#organization', name: 'P41 Industrial Intelligence', url: 'https://www.p41.be' },
-                  instructor: { '@type': 'Person', name: found.instructor || 'Ives De Saeger' },
+                  instructor: !found.instructor || found.instructor === 'Ives De Saeger' ? FOUNDER_REF : { '@type': 'Person', name: found.instructor },
                   offers: {
                     '@type': 'Offer',
                     category: free ? 'Free' : 'Paid',

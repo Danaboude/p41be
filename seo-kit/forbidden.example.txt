@@ -1,0 +1,5 @@
+# Words that may not appear on the site. One regular expression per line, upper and lower case are the same.
+# Remove the # in front of a line to use it.
+# \bCompetitor Name\b
+# €\s?\d+ per month
+# lorem ipsum

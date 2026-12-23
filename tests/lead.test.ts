@@ -38,6 +38,10 @@ describe('checkLead', () => {
     expect(v.kind).toBe('ok');
     if (v.kind === 'ok') expect(v.lead.message).toContain('\n');
   });
+  it('accepts the Academy form, which sends a course and no message', () => {
+    const v = checkLead({ ...human, lastName: '', subject: 'Course: Time Study', message: '' }, NOW);
+    expect(v.kind).toBe('ok');
+  });
   it('accepts one link in the message (a person sharing their site)', () => {
     expect(checkLead({ ...human, message: 'Our site: https://example.be' }, NOW).kind).toBe('ok');
   });

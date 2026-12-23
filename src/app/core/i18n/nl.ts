@@ -52,7 +52,7 @@ export const nl: Ui = {
     retry: "Opnieuw proberen",
     cta_tag: "Van inzicht naar praktijk",
     cta_title: "Waar kan jouw organisatie verbeteren?",
-    cta_desc: "Bespreek met Ives hoe het werk op jouw werkvloer verloopt en waar tijdstudie een meetbaar verschil kan maken.",
+    cta_desc: "Bespreek met Ives De Saeger hoe het werk op jouw werkvloer verloopt en waar tijdstudie een meetbaar verschil kan maken.",
     cta_button: "Vraag een gesprek aan",
 
     tag: 'Inzichten & Wijsheid',
@@ -218,7 +218,7 @@ export const nl: Ui = {
     company: 'Bedrijf',
     newsletter: 'Nieuwsbrief',
     newsletter_desc: 'Ontvang maandelijks ons \'State of Industry\' rapport direct in uw inbox.',
-    rights: '© {year} Principe 41 (P41) · btw BE0773.583.710 · Alle rechten voorbehouden.'
+    rights: '© {year} Principe 41 (P41 Industrial Intelligence) · btw BE0773.583.710 · Alle rechten voorbehouden.'
   },
   about_story: {
     intro: {

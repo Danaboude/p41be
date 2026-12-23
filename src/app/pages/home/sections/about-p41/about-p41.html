@@ -3,7 +3,7 @@
 
   <!-- Decorative background image -->
   <div class="absolute inset-0 opacity-[0.03] pointer-events-none grayscale">
-    <img loading="lazy" decoding="async" width="1920" height="1282" src="crossroads-room.webp" srcset="crossroads-room-640.webp 640w, crossroads-room-960.webp 960w, crossroads-room.webp 1920w" sizes="(min-width: 1024px) 50vw, 100vw" class="w-full h-full object-cover" alt="">
+    <img loading="lazy" decoding="async" width="1920" height="1282" src="/crossroads-room.webp" srcset="/crossroads-room-640.webp 640w, /crossroads-room-960.webp 960w, /crossroads-room.webp 1920w" sizes="(min-width: 1024px) 50vw, 100vw" class="w-full h-full object-cover" alt="">
   </div>
   
   <!-- Subtle Gradient overlay for light theme -->
@@ -64,7 +64,7 @@
             <!-- Play button -->
             <div class="absolute inset-0 flex items-center justify-center">
               <div class="w-20 h-20 rounded-full bg-primary/90 backdrop-blur-sm border-2 border-white/20 text-white flex items-center justify-center shadow-2xl shadow-primary/50 group-hover:scale-110 group-hover:bg-primary transition-all duration-300">
-                <span class="material-symbols-outlined text-4xl" style="font-variation-settings:'FILL' 1">play_arrow</span>
+                <span class="material-symbols-outlined text-4xl" style="font-variation-settings:'FILL' 1" aria-hidden="true">play_arrow</span>
               </div>
             </div>
 
@@ -72,7 +72,7 @@
             <div class="absolute bottom-0 left-0 right-0 p-6">
               <p class="text-white font-label font-bold text-base drop-shadow-lg">{{ t().about_p41.video_title }}</p>
               <span class="text-white/60 text-xs font-label flex items-center gap-1">
-                <span class="material-symbols-outlined text-[14px]">play_circle</span> {{ t().about_p41.video_cta }}
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">play_circle</span> {{ t().about_p41.video_cta }}
               </span>
             </div>
           </ng-container>
@@ -107,7 +107,7 @@
 
     <!-- Technologies Grid -->
     <div class="animate-fade-in">
-      <p class="text-on-surface-variant/60 font-label text-[10px] uppercase tracking-widest mb-10 font-bold">{{ t().about_p41.tech_tag }}</p>
+      <p class="text-on-surface-variant/90 font-label text-[10px] uppercase tracking-widest mb-10 font-bold">{{ t().about_p41.tech_tag }}</p>
       <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
         <div *ngFor="let tech of technologies()"
              class="flex items-center gap-4 bg-zinc-50 border border-zinc-100 rounded-2xl p-5 hover:border-primary/40 hover:bg-white hover:shadow-lg hover:shadow-primary/5 transition-all duration-300 group">

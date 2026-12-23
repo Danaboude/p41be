@@ -1,8 +1,9 @@
-import { Component, inject, signal, OnDestroy } from '@angular/core';
+import { Component, computed, inject, signal, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { TranslationService } from '../../core/services/translation.service';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { Router, RouterLink } from '@angular/router';
+import { LEAD_ERROR, useLeadForm } from '../../core/lead-form';
 import { LocalizePipe } from '../../shared/pipes/localize.pipe';
 import { BooksComponent } from './sections/books/books';
 import { BlogSectionComponent } from './sections/blog/blog';
@@ -22,18 +23,20 @@ export class HomeComponent implements OnDestroy {
 
   t = this.translationService.t;
   lang = this.translationService.lang;
+  lead = useLeadForm(v => ({ firstName: v('name'), email: v('email'), subject: 'Inquiry from the home page', message: v('message') }));
+  leadError = computed(() => LEAD_ERROR[this.lang()]);
   activeVideo = signal<string | null>(null);
 
   /** Controls CSS animation-play-state on the carousel track */
   carouselPaused = signal(false);
 
   clients = [
-    { name: 'CNH', logo: 'client-logos/cnh.webp', w: 311, h: 191 },
-    { name: 'Petersime', logo: 'client-logos/petersime.webp', w: 197, h: 182 },
-    { name: 'RAL', logo: 'client-logos/ral.webp', w: 151, h: 92 },
-    { name: 'Smart Logistics', logo: 'client-logos/smart-logistics.webp', w: 200, h: 201 },
-    { name: 'TML', logo: 'client-logos/tml.webp', w: 282, h: 278 },
-    { name: 'Volvo', logo: 'client-logos/volvo.webp', w: 300, h: 282 }
+    { name: 'CNH', logo: '/client-logos/cnh.webp', w: 311, h: 191 },
+    { name: 'Petersime', logo: '/client-logos/petersime.webp', w: 197, h: 182 },
+    { name: 'RAL', logo: '/client-logos/ral.webp', w: 151, h: 92 },
+    { name: 'Smart Logistics', logo: '/client-logos/smart-logistics.webp', w: 200, h: 201 },
+    { name: 'TML', logo: '/client-logos/tml.webp', w: 282, h: 278 },
+    { name: 'Volvo', logo: '/client-logos/volvo.webp', w: 300, h: 282 }
   ];
 
   videos = [

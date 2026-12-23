@@ -51,11 +51,11 @@ export class AboutComponent {
   }
 
   clients = [
-    { name: 'CNH Industrial', logo: 'client-logos/cnh.webp' },
-    { name: 'Petersime', logo: 'client-logos/petersime.webp' },
-    { name: 'RAL', logo: 'client-logos/ral.webp' },
-    { name: 'Smart Logistics', logo: 'client-logos/smart-logistics.webp' },
-    { name: 'TML', logo: 'client-logos/tml.webp' },
-    { name: 'Volvo', logo: 'client-logos/volvo.webp' }
+    { name: 'CNH Industrial', logo: '/client-logos/cnh.webp' },
+    { name: 'Petersime', logo: '/client-logos/petersime.webp' },
+    { name: 'RAL', logo: '/client-logos/ral.webp' },
+    { name: 'Smart Logistics', logo: '/client-logos/smart-logistics.webp' },
+    { name: 'TML', logo: '/client-logos/tml.webp' },
+    { name: 'Volvo', logo: '/client-logos/volvo.webp' }
   ];
 }

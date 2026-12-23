@@ -211,11 +211,11 @@ export const IMPRESSUM_SEO: Record<Lang, { title: string; description: string }>
     description: 'Wettelijke vermeldingen van P41 Industrial Intelligence in Hemiksem: contactgegevens, verantwoordelijke voor de inhoud, aansprakelijkheid en auteursrecht.'
   },
   fr: {
-    title: 'Mentions légales | P41',
+    title: 'Mentions légales et coordonnées | P41',
     description: 'Mentions légales de P41 Industrial Intelligence à Hemiksem, Belgique : coordonnées, responsable du contenu, responsabilité, droits d\'auteur et contact.'
   },
   de: {
-    title: 'Impressum | P41',
+    title: 'Impressum und Anbieterangaben | P41',
     description: 'Impressum von P41 Industrial Intelligence in Hemiksem, Belgien: Kontaktdaten, Verantwortlicher für den Inhalt, Haftung, Urheberrecht und Beschwerden.'
   }
 };

@@ -1,0 +1,4 @@
+# Site rules for www.p41.be: licensed standards are never named on the site.
+\bMTM(-?(1|UAS|MEK))?\b
+\bBSI\b
+\bModapts\b

@@ -1,9 +1,10 @@
-import { Component, inject, signal, OnInit } from '@angular/core';
+import { Component, computed, inject, signal, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { TranslationService } from '../../core/services/translation.service';
 import { DataService } from '../../core/services/data.service';
 import { SeoService } from '../../core/services/seo.service';
+import { LEAD_ERROR, useLeadForm } from '../../core/lead-form';
 import { coursePath } from '../../core/slug';
 
 export interface Course {
@@ -37,6 +38,8 @@ export class AcademyComponent implements OnInit {
   private seoService = inject(SeoService);
   coursePath = coursePath;
   t = this.translationService.t;
+  lead = useLeadForm(v => ({ firstName: v('name'), email: v('email'), subject: `Course: ${v('course')}`, message: '' }));
+  leadError = computed(() => LEAD_ERROR[this.translationService.lang()]);
 
   courses = signal<Course[]>([]);
   isLoading = signal(true);

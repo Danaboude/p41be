@@ -53,7 +53,7 @@ export const de: Ui = {
     retry: 'Erneut versuchen',
     cta_tag: 'Von der Erkenntnis zur Praxis',
     cta_title: 'Wo kann sich Ihr Betrieb verbessern?',
-    cta_desc: 'Sprechen Sie mit Ives darüber, wie in Ihrer Fertigung gearbeitet wird und wo eine Zeitstudie einen messbaren Unterschied machen kann.',
+    cta_desc: 'Sprechen Sie mit Ives De Saeger darüber, wie in Ihrer Fertigung gearbeitet wird und wo eine Zeitstudie einen messbaren Unterschied machen kann.',
     cta_button: 'Gespräch anfragen',
 
     tag: 'Einblicke & Erfahrung',
@@ -219,7 +219,7 @@ export const de: Ui = {
     company: 'Unternehmen',
     newsletter: 'Newsletter',
     newsletter_desc: 'Erhalten Sie unseren monatlichen Bericht „State of Industry“ direkt in Ihr Postfach.',
-    rights: '© {year} Principe 41 (P41) · USt-IdNr. BE0773.583.710 · Alle Rechte vorbehalten.'
+    rights: '© {year} Principe 41 (P41 Industrial Intelligence) · USt-IdNr. BE0773.583.710 · Alle Rechte vorbehalten.'
   },
   about_story: {
     intro: {

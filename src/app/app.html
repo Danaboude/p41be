@@ -1,3 +1,4 @@
+<a *ngIf="!isAdminView()" class="skip-link" [href]="skipHref()" (click)="skipToContent($event)">{{ skipLabel() }}</a>
 <app-header *ngIf="!isAdminView()"></app-header>
 <router-outlet></router-outlet>
 <app-footer *ngIf="!isAdminView()"></app-footer>

@@ -1,4 +1,4 @@
-<main class="animate-fade-in" *ngIf="post">
+<main id="main" class="animate-fade-in" *ngIf="post">
 
   <!-- Hero Banner -->
   <section class="relative min-h-[55vh] flex items-end overflow-hidden">
@@ -77,7 +77,7 @@
       <div
         class="bg-surface-container-low rounded-2xl p-8 flex flex-col sm:flex-row gap-6 items-center border border-outline-variant/10 shadow-sm">
         <div class="w-20 h-20 rounded-full overflow-hidden shadow-lg border-2 border-[#E53935]/20 shrink-0">
-          <img loading="lazy" decoding="async" width="334" height="375" src="ives-microfoon.webp" alt="Ives De Saeger" class="w-full h-full object-cover">
+          <img loading="lazy" decoding="async" width="334" height="375" src="/ives-microfoon.webp" alt="Ives De Saeger" class="w-full h-full object-cover">
         </div>
         <div>
           <p class="font-black text-lg mb-1">Ives De Saeger</p>
@@ -99,7 +99,7 @@
   <!-- Related Posts -->
   <section class="bg-surface-container-low/50 py-20 px-6 md:px-12 border-t border-outline-variant/10">
     <div class="max-w-7xl mx-auto">
-      <h3 class="text-3xl font-black mb-12">{{ t().blog_detail.more_title }} <span class="text-[#E53935]">{{ t().blog_detail.more_accent }}</span></h3>
+      <h2 class="text-3xl font-black mb-12">{{ t().blog_detail.more_title }} <span class="text-[#E53935]">{{ t().blog_detail.more_accent }}</span></h2>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
         <a *ngFor="let related of otherPosts" [routerLink]="['/blog', related.slug || related.id]"
@@ -109,9 +109,9 @@
               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
           </div>
           <div class="p-6">
-            <span class="text-xs font-label text-on-surface-variant/60 font-bold">{{ related.date | date:(related.dateApproximate ? 'MMM yyyy' : 'mediumDate'):'UTC':lang() }}{{ related.dateApproximate ? ' · ' + t().blog_page.approximate : '' }}</span>
-            <h4 class="text-lg font-black mt-2 group-hover:text-[#E53935] transition-colors line-clamp-1">{{
-              related.title }}</h4>
+            <span class="text-xs font-label text-on-surface-variant/90 font-bold">{{ related.date | date:(related.dateApproximate ? 'MMM yyyy' : 'mediumDate'):'UTC':lang() }}{{ related.dateApproximate ? ' · ' + t().blog_page.approximate : '' }}</span>
+            <h3 class="text-lg font-black mt-2 group-hover:text-[#E53935] transition-colors line-clamp-1">{{
+              related.title }}</h3>
             <p class="text-sm text-on-surface-variant/70 mt-2 line-clamp-2 leading-relaxed">{{ related.excerpt }}</p>
           </div>
         </a>

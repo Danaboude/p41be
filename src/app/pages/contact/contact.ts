@@ -6,12 +6,13 @@ import { TranslationService } from '../../core/services/translation.service';
 import { DataService } from '../../core/services/data.service';
 import { CONTACT_EXTRA_FR } from '../../core/i18n/fr-extras';
 import { CONTACT_EXTRA_DE } from '../../core/i18n/de-extras';
+import { LEAD_ERROR } from '../../core/lead-form';
 import { LocalizePipe } from '../../shared/pipes/localize.pipe';
 
 // Extra page copy (EN + NL). Only facts that are on the site already.
 const EXTRA = {
   en: {
-    error: 'Sorry, your message could not be sent. Please email ives@p41.be or call +32 496/16.65.54.',
+    error: LEAD_ERROR.en,
     topics_title: 'What we can talk about',
     topics_desc: 'You talk directly with Ives De Saeger, founder of P41, in Dutch or English.',
     topics: [
@@ -22,7 +23,7 @@ const EXTRA = {
     ]
   },
   nl: {
-    error: 'Sorry, uw bericht kon niet worden verzonden. Mail naar ives@p41.be of bel +32 496/16.65.54.',
+    error: LEAD_ERROR.nl,
     topics_title: 'Waarover we kunnen praten',
     topics_desc: 'U spreekt rechtstreeks met Ives De Saeger, oprichter van P41, in het Nederlands of Engels.',
     topics: [

@@ -1574,6 +1574,7 @@ export const GUIDE_IMAGE: Record<GuideSlug, string> = {
 };
 const AUTHOR = {
   '@type': 'Person',
+  '@id': `${SITE}/#ives-de-saeger`,
   name: 'Ives De Saeger',
   url: `${SITE}/about`,
   jobTitle: 'Founder of P41',
@@ -1606,7 +1607,7 @@ export function guideJsonLd(slug: GuideSlug, lang: Lang, url: string): object {
         datePublished: GUIDE_DATE,
         dateModified: GUIDE_DATE,
         inLanguage: lang,
-        mainEntityOfPage: url,
+        mainEntityOfPage: { '@type': 'WebPage', '@id': url },
         url,
         articleSection: ui.guides,
         isPartOf: { '@type': 'CollectionPage', '@id': `${abs('/guides', lang)}#collection` }

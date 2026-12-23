@@ -3,6 +3,8 @@ import { Title, Meta } from '@angular/platform-browser';
 import { DOCUMENT } from '@angular/common';
 import { Router } from '@angular/router';
 import { LANGS, HREFLANG, OG_LOCALE, LOCALIZED_STATIC_PATHS, langFromUrl, localizePath, stripLang } from '../i18n/lang';
+import { TranslationService } from './translation.service';
+import { buildGraph } from '../site-graph';
 
 export interface SeoOptions {
   title?: string;
@@ -27,6 +29,7 @@ export class SeoService {
   private rendererFactory = inject(RendererFactory2);
   private renderer = this.rendererFactory.createRenderer(null, null);
   private router = inject(Router);
+  private translation = inject(TranslationService);
 
   private readonly baseUrl = 'https://www.p41.be';
 
@@ -87,64 +90,7 @@ export class SeoService {
     this.updateCanonicalUrl(url);
     this.updateAlternates(new URL(url).pathname);
 
-    if (jsonLd) {
-      this.setJsonLd(jsonLd);
-    } else {
-      // Default schema: Organization + WebSite
-      this.setJsonLd({
-        '@context': 'https://schema.org',
-        '@graph': [{
-        '@type': 'Organization',
-        '@id': 'https://www.p41.be/#organization',
-        'name': 'P41 Industrial Intelligence',
-        'legalName': 'Principe 41',
-        'alternateName': ['P41', 'Principe 41'],
-        'vatID': 'BE0773583710',
-        'identifier': { '@type': 'PropertyValue', 'propertyID': 'KBO/BCE', 'value': '0773.583.710' },
-        'url': 'https://www.p41.be',
-        'logo': {
-          '@type': 'ImageObject',
-          'url': 'https://www.p41.be/logo.jpg',
-          'width': 210,
-          'height': 375
-        },
-        'founder': { '@type': 'Person', 'name': 'Ives De Saeger', 'url': 'https://www.p41.be/about', 'sameAs': ['https://www.linkedin.com/in/ivesdesaeger/'] },
-        'address': {
-          '@type': 'PostalAddress',
-          'streetAddress': 'Frans Blocklaan 14',
-          'postalCode': '2620',
-          'addressLocality': 'Hemiksem',
-          'addressCountry': 'BE'
-        },
-        'areaServed': [
-          { '@type': 'Country', 'name': 'Belgium' },
-          { '@type': 'Country', 'name': 'Netherlands' },
-          { '@type': 'Country', 'name': 'Germany' }
-        ],
-        // Principe 41 was founded on 7 September 2021; Ives De Saeger has worked in this field since 1995.
-        'foundingDate': '2021-09-07',
-        'sameAs': [
-          'https://www.linkedin.com/company/p41-partners-in-process-innovation/'
-        ],
-        'contactPoint': {
-          '@type': 'ContactPoint',
-          'email': 'ives@p41.be',
-          'telephone': '+32 496 16 65 54',
-          'contactType': 'sales',
-          'areaServed': ['BE', 'NL', 'DE'],
-          'availableLanguage': ['en', 'nl']
-        }
-      }, {
-        '@type': 'WebSite',
-        '@id': 'https://www.p41.be/#website',
-        'url': 'https://www.p41.be/',
-        'name': 'P41 Industrial Intelligence',
-        'alternateName': 'P41',
-        'inLanguage': ['en', 'nl', 'fr', 'de'],
-        'publisher': { '@id': 'https://www.p41.be/#organization' }
-      }]
-      });
-    }
+    this.setJsonLd(buildGraph(jsonLd, url, this.translation.t()));
   }
 
   /**
@@ -208,5 +154,5 @@ function stripQuery(u: string): string {
 
 const GUIDE_PATH = /^\/guides\/[a-z0-9-]+$/;
 function isLocalized(base: string): boolean {
-  return LOCALIZED_STATIC_PATHS.includes(base) || GUIDE_PATH.test(base);
+  return (LOCALIZED_STATIC_PATHS as readonly string[]).includes(base) || GUIDE_PATH.test(base);
 }

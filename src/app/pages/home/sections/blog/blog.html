@@ -39,13 +39,13 @@
                  class="w-full h-full group-hover:scale-110 transition-transform duration-700">
             <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
             <div *ngIf="blog.kind === 'LINKEDIN' && blog.videoUrl" class="absolute inset-0 flex items-center justify-center pointer-events-none">
-              <span class="material-symbols-outlined text-white text-6xl drop-shadow-lg" style="font-variation-settings:'FILL' 1">play_circle</span>
+              <span class="material-symbols-outlined text-white text-6xl drop-shadow-lg" style="font-variation-settings:'FILL' 1" aria-hidden="true">play_circle</span>
             </div>
           </div>
 
           <!-- Content -->
           <div class="p-8 flex flex-col flex-1">
-            <div class="flex items-center gap-4 mb-4 text-xs font-label text-on-surface-variant/60 font-bold tracking-wide">
+            <div class="flex items-center gap-4 mb-4 text-xs font-label text-on-surface-variant/90 font-bold tracking-wide">
               <span class="flex items-center gap-1">
                 <span class="material-symbols-outlined text-sm">calendar_today</span>
                 {{ blog.date | date:(blog.dateApproximate ? 'MMM yyyy' : 'mediumDate'):'UTC':lang() }}{{ blog.dateApproximate ? ' · ' + t().blog_page.approximate : '' }}

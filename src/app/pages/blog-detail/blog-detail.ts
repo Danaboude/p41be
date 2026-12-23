@@ -6,6 +6,8 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { SeoService } from '../../core/services/seo.service';
 import { DataService } from '../../core/services/data.service';
 import { TranslationService } from '../../core/services/translation.service';
+import { FOUNDER_REF } from '../../core/site-graph';
+import { ORG_REF } from '../../core/jsonld';
 import { LocalizePipe } from '../../shared/pipes/localize.pipe';
 
 interface BlogPost {
@@ -26,6 +28,7 @@ interface BlogPost {
   seoDescription?: string | null;
   content: any;  // Can be string or array
   readTime: string;
+  updatedAt?: string;
 }
 
 @Component({
@@ -102,12 +105,23 @@ export class BlogDetailComponent implements OnInit {
             image, url, type: 'article', publishedDate,
             section: this.post.kind === 'LINKEDIN' ? 'LinkedIn updates' : 'Industrial efficiency',
             jsonLd: {
-              '@context': 'https://schema.org', '@type': 'BlogPosting',
+              '@context': 'https://schema.org',
+              '@graph': [{
+              '@type': 'BlogPosting', '@id': url + '#article',
               headline: this.post.title, description: this.post.seoDescription?.trim() || this.post.excerpt,
-              image, url, mainEntityOfPage: url,
+              image, url, mainEntityOfPage: { '@type': 'WebPage', '@id': url }, inLanguage: 'en',
               ...(publishedDate ? { datePublished: publishedDate } : {}),
-              author: { '@type': 'Person', name: 'Ives De Saeger', url: 'https://www.p41.be/about' },
-              publisher: { '@type': 'Organization', '@id': 'https://www.p41.be/#organization', name: 'P41 Industrial Intelligence', url: 'https://www.p41.be', logo: 'https://www.p41.be/logo.jpg' }
+              ...(this.post.updatedAt ? { dateModified: publicationDate(this.post.updatedAt) } : {}),
+              author: FOUNDER_REF,
+              publisher: ORG_REF
+              }, {
+                '@type': 'BreadcrumbList', '@id': url + '#breadcrumb',
+                itemListElement: [
+                  { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.p41.be/' },
+                  { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://www.p41.be/blog' },
+                  { '@type': 'ListItem', position: 3, name: this.post.title, item: url }
+                ]
+              }]
             }
           });
         }

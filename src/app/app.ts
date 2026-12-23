@@ -1,4 +1,4 @@
-import { Component, inject, effect } from '@angular/core';
+import { Component, computed, inject, effect } from '@angular/core';
 import { RouterOutlet, Router, NavigationEnd, NavigationStart, ActivatedRoute } from '@angular/router';
 import { Meta } from '@angular/platform-browser';
 import { DOCUMENT, CommonModule } from '@angular/common';
@@ -11,7 +11,11 @@ import { NotificationComponent } from './shared/components/notification/notifica
 import { SeoService } from './core/services/seo.service';
 import { TranslationService } from './core/services/translation.service';
 import { SITE_ORIGIN } from './core/films';
-import { langFromUrl, localizePath, stripLang } from './core/i18n/lang';
+import { langFromUrl, localizePath, stripLang, type Lang } from './core/i18n/lang';
+
+const SKIP_LABEL: Record<Lang, string> = {
+  en: 'Skip to content', nl: 'Naar de inhoud', fr: 'Aller au contenu', de: 'Zum Inhalt springen'
+};
 
 @Component({
   selector: 'app-root',
@@ -36,6 +40,23 @@ export class App {
     ),
     { initialValue: this.router.url.startsWith('/admin') }
   );
+
+  private currentUrl = toSignal(
+    this.router.events.pipe(filter(e => e instanceof NavigationEnd), map(e => (e as NavigationEnd).urlAfterRedirects)),
+    { initialValue: this.router.url }
+  );
+  skipLabel = computed(() => SKIP_LABEL[this.translationService.lang()]);
+  // The full path is needed: with <base href="/"> a plain "#main" would open the home page.
+  skipHref = computed(() => this.currentUrl().split('#')[0] + '#main');
+
+  skipToContent(event: Event) {
+    const main = this.document.getElementById('main');
+    if (!main) return;
+    event.preventDefault();
+    main.tabIndex = -1;
+    main.focus({ preventScroll: true });
+    main.scrollIntoView();
+  }
 
   constructor() {
     // The URL decides the language. NavigationStart runs before the page renders,

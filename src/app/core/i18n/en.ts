@@ -51,7 +51,7 @@ export const en = {
     retry: "Try again",
     cta_tag: "From insight to practice",
     cta_title: "Where could your operation improve?",
-    cta_desc: "Talk to Ives about how work happens on your shop floor and where time study can make a measurable difference.",
+    cta_desc: "Talk to Ives De Saeger about how work happens on your shop floor and where time study can make a measurable difference.",
     cta_button: "Request a conversation",
 
     tag: 'Insights & Wisdom',
@@ -217,7 +217,7 @@ export const en = {
     company: 'Company',
     newsletter: 'Newsletter',
     newsletter_desc: 'Receive our monthly \'State of Industry\' report directly in your inbox.',
-    rights: '© {year} Principe 41 (P41) · VAT BE0773.583.710 · All rights reserved.'
+    rights: '© {year} Principe 41 (P41 Industrial Intelligence) · VAT BE0773.583.710 · All rights reserved.'
   },
   about_story: {
     intro: {
@@ -557,7 +557,7 @@ export const en = {
     },
     contact: {
       title: 'Contact P41 | Book a Free Talk About Your Shop Floor',
-      description: 'Connect with our experts for a free talk about your operations or any industrial inquiries. Let\'s optimize your flow.'
+      description: 'Book a free talk with Ives De Saeger about time study, line balancing or planning on your shop floor. Call, email or use the form.'
     },
     privacy: {
       title: 'Privacy Policy | P41 Industrial Intelligence',

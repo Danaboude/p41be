@@ -7,13 +7,7 @@ import { filter, map } from 'rxjs';
 import { TranslationService } from '../../../core/services/translation.service';
 import { stripLang } from '../../../core/i18n/lang';
 
-// Footer links to the tools, guides and legal pages, per language.
-const LINKS = {
-  en: { tools: 'Free calculators', guides: 'Guides', installers: 'TeamPlanner for installers', privacy: 'Privacy policy', legal: 'Legal notice' },
-  nl: { tools: 'Gratis calculators', guides: 'Gidsen', installers: 'TeamPlanner voor installateurs', privacy: 'Privacybeleid', legal: 'Wettelijke vermeldingen' },
-  fr: { tools: 'Calculateurs gratuits', guides: 'Guides', installers: 'TeamPlanner pour installateurs', privacy: 'Politique de confidentialité', legal: 'Mentions légales' },
-  de: { tools: 'Kostenlose Rechner', guides: 'Leitfäden', installers: 'TeamPlanner für Monteure', privacy: 'Datenschutz', legal: 'Impressum' }
-};
+import { SITE_LINKS } from '../../../core/i18n/site-links';
 import { LocalizePipe } from '../../../shared/pipes/localize.pipe';
 
 @Component({
@@ -37,7 +31,7 @@ export class FooterComponent {
     { initialValue: this.router.url }
   );
 
-  links = computed(() => LINKS[this.translationService.lang()]);
+  links = computed(() => SITE_LINKS[this.translationService.lang()]);
   isAcademy = computed(() => stripLang(this.currentUrl()).startsWith('/academy'));
   isBlog = computed(() => stripLang(this.currentUrl()).startsWith('/blog'));
   isAbout = computed(() => stripLang(this.currentUrl()).startsWith('/about'));

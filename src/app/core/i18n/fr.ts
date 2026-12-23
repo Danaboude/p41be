@@ -54,7 +54,7 @@ export const fr: Ui = {
     retry: "Réessayer",
     cta_tag: "De l'analyse à la pratique",
     cta_title: "Où votre organisation peut-elle progresser ?",
-    cta_desc: "Parlez avec Ives de la façon dont le travail se déroule dans votre atelier et de l'endroit où l'étude des temps peut faire une différence mesurable.",
+    cta_desc: "Parlez avec Ives De Saeger de la façon dont le travail se déroule dans votre atelier et de l'endroit où l'étude des temps peut faire une différence mesurable.",
     cta_button: "Demander un entretien",
 
     tag: "Analyses & savoir-faire",
@@ -220,7 +220,7 @@ export const fr: Ui = {
     company: "Entreprise",
     newsletter: "Newsletter",
     newsletter_desc: "Recevez chaque mois notre rapport « State of Industry » directement dans votre boîte de réception.",
-    rights: "© {year} Principe 41 (P41) · TVA BE0773.583.710 · Tous droits réservés."
+    rights: "© {year} Principe 41 (P41 Industrial Intelligence) · TVA BE0773.583.710 · Tous droits réservés."
   },
   about_story: {
     intro: {

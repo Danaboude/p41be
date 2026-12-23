@@ -7,8 +7,17 @@ import { slugify } from '../src/app/core/slug';
 const base = 'https://www.p41.be';
 
 const day = (d: Date) => d.toISOString().slice(0, 10);
-// Last content change of the static (code-built) pages. Bump this when a release changes their copy.
-const STATIC_LASTMOD = '2026-11-30';
+// Last change of the page's own text or function (not of the shared menu, footer or structured data). When a release changes a page, change only that page's date:
+// search engines ignore dates that are the same everywhere or that are not true.
+const LASTMOD: Record<(typeof LOCALIZED_STATIC_PATHS)[number], string> = {
+  '/': '2026-12-23', '/academy': '2026-12-23', '/contact': '2026-12-23',
+  '/time-registration': '2026-12-05',
+  '/time-study': '2026-12-04', '/teamplanner': '2026-12-04', '/teamplanner/installers': '2026-12-04',
+  '/about': '2026-11-30', '/consultancy': '2026-11-30', '/blog': '2026-11-30',
+  '/tools': '2026-11-30', '/tools/takt-time-calculator': '2026-11-30', '/tools/line-balancing-calculator': '2026-11-30', '/tools/cost-price-calculator': '2026-11-30',
+  '/guides': '2026-11-30', '/guides/time-study': '2026-11-30', '/guides/line-balancing': '2026-11-30', '/guides/takt-cycle-lead-time': '2026-11-30',
+  '/privacy': '2026-11-29', '/impressum': '2026-12-23'
+};
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 // Google video sitemap entries for the self-hosted films shown on a page (all language versions show the films).
@@ -40,7 +49,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     for (const path of LOCALIZED_STATIC_PATHS) {
       for (const lang of LANGS) {
         const loc = base + localizePath(path, lang);
-        entries.push(`  <url><loc>${esc(loc)}</loc><lastmod>${STATIC_LASTMOD}</lastmod>${alternates(path)}${videoTags(path)}</url>`);
+        entries.push(`  <url><loc>${esc(loc)}</loc><lastmod>${LASTMOD[path]}</lastmod>${alternates(path)}${videoTags(path)}</url>`);
       }
     }
     for (const p of posts) {

@@ -48,7 +48,7 @@ export const LOCALIZED_STATIC_PATHS = [
   '/academy', '/blog', '/contact', '/privacy', '/impressum',
   '/tools', '/tools/takt-time-calculator', '/tools/line-balancing-calculator', '/tools/cost-price-calculator',
   '/guides', '/guides/time-study', '/guides/line-balancing', '/guides/takt-cycle-lead-time'
-];
+] as const;
 
 /** Unprefixed path patterns that are English only. */
 export function isEnglishOnly(path: string): boolean {

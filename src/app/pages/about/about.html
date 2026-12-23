@@ -1,8 +1,8 @@
-<main class="animate-fade-in">
+<main id="main" class="animate-fade-in">
   <!-- Hero Section -->
   <section class="relative min-h-[50vh] flex items-center overflow-hidden section-padding bg-surface-container-lowest">
     <div class="absolute inset-0 z-0">
-      <img width="960" height="546" src="hero-background-960.webp" decoding="async" aria-hidden="true" class="w-full h-full object-cover opacity-10 grayscale"
+      <img width="960" height="546" src="/hero-background-960.webp" decoding="async" aria-hidden="true" class="w-full h-full object-cover opacity-10 grayscale"
         alt="">
       <div class="absolute inset-0 bg-gradient-to-b from-surface via-surface/80 to-transparent"></div>
     </div>
@@ -33,7 +33,7 @@
           <div
             class="absolute -inset-6 bg-primary/5 rounded-3xl translate-x-4 translate-y-4 group-hover:translate-x-2 group-hover:translate-y-2 transition-transform duration-700">
           </div>
-          <img loading="lazy" decoding="async" width="1000" height="1346" src="ives-de-saeger.webp"
+          <img loading="lazy" decoding="async" width="1000" height="1346" src="/ives-de-saeger.webp"
             class="relative z-10 w-full rounded-2xl shadow-2xl transition-all duration-700 aspect-[4/5] object-cover"
             alt="Ives De Saeger Founder">
           <div
@@ -56,49 +56,49 @@
               <span class="material-symbols-outlined text-primary text-xl">verified</span>
               <div>
                 <p class="font-black text-sm text-zinc-900">3 Patents</p>
-                <p class="text-[10px] text-zinc-400 font-label uppercase tracking-wider">Industrial IP</p>
+                <p class="text-[10px] text-zinc-500 font-label uppercase tracking-wider">Industrial IP</p>
               </div>
             </div>
             <div class="flex items-center gap-3 p-4 bg-zinc-50 rounded-2xl border border-zinc-100">
               <span class="material-symbols-outlined text-primary text-xl">menu_book</span>
               <div>
                 <p class="font-black text-sm text-zinc-900">3 Books</p>
-                <p class="text-[10px] text-zinc-400 font-label uppercase tracking-wider">Published Author</p>
+                <p class="text-[10px] text-zinc-500 font-label uppercase tracking-wider">Published Author</p>
               </div>
             </div>
             <div class="flex items-center gap-3 p-4 bg-zinc-50 rounded-2xl border border-zinc-100">
               <span class="material-symbols-outlined text-primary text-xl">description</span>
               <div>
                 <p class="font-black text-sm text-zinc-900">8 Papers</p>
-                <p class="text-[10px] text-zinc-400 font-label uppercase tracking-wider">Published Research</p>
+                <p class="text-[10px] text-zinc-500 font-label uppercase tracking-wider">Published Research</p>
               </div>
             </div>
             <div class="flex items-center gap-3 p-4 bg-zinc-50 rounded-2xl border border-zinc-100">
               <span class="material-symbols-outlined text-primary text-xl">school</span>
               <div>
                 <p class="font-black text-sm text-zinc-900">Time Study &amp; TRIZ</p>
-                <p class="text-[10px] text-zinc-400 font-label uppercase tracking-wider">Expert</p>
+                <p class="text-[10px] text-zinc-500 font-label uppercase tracking-wider">Expert</p>
               </div>
             </div>
             <div class="flex items-center gap-3 p-4 bg-zinc-50 rounded-2xl border border-zinc-100">
               <span class="material-symbols-outlined text-primary text-xl">factory</span>
               <div>
                 <p class="font-black text-sm text-zinc-900">100+ Companies</p>
-                <p class="text-[10px] text-zinc-400 font-label uppercase tracking-wider">Since 1995</p>
+                <p class="text-[10px] text-zinc-500 font-label uppercase tracking-wider">Since 1995</p>
               </div>
             </div>
             <div class="flex items-center gap-3 p-4 bg-zinc-50 rounded-2xl border border-zinc-100">
               <span class="material-symbols-outlined text-primary text-xl">workspace_premium</span>
               <div>
                 <p class="font-black text-sm text-zinc-900">ISO 9001:2015</p>
-                <p class="text-[10px] text-zinc-400 font-label uppercase tracking-wider">Certified</p>
+                <p class="text-[10px] text-zinc-500 font-label uppercase tracking-wider">Certified</p>
               </div>
             </div>
             <div class="flex items-center gap-3 p-4 bg-zinc-50 rounded-2xl border border-zinc-100">
               <span class="material-symbols-outlined text-primary text-xl">trending_up</span>
               <div>
                 <p class="font-black text-sm text-zinc-900">&ge;10% in 3mo</p>
-                <p class="text-[10px] text-zinc-400 font-label uppercase tracking-wider">Guaranteed gain</p>
+                <p class="text-[10px] text-zinc-500 font-label uppercase tracking-wider">Guaranteed gain</p>
               </div>
             </div>
           </div>
@@ -173,7 +173,7 @@
           <span
             class="material-symbols-outlined text-primary text-2xl mb-4 block group-hover:scale-110 transition-transform duration-300">description</span>
           <h3 class="font-black text-sm text-zinc-900 mb-1 leading-snug">{{ paper.title }}</h3>
-          <p *ngIf="paper.authors" class="text-[10px] text-zinc-400 font-label uppercase tracking-wider mb-3">{{
+          <p *ngIf="paper.authors" class="text-[10px] text-zinc-500 font-label uppercase tracking-wider mb-3">{{
             paper.authors }}</p>
           <p class="text-xs text-zinc-500 leading-relaxed line-clamp-3">{{ paper.desc }}</p>
         </a>
@@ -234,7 +234,7 @@
           }}</span>
       </div>
       <h2 class="text-5xl md:text-7xl font-black tracking-tighter mb-10 text-zinc-900">{{ t().about.cta_title }}</h2>
-      <p class="text-xl text-zinc-500 mb-12 font-label max-w-2xl mx-auto">
+      <p class="text-xl text-zinc-600 mb-12 font-label max-w-2xl mx-auto">
         {{ t().about.cta_desc }}
       </p>
       <button (click)="navigateToConsultancy()"

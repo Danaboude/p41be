@@ -4,8 +4,16 @@ import { Router, NavigationEnd, RouterLink } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { filter, map } from 'rxjs';
 import { TranslationService } from '../../../core/services/translation.service';
-import { LANGS, LANG_LABEL, isEnglishOnly, localizePath, stripLang } from '../../../core/i18n/lang';
+import { LANGS, LANG_LABEL, isEnglishOnly, localizePath, stripLang, type Lang } from '../../../core/i18n/lang';
 import { LocalizePipe } from '../../../shared/pipes/localize.pipe';
+
+// Names for screen readers and AI agents, per language.
+const LABELS: Record<Lang, { nav: string; menu: string }> = {
+  en: { nav: 'Main navigation', menu: 'Menu' },
+  nl: { nav: 'Hoofdnavigatie', menu: 'Menu' },
+  fr: { nav: 'Navigation principale', menu: 'Menu' },
+  de: { nav: 'Hauptnavigation', menu: 'Menü' }
+};
 
 @Component({
   selector: 'app-header',
@@ -20,6 +28,7 @@ export class HeaderComponent {
   t = this.translationService.t;
   currentLang = this.translationService.lang;
 
+  labels = computed(() => LABELS[this.currentLang()]);
   isMobileMenuOpen = signal(false);
 
   toggleMobileMenu() {

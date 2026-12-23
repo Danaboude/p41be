@@ -1,4 +1,4 @@
-<main class="animate-fade-in">
+<main id="main" class="animate-fade-in">
   <!-- New Hero Section (Scratch Redesign) -->
   <section class="relative min-h-[95vh] flex items-center bg-white overflow-hidden">
     <!-- Subtle Background Accents -->
@@ -56,7 +56,7 @@
             <!-- Conference/Audience Image (CrossRoads) -->
             <div class="relative animate-slide-up" style="animation-delay: 0.2s">
               <div class="aspect-[3/4] rounded-[2.5rem] overflow-hidden shadow-2xl border-4 border-white">
-                <img fetchpriority="high" width="1920" height="1282" src="crossroads-stage.webp" srcset="crossroads-stage-640.webp 640w, crossroads-stage-960.webp 960w, crossroads-stage.webp 1920w" sizes="(min-width: 1024px) 50vw, 100vw"
+                <img fetchpriority="high" width="1920" height="1282" src="/crossroads-stage.webp" srcset="/crossroads-stage-640.webp 640w, /crossroads-stage-960.webp 960w, /crossroads-stage.webp 1920w" sizes="(min-width: 1024px) 50vw, 100vw"
                   class="w-full h-full object-cover hover:scale-105 transition-transform duration-700" alt="Conference">
               </div>
               <div class="absolute -bottom-4 -right-4 bg-white p-4 rounded-2xl shadow-xl">
@@ -70,7 +70,7 @@
             <!-- Ives De Saeger Image -->
             <div class="relative animate-slide-up" style="animation-delay: 0.4s">
               <div class="aspect-[4/5] rounded-[3rem] overflow-hidden shadow-2xl bg-zinc-50">
-                <img width="1078" height="1251" src="ives-with-mic.webp"
+                <img width="1078" height="1251" src="/ives-with-mic.webp"
                   class="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-700"
                   alt="Ives De Saeger">
               </div>
@@ -176,7 +176,7 @@
           <div
             class="absolute -inset-4 bg-primary/5 rounded-3xl translate-x-4 translate-y-4 group-hover:translate-x-0 group-hover:translate-y-0 transition-all duration-700">
           </div>
-          <img loading="lazy" decoding="async" width="334" height="375" src="ives-microfoon.webp"
+          <img loading="lazy" decoding="async" width="334" height="375" src="/ives-microfoon.webp"
             class="relative z-10 w-full h-auto rounded-2xl shadow-2xl transition-all duration-700" alt="Vision">
         </div>
       </div>
@@ -212,7 +212,7 @@
             </div>
             <h3 class="text-3xl font-black mb-4 text-white leading-tight">{{ t().home.teasers.about.title1 }}<br />{{ t().home.teasers.about.title2 }}</h3>
             <p class="text-zinc-400 mb-8 font-label">{{ t().home.teasers.about.desc }}</p>
-            <span class="text-primary font-bold flex items-center gap-2 group-hover:gap-4 transition-all">
+            <span class="text-blue-300 font-bold flex items-center gap-2 group-hover:gap-4 transition-all">
               {{ t().home.teasers.about.cta }} <span class="material-symbols-outlined">arrow_forward</span>
             </span>
           </div>
@@ -283,30 +283,34 @@
         {{ t().home.cta.desc }}
       </p>
 
-      <form class="bg-surface-container-low p-8 md:p-16 text-left space-y-8 shadow-2xl border border-outline-variant/5">
+      <form (submit)="lead.onSubmit($event)" class="bg-surface-container-low p-8 md:p-16 text-left space-y-8 shadow-2xl border border-outline-variant/5">
+        <!-- Honeypot: hidden from people, bots fill it in -->
+        <div class="hidden" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
           <div class="space-y-2">
-            <label class="font-label text-xs uppercase tracking-widest text-on-surface-variant font-bold">{{ t().home.cta.form.name }}</label>
-            <input type="text"
+            <label for="home-name" class="font-label text-xs uppercase tracking-widest text-on-surface-variant font-bold">{{ t().home.cta.form.name }}</label>
+            <input id="home-name" name="name" type="text" autocomplete="name" required maxlength="80"
               class="w-full bg-transparent border-none border-b-2 border-outline-variant/30 focus:ring-0 focus:border-primary transition-all py-4 font-headline text-lg"
               [placeholder]="t().home.cta.form.name_placeholder">
           </div>
           <div class="space-y-2">
-            <label class="font-label text-xs uppercase tracking-widest text-on-surface-variant font-bold">{{ t().home.cta.form.email }}</label>
-            <input type="email"
+            <label for="home-email" class="font-label text-xs uppercase tracking-widest text-on-surface-variant font-bold">{{ t().home.cta.form.email }}</label>
+            <input id="home-email" name="email" type="email" autocomplete="email" required maxlength="160"
               class="w-full bg-transparent border-none border-b-2 border-outline-variant/30 focus:ring-0 focus:border-primary transition-all py-4 font-headline text-lg"
               placeholder="you@company.com">
           </div>
         </div>
         <div class="space-y-2">
-          <label class="font-label text-xs uppercase tracking-widest text-on-surface-variant font-bold">{{ t().home.cta.form.subject }}</label>
-          <textarea rows="4"
+          <label for="home-message" class="font-label text-xs uppercase tracking-widest text-on-surface-variant font-bold">{{ t().home.cta.form.subject }}</label>
+          <textarea id="home-message" name="message" rows="4" required maxlength="5000"
             class="w-full bg-transparent border-none border-b-2 border-outline-variant/30 focus:ring-0 focus:border-primary transition-all py-4 font-headline text-lg resize-none"
             [placeholder]="t().home.cta.form.placeholder"></textarea>
         </div>
-        <button class="w-full premium-gradient-btn !py-6 !text-xl shadow-2xl shadow-primary/40">
+        <button type="submit" [disabled]="lead.sending()" class="w-full disabled:opacity-60 premium-gradient-btn !py-6 !text-xl shadow-2xl shadow-primary/40">
           {{ t().home.cta.form.submit }}
         </button>
+        <div *ngIf="lead.failed()" role="alert" class="p-4 bg-red-50 border border-red-200 rounded-xl text-red-700 font-bold">{{ leadError() }}</div>
+        <div *ngIf="lead.submitted()" role="status" class="p-4 bg-primary/5 border border-primary/20 rounded-xl text-primary font-bold">{{ t().contact.form.success }}</div>
       </form>
     </div>
 
